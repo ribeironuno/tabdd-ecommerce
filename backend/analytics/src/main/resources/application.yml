@@ -1,0 +1,8 @@
+server:
+  port: 7002
+
+spring:
+  application:
+    name: analytics
+  main:
+    banner-mode: "off"
