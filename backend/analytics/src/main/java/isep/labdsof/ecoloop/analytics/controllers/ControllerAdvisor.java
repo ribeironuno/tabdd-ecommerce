@@ -1,4 +1,4 @@
-package isep.labdsof.ecoloop.analytics.controller;
+package isep.labdsof.ecoloop.analytics.controllers;
 
 import isep.labdsof.ecoloop.common.exceptions.NotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
