@@ -1,0 +1,58 @@
+[
+  {
+    "year": 2024,
+    "todayVisits": 70,
+    "totalYearVisits": 3700,
+    "dayDates": [
+      {
+        "date": "2023-10-05T00:00:00Z",
+        "dayNumber": 278,
+        "visits": 800
+      },
+      {
+        "date": "2023-10-06T00:00:00Z",
+        "dayNumber": 279,
+        "visits": 700
+      },
+      {
+        "date": "2023-10-07T00:00:00Z",
+        "dayNumber": 280,
+        "visits": 600
+      },
+      {
+        "date": "2023-10-08T00:00:00Z",
+        "dayNumber": 281,
+        "visits": 500
+      },
+      {
+        "date": "2023-10-09T00:00:00Z",
+        "dayNumber": 282,
+        "visits": 400
+      },
+      {
+        "date": "2023-10-10T00:00:00Z",
+        "dayNumber": 283,
+        "visits": 400
+      },
+      {
+        "date": "2023-10-11T00:00:00Z",
+        "dayNumber": 284,
+        "visits": 300
+      }
+    ],
+    "weeklyVisits": [
+      {
+        "startDate": "2023-10-01T00:00:00Z",
+        "endDate": "2023-10-07T00:00:00Z",
+        "weekNumber": 40,
+        "visits": 2100
+      },
+      {
+        "startDate": "2023-10-08T00:00:00Z",
+        "endDate": "2023-10-14T00:00:00Z",
+        "weekNumber": 41,
+        "visits": 1300
+      }
+    ]
+  }
+]

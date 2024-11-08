@@ -1,0 +1,32 @@
+[
+  {
+    "page": "product/keyboard/123",
+    "helpButtonClicks": 120,
+    "userAbandonment": 30,
+    "totalVisits": 3000
+  },
+  {
+    "page": "product/monitor/123",
+    "helpButtonClicks": 45,
+    "userAbandonment": 15,
+    "totalVisits": 1500
+  },
+  {
+    "page": "product/computer/123",
+    "helpButtonClicks": 60,
+    "userAbandonment": 20,
+    "totalVisits": 1000
+  },
+  {
+    "page": "product/headsets/123",
+    "helpButtonClicks": 80,
+    "userAbandonment": 25,
+    "totalVisits": 1800
+  },
+  {
+    "page": "product/smartphone/123",
+    "helpButtonClicks": 75,
+    "userAbandonment": 10,
+    "totalVisits": 2100
+  }
+]

@@ -1,12 +1,13 @@
 package isep.labdsof.ecoloop.analytics.domain.helpers;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.Date;
-import java.util.Map;
+import java.util.List;
 
 @Data
 @Builder
@@ -20,6 +21,27 @@ public class YearVisitMetrics {
 
     private int totalYearVisits;
 
-    private Map<Date, Integer> dailyVisits; // e.g., "2024-01-01" -> 1023 visits
+    private List<DayDate> dayDates;
+
+    private List<WeeklyVisit> weeklyVisits;
+
+    @Data
+    @AllArgsConstructor
+    @Builder
+    public static class WeeklyVisit {
+        private Date startDate;
+        private Date endDate;
+        private int weekNumber;
+        private int visits;
+    }
+
+    @Data
+    @AllArgsConstructor
+    @Builder
+    public static class DayDate {
+        private Date date;
+        private int dayNumber;
+        private int visits;
+    }
 
 }

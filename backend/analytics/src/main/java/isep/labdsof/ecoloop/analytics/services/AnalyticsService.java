@@ -3,6 +3,8 @@ package isep.labdsof.ecoloop.analytics.services;
 import isep.labdsof.ecoloop.analytics.domain.core.PageAnalytics;
 import isep.labdsof.ecoloop.analytics.domain.core.SiteVisit;
 import isep.labdsof.ecoloop.analytics.domain.helpers.Location;
+import isep.labdsof.ecoloop.analytics.domain.helpers.YearVisitMetrics;
+import isep.labdsof.ecoloop.analytics.dtos.LocationVisitCount;
 import isep.labdsof.ecoloop.analytics.dtos.SiteVisitRequest;
 import isep.labdsof.ecoloop.analytics.enums.PageAnalyticsEnum;
 import isep.labdsof.ecoloop.analytics.repositories.page_analytics.PageAnalyticsRepository;
@@ -11,9 +13,7 @@ import isep.labdsof.ecoloop.analytics.repositories.visits.YearVisitMetricsReposi
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class AnalyticsService {
@@ -62,6 +62,10 @@ public class AnalyticsService {
         }
     }
 
+    public List<LocationVisitCount> getGeographicVisitCounts() {
+        return siteVisitRepository.getVisitCountsByLocation();
+    }
+
     public List<PageAnalytics> getTopPagesByUserAbandonment(Pageable pageable) {
         return pageAnalyticsRepository.findTopPagesByUserAbandonment(pageable);
     }
@@ -74,4 +78,45 @@ public class AnalyticsService {
         return pageAnalyticsRepository.findTopPagesByTotalVisits(pageable);
     }
 
+    public YearVisitMetrics getYearMetrics(int year) {
+        Optional<YearVisitMetrics> yearVisitMetricsOpt = yearVisitMetricsRepository.getTotalVisitsByYear(year);
+        return yearVisitMetricsOpt.orElseGet(() -> YearVisitMetrics.builder()
+                .year(year)
+                .dayDates(new ArrayList<>())
+                .todayVisits(0)
+                .totalYearVisits(0)
+                .dayDates(new ArrayList<>())
+                .build());
+    }
+
+    public List<?> getPageVisitBetween(Date start, Date end, Pageable pageable, boolean byDay) {
+        Calendar startCal = Calendar.getInstance();
+        startCal.setTime(start);
+        int startYear = startCal.get(Calendar.YEAR);
+
+        Calendar endCal = Calendar.getInstance();
+        endCal.setTime(end);
+        int endYear = endCal.get(Calendar.YEAR);
+
+        // If dates are in the same year, call the original method
+        if (startYear == endYear) {
+            if (byDay) {
+                return yearVisitMetricsRepository.getDayVisitsRange(startYear, start, end, pageable);
+            } else {
+                return yearVisitMetricsRepository.getWeeklyVisitsRange(startYear, start, end, pageable);
+            }
+        }
+
+        // If dates span multiple years, generate a list of years between them
+        List<Integer> years = new ArrayList<>();
+        for (int year = startYear; year <= endYear; year++) {
+            years.add(year);
+        }
+
+        if (byDay) {
+            return yearVisitMetricsRepository.getDayVisitsRange(years, start, end, pageable);
+        } else {
+            return yearVisitMetricsRepository.getWeeklyVisitsRange(years, start, end, pageable);
+        }
+    }
 }

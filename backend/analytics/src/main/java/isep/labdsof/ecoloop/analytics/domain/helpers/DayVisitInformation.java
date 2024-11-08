@@ -7,12 +7,8 @@ import lombok.Data;
 @Builder
 public class DayVisitInformation {
 
-    private int week;
+    private String date;
 
-    private String start;
-
-    private String end;
-
-    private int count;
+    private YearVisitMetrics.DayDate info;
 
 }

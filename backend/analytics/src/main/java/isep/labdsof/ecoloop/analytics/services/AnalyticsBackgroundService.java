@@ -4,6 +4,7 @@ import isep.labdsof.ecoloop.analytics.repositories.page_analytics.PageAnalyticsR
 import isep.labdsof.ecoloop.analytics.repositories.visits.DailyPageVisitCount;
 import isep.labdsof.ecoloop.analytics.repositories.visits.SiteVisitRepository;
 import isep.labdsof.ecoloop.analytics.repositories.visits.YearVisitMetricsRepository;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -27,7 +28,7 @@ public class AnalyticsBackgroundService {
         this.yearVisitMetricsRepository = yearVisitMetricsRepository;
     }
 
-    //    @Scheduled(cron = "0 * * * * ?") // every day at 00h00
+    @Scheduled(cron = "* * 0 * * ?") // every day at 00h00
     public void computeDayVisits() {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(new Date());
