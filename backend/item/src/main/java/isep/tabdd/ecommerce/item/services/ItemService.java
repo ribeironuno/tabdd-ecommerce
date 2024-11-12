@@ -1,0 +1,94 @@
+package isep.tabdd.ecommerce.item.services;
+
+import isep.tabdd.ecommerce.item.domain.item.ItemDomain;
+import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
+import isep.tabdd.ecommerce.item.domain.item.ServiceDomain;
+import isep.tabdd.ecommerce.item.dtos.BestSellingItem;
+import isep.tabdd.ecommerce.item.exceptions.ResourceNotFoundException;
+import isep.tabdd.ecommerce.item.repositories.items.ProductRepository;
+import isep.tabdd.ecommerce.item.repositories.items.ServiceRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class ItemService {
+
+    private final ProductRepository productRepository;
+    private final ServiceRepository serviceRepository;
+
+    public final int NUM_OF_BEST_SELLING_ITEMS = 5;
+
+    public ItemService(ProductRepository productRepository, ServiceRepository serviceRepository) {
+        this.productRepository = productRepository;
+        this.serviceRepository = serviceRepository;
+    }
+
+    // Items
+
+    public List<ItemDomain> getAll() {
+        List<ProductDomain> products = productRepository.getAllProducts();
+        List<ServiceDomain> services = serviceRepository.getAllServices();
+        List<ItemDomain> items = new ArrayList<>();
+        items.addAll(products);
+        items.addAll(services);
+
+        return items;
+    }
+
+    public List<BestSellingItem> getBestSellingItems() {
+        List<ProductDomain> products = productRepository.getBestSellingProducts();
+        List<ServiceDomain> services = serviceRepository.getBestSellingServices();
+
+        List<ItemDomain> itemDomains = new ArrayList<>();
+        itemDomains.addAll(products);
+        itemDomains.addAll(services);
+
+        return convertToBestSellingItemList(itemDomains);
+    }
+
+    // Products
+
+    public List<ProductDomain> getAllProducts() {
+        return productRepository.getAllProducts();
+    }
+
+    public ProductDomain getProductById(String productId) {
+        return productRepository.getProductById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + productId));
+    }
+
+    // Services
+
+    public List<ServiceDomain> getAllServices() {
+        return serviceRepository.getAllServices();
+    }
+
+    public ServiceDomain getServiceById(String serviceId) {
+        return serviceRepository.getServiceById(serviceId)
+                .orElseThrow(() -> new ResourceNotFoundException("Service not found with id: " + serviceId));
+    }
+
+    //------------------------------------------------------------------------------------------------------------------
+    // HELPERS
+    //------------------------------------------------------------------------------------------------------------------
+
+    private List<BestSellingItem> convertToBestSellingItemList(List<ItemDomain> itemDomains) {
+        return itemDomains.stream()
+                .sorted(Comparator.comparingInt(ItemDomain::getPurchaseCounter).reversed())
+                .limit(NUM_OF_BEST_SELLING_ITEMS)
+                .map(item -> {
+                    BestSellingItem bestSellingItem = new BestSellingItem();
+                    bestSellingItem.setId(item.getId());
+                    bestSellingItem.setName(item.getName());
+                    bestSellingItem.setPurchaseCounter(item.getPurchaseCounter());
+                    bestSellingItem.setSuppliersList(item.getSuppliersList());
+                    return bestSellingItem;
+                })
+                .collect(Collectors.toList());
+    }
+
+}
