@@ -1,0 +1,132 @@
+[
+  {
+    "id": "service-1",
+    "schemaVersion": 1,
+    "name": "Home Cleaning Service",
+    "description": "Professional cleaning services for homes.",
+    "brand": "CleanCo",
+    "suppliersList": ["ServiceProvider1", "ServiceProvider2"],
+    "primarySupplier": "ServiceProvider1",
+    "iva": 12.0,
+    "salePrice": 100.0,
+    "purchasePrice": 60.0,
+    "purchaseCounter": 200,
+    "priceHistory": [
+      {
+        "startDate": "2023-01-01T00:00:00",
+        "endDate": "2023-06-01T00:00:00",
+        "price": 110.0
+      },
+      {
+        "startDate": "2023-06-02T00:00:00",
+        "endDate": "2023-12-31T00:00:00",
+        "price": 100.0
+      }
+    ],
+    "warehousesList": [
+      {
+        "id": "warehouse-1",
+        "schemaVersion": 1,
+        "code": "WH-001",
+        "name": "Central Warehouse",
+        "address": "123 Main St, Springfield",
+        "location": {
+          "country": "IL",
+          "city": "Springfield",
+          "street": "123 Main St",
+          "postalCode": "62701"
+        },
+        "capacity": 10000
+      }
+    ],
+    "maxExecHours": 5,
+    "duration": 3,
+    "employee": "John Doe",
+    "reviews": [
+      {
+        "id": "review-5",
+        "schemaVersion": 1,
+        "serviceId": "service-1",
+        "accountId": "user-1",
+        "rating": 5,
+        "comment": "Excellent service! My home has never looked cleaner."
+      },
+      {
+        "id": "review-6",
+        "schemaVersion": 1,
+        "serviceId": "service-1",
+        "accountId": "user-2",
+        "rating": 4,
+        "comment": "Good service but took slightly longer than expected."
+      }
+    ],
+    "averageRating": 4.5,
+    "numReviews": 2,
+    "totalRating": 9
+  },
+  {
+    "id": "service-2",
+    "schemaVersion": 1,
+    "name": "IT Support",
+    "description": "Remote IT support for small businesses.",
+    "brand": "TechSupport",
+    "suppliersList": ["ITServiceProvider1"],
+    "primarySupplier": "ITServiceProvider1",
+    "iva": 15.0,
+    "salePrice": 200.0,
+    "purchasePrice": 100.0,
+    "purchaseCounter": 150,
+    "priceHistory": [
+      {
+        "startDate": "2023-02-01T00:00:00",
+        "endDate": "2023-07-01T00:00:00",
+        "price": 220.0
+      },
+      {
+        "startDate": "2023-07-02T00:00:00",
+        "endDate": "2023-12-31T00:00:00",
+        "price": 200.0
+      }
+    ],
+    "warehousesList": [
+      {
+        "id": "warehouse-2",
+        "schemaVersion": 1,
+        "code": "WH-002",
+        "name": "East Warehouse",
+        "address": "456 Elm St, Springfield",
+        "location": {
+          "country": "IL",
+          "city": "Springfield",
+          "street": "456 Elm St",
+          "postalCode": "62702"
+        },
+        "capacity": 5000
+      }
+    ],
+    "maxExecHours": 10,
+    "duration": 2,
+    "employee": "Jane Smith",
+    "reviews": [
+      {
+        "id": "review-7",
+        "schemaVersion": 1,
+        "serviceId": "service-2",
+        "accountId": "user-3",
+        "rating": 4,
+        "comment": "Helpful and resolved my issues quickly."
+      },
+      {
+        "id": "review-8",
+        "schemaVersion": 1,
+        "serviceId": "service-2",
+        "accountId": "user-4",
+        "rating": 5,
+        "comment": "Top-notch support! Highly recommend."
+      }
+    ],
+    "averageRating": 4.5,
+    "numReviews": 2,
+    "totalRating": 9
+  }
+]

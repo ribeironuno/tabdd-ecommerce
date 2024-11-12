@@ -1,0 +1,74 @@
+[
+  {
+    "id": "review-1",
+    "schemaVersion": 1,
+    "itemId": "product-1",
+    "itemType": "product",
+    "accountId": "user-1",
+    "rating": 5,
+    "comment": "Fantastic product, exceeded expectations!"
+  },
+  {
+    "id": "review-2",
+    "schemaVersion": 1,
+    "itemId": "product-1",
+    "itemType": "product",
+    "accountId": "user-2",
+    "rating": 4,
+    "comment": "Good quality, but a bit pricey."
+  },
+  {
+    "id": "review-3",
+    "schemaVersion": 1,
+    "itemId": "product-2",
+    "itemType": "product",
+    "accountId": "user-3",
+    "rating": 4,
+    "comment": "Great laptop for work and play."
+  },
+  {
+    "id": "review-4",
+    "schemaVersion": 1,
+    "itemId": "product-2",
+    "itemType": "product",
+    "accountId": "user-4",
+    "rating": 5,
+    "comment": "Excellent performance and battery life!"
+  },
+  {
+    "id": "review-5",
+    "schemaVersion": 1,
+    "itemId": "service-1",
+    "itemType": "service",
+    "accountId": "user-1",
+    "rating": 5,
+    "comment": "Excellent service! My home has never looked cleaner."
+  },
+  {
+    "id": "review-6",
+    "schemaVersion": 1,
+    "itemId": "service-1",
+    "itemType": "service",
+    "accountId": "user-2",
+    "rating": 4,
+    "comment": "Good service but took slightly longer than expected."
+  },
+  {
+    "id": "review-7",
+    "schemaVersion": 1,
+    "itemId": "service-2",
+    "itemType": "service",
+    "accountId": "user-3",
+    "rating": 4,
+    "comment": "Helpful and resolved my issues quickly."
+  },
+  {
+    "id": "review-8",
+    "schemaVersion": 1,
+    "itemId": "service-2",
+    "itemType": "service",
+    "accountId": "user-4",
+    "rating": 5,
+    "comment": "Top-notch support! Highly recommend."
+  }
+]

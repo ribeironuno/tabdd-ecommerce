@@ -1,0 +1,44 @@
+[
+  {
+    "id": "warehouse-1",
+    "schemaVersion": 1,
+    "code": "WH-001",
+    "name": "Central Warehouse",
+    "address": "123 Main St, Springfield",
+    "location": {
+      "country": "IL",
+      "city": "Springfield",
+      "street": "123 Main St",
+      "postalCode": "62701"
+    },
+    "capacity": 10000
+  },
+  {
+    "id": "warehouse-2",
+    "schemaVersion": 1,
+    "code": "WH-002",
+    "name": "East Warehouse",
+    "address": "456 Elm St, Springfield",
+    "location": {
+      "country": "IL",
+      "city": "Springfield",
+      "street": "456 Elm St",
+      "postalCode": "62702"
+    },
+    "capacity": 5000
+  },
+  {
+    "id": "warehouse-3",
+    "schemaVersion": 1,
+    "code": "WH-003",
+    "name": "West Warehouse",
+    "address": "789 Oak St, Springfield",
+    "location": {
+      "country": "IL",
+      "city": "Springfield",
+      "street": "789 Oak St",
+      "postalCode": "62703"
+    },
+    "capacity": 7000
+  }
+]

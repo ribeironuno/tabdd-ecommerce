@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cart-1",
+    "schemaVersion": 1,
+    "customerId": "customer-1",
+    "shoppingCartItems": [
+      {
+        "id": "product-1",
+        "name": "Smartphone X",
+        "purchasePrice": 450.0,
+        "quantity": 1
+      },
+      {
+        "id": "service-1",
+        "name": "Home Cleaning Service",
+        "type": "service",
+        "purchasePrice": 60.0,
+        "quantity": 2
+      }
+    ],
+    "shippingCost": 20.0,
+    "total": 590.0,
+    "discount": 50.0
+  },
+  {
+    "id": "cart-2",
+    "schemaVersion": 1,
+    "customerId": "customer-2",
+    "shoppingCartItems": [
+      {
+        "id": "product-2",
+        "name": "Laptop Pro",
+        "type": "product",
+        "purchasePrice": 1000.0,
+        "quantity": 1
+      }
+    ],
+    "shippingCost": 30.0,
+    "total": 1530.0,
+    "discount": 100.0
+  }
+]
