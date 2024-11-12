@@ -1,0 +1,2148 @@
+[
+    {
+        "year": 2023,
+        "todayVisits": 550,
+        "totalYearVisits": 198063,
+        "dayDates": [
+            {
+                "date": "2023-01-01T00:00:00Z",
+                "dayNumber": 1,
+                "visits": 718
+            },
+            {
+                "date": "2023-01-02T00:00:00Z",
+                "dayNumber": 2,
+                "visits": 771
+            },
+            {
+                "date": "2023-01-03T00:00:00Z",
+                "dayNumber": 3,
+                "visits": 497
+            },
+            {
+                "date": "2023-01-04T00:00:00Z",
+                "dayNumber": 4,
+                "visits": 309
+            },
+            {
+                "date": "2023-01-05T00:00:00Z",
+                "dayNumber": 5,
+                "visits": 330
+            },
+            {
+                "date": "2023-01-06T00:00:00Z",
+                "dayNumber": 6,
+                "visits": 478
+            },
+            {
+                "date": "2023-01-07T00:00:00Z",
+                "dayNumber": 7,
+                "visits": 604
+            },
+            {
+                "date": "2023-01-08T00:00:00Z",
+                "dayNumber": 8,
+                "visits": 301
+            },
+            {
+                "date": "2023-01-09T00:00:00Z",
+                "dayNumber": 9,
+                "visits": 446
+            },
+            {
+                "date": "2023-01-10T00:00:00Z",
+                "dayNumber": 10,
+                "visits": 343
+            },
+            {
+                "date": "2023-01-11T00:00:00Z",
+                "dayNumber": 11,
+                "visits": 695
+            },
+            {
+                "date": "2023-01-12T00:00:00Z",
+                "dayNumber": 12,
+                "visits": 778
+            },
+            {
+                "date": "2023-01-13T00:00:00Z",
+                "dayNumber": 13,
+                "visits": 568
+            },
+            {
+                "date": "2023-01-14T00:00:00Z",
+                "dayNumber": 14,
+                "visits": 745
+            },
+            {
+                "date": "2023-01-15T00:00:00Z",
+                "dayNumber": 15,
+                "visits": 439
+            },
+            {
+                "date": "2023-01-16T00:00:00Z",
+                "dayNumber": 16,
+                "visits": 674
+            },
+            {
+                "date": "2023-01-17T00:00:00Z",
+                "dayNumber": 17,
+                "visits": 664
+            },
+            {
+                "date": "2023-01-18T00:00:00Z",
+                "dayNumber": 18,
+                "visits": 476
+            },
+            {
+                "date": "2023-01-19T00:00:00Z",
+                "dayNumber": 19,
+                "visits": 361
+            },
+            {
+                "date": "2023-01-20T00:00:00Z",
+                "dayNumber": 20,
+                "visits": 304
+            },
+            {
+                "date": "2023-01-21T00:00:00Z",
+                "dayNumber": 21,
+                "visits": 788
+            },
+            {
+                "date": "2023-01-22T00:00:00Z",
+                "dayNumber": 22,
+                "visits": 362
+            },
+            {
+                "date": "2023-01-23T00:00:00Z",
+                "dayNumber": 23,
+                "visits": 541
+            },
+            {
+                "date": "2023-01-24T00:00:00Z",
+                "dayNumber": 24,
+                "visits": 507
+            },
+            {
+                "date": "2023-01-25T00:00:00Z",
+                "dayNumber": 25,
+                "visits": 673
+            },
+            {
+                "date": "2023-01-26T00:00:00Z",
+                "dayNumber": 26,
+                "visits": 559
+            },
+            {
+                "date": "2023-01-27T00:00:00Z",
+                "dayNumber": 27,
+                "visits": 575
+            },
+            {
+                "date": "2023-01-28T00:00:00Z",
+                "dayNumber": 28,
+                "visits": 412
+            },
+            {
+                "date": "2023-01-29T00:00:00Z",
+                "dayNumber": 29,
+                "visits": 414
+            },
+            {
+                "date": "2023-01-30T00:00:00Z",
+                "dayNumber": 30,
+                "visits": 702
+            },
+            {
+                "date": "2023-01-31T00:00:00Z",
+                "dayNumber": 31,
+                "visits": 556
+            },
+            {
+                "date": "2023-02-01T00:00:00Z",
+                "dayNumber": 32,
+                "visits": 651
+            },
+            {
+                "date": "2023-02-02T00:00:00Z",
+                "dayNumber": 33,
+                "visits": 434
+            },
+            {
+                "date": "2023-02-03T00:00:00Z",
+                "dayNumber": 34,
+                "visits": 394
+            },
+            {
+                "date": "2023-02-04T00:00:00Z",
+                "dayNumber": 35,
+                "visits": 562
+            },
+            {
+                "date": "2023-02-05T00:00:00Z",
+                "dayNumber": 36,
+                "visits": 302
+            },
+            {
+                "date": "2023-02-06T00:00:00Z",
+                "dayNumber": 37,
+                "visits": 724
+            },
+            {
+                "date": "2023-02-07T00:00:00Z",
+                "dayNumber": 38,
+                "visits": 433
+            },
+            {
+                "date": "2023-02-08T00:00:00Z",
+                "dayNumber": 39,
+                "visits": 463
+            },
+            {
+                "date": "2023-02-09T00:00:00Z",
+                "dayNumber": 40,
+                "visits": 387
+            },
+            {
+                "date": "2023-02-10T00:00:00Z",
+                "dayNumber": 41,
+                "visits": 488
+            },
+            {
+                "date": "2023-02-11T00:00:00Z",
+                "dayNumber": 42,
+                "visits": 684
+            },
+            {
+                "date": "2023-02-12T00:00:00Z",
+                "dayNumber": 43,
+                "visits": 458
+            },
+            {
+                "date": "2023-02-13T00:00:00Z",
+                "dayNumber": 44,
+                "visits": 508
+            },
+            {
+                "date": "2023-02-14T00:00:00Z",
+                "dayNumber": 45,
+                "visits": 683
+            },
+            {
+                "date": "2023-02-15T00:00:00Z",
+                "dayNumber": 46,
+                "visits": 366
+            },
+            {
+                "date": "2023-02-16T00:00:00Z",
+                "dayNumber": 47,
+                "visits": 529
+            },
+            {
+                "date": "2023-02-17T00:00:00Z",
+                "dayNumber": 48,
+                "visits": 773
+            },
+            {
+                "date": "2023-02-18T00:00:00Z",
+                "dayNumber": 49,
+                "visits": 395
+            },
+            {
+                "date": "2023-02-19T00:00:00Z",
+                "dayNumber": 50,
+                "visits": 340
+            },
+            {
+                "date": "2023-02-20T00:00:00Z",
+                "dayNumber": 51,
+                "visits": 565
+            },
+            {
+                "date": "2023-02-21T00:00:00Z",
+                "dayNumber": 52,
+                "visits": 370
+            },
+            {
+                "date": "2023-02-22T00:00:00Z",
+                "dayNumber": 53,
+                "visits": 468
+            },
+            {
+                "date": "2023-02-23T00:00:00Z",
+                "dayNumber": 54,
+                "visits": 309
+            },
+            {
+                "date": "2023-02-24T00:00:00Z",
+                "dayNumber": 55,
+                "visits": 486
+            },
+            {
+                "date": "2023-02-25T00:00:00Z",
+                "dayNumber": 56,
+                "visits": 409
+            },
+            {
+                "date": "2023-02-26T00:00:00Z",
+                "dayNumber": 57,
+                "visits": 724
+            },
+            {
+                "date": "2023-02-27T00:00:00Z",
+                "dayNumber": 58,
+                "visits": 671
+            },
+            {
+                "date": "2023-02-28T00:00:00Z",
+                "dayNumber": 59,
+                "visits": 775
+            },
+            {
+                "date": "2023-03-01T00:00:00Z",
+                "dayNumber": 60,
+                "visits": 779
+            },
+            {
+                "date": "2023-03-02T00:00:00Z",
+                "dayNumber": 61,
+                "visits": 728
+            },
+            {
+                "date": "2023-03-03T00:00:00Z",
+                "dayNumber": 62,
+                "visits": 524
+            },
+            {
+                "date": "2023-03-04T00:00:00Z",
+                "dayNumber": 63,
+                "visits": 469
+            },
+            {
+                "date": "2023-03-05T00:00:00Z",
+                "dayNumber": 64,
+                "visits": 455
+            },
+            {
+                "date": "2023-03-06T00:00:00Z",
+                "dayNumber": 65,
+                "visits": 472
+            },
+            {
+                "date": "2023-03-07T00:00:00Z",
+                "dayNumber": 66,
+                "visits": 633
+            },
+            {
+                "date": "2023-03-08T00:00:00Z",
+                "dayNumber": 67,
+                "visits": 489
+            },
+            {
+                "date": "2023-03-09T00:00:00Z",
+                "dayNumber": 68,
+                "visits": 336
+            },
+            {
+                "date": "2023-03-10T00:00:00Z",
+                "dayNumber": 69,
+                "visits": 787
+            },
+            {
+                "date": "2023-03-11T00:00:00Z",
+                "dayNumber": 70,
+                "visits": 734
+            },
+            {
+                "date": "2023-03-12T00:00:00Z",
+                "dayNumber": 71,
+                "visits": 527
+            },
+            {
+                "date": "2023-03-13T00:00:00Z",
+                "dayNumber": 72,
+                "visits": 551
+            },
+            {
+                "date": "2023-03-14T00:00:00Z",
+                "dayNumber": 73,
+                "visits": 786
+            },
+            {
+                "date": "2023-03-15T00:00:00Z",
+                "dayNumber": 74,
+                "visits": 570
+            },
+            {
+                "date": "2023-03-16T00:00:00Z",
+                "dayNumber": 75,
+                "visits": 510
+            },
+            {
+                "date": "2023-03-17T00:00:00Z",
+                "dayNumber": 76,
+                "visits": 506
+            },
+            {
+                "date": "2023-03-18T00:00:00Z",
+                "dayNumber": 77,
+                "visits": 430
+            },
+            {
+                "date": "2023-03-19T00:00:00Z",
+                "dayNumber": 78,
+                "visits": 724
+            },
+            {
+                "date": "2023-03-20T00:00:00Z",
+                "dayNumber": 79,
+                "visits": 523
+            },
+            {
+                "date": "2023-03-21T00:00:00Z",
+                "dayNumber": 80,
+                "visits": 618
+            },
+            {
+                "date": "2023-03-22T00:00:00Z",
+                "dayNumber": 81,
+                "visits": 382
+            },
+            {
+                "date": "2023-03-23T00:00:00Z",
+                "dayNumber": 82,
+                "visits": 647
+            },
+            {
+                "date": "2023-03-24T00:00:00Z",
+                "dayNumber": 83,
+                "visits": 605
+            },
+            {
+                "date": "2023-03-25T00:00:00Z",
+                "dayNumber": 84,
+                "visits": 784
+            },
+            {
+                "date": "2023-03-26T00:00:00Z",
+                "dayNumber": 85,
+                "visits": 523
+            },
+            {
+                "date": "2023-03-27T00:00:00Z",
+                "dayNumber": 86,
+                "visits": 711
+            },
+            {
+                "date": "2023-03-28T00:00:00Z",
+                "dayNumber": 87,
+                "visits": 715
+            },
+            {
+                "date": "2023-03-29T00:00:00Z",
+                "dayNumber": 88,
+                "visits": 419
+            },
+            {
+                "date": "2023-03-30T00:00:00Z",
+                "dayNumber": 89,
+                "visits": 745
+            },
+            {
+                "date": "2023-03-31T00:00:00Z",
+                "dayNumber": 90,
+                "visits": 738
+            },
+            {
+                "date": "2023-04-01T00:00:00Z",
+                "dayNumber": 91,
+                "visits": 718
+            },
+            {
+                "date": "2023-04-02T00:00:00Z",
+                "dayNumber": 92,
+                "visits": 300
+            },
+            {
+                "date": "2023-04-03T00:00:00Z",
+                "dayNumber": 93,
+                "visits": 675
+            },
+            {
+                "date": "2023-04-04T00:00:00Z",
+                "dayNumber": 94,
+                "visits": 485
+            },
+            {
+                "date": "2023-04-05T00:00:00Z",
+                "dayNumber": 95,
+                "visits": 412
+            },
+            {
+                "date": "2023-04-06T00:00:00Z",
+                "dayNumber": 96,
+                "visits": 583
+            },
+            {
+                "date": "2023-04-07T00:00:00Z",
+                "dayNumber": 97,
+                "visits": 398
+            },
+            {
+                "date": "2023-04-08T00:00:00Z",
+                "dayNumber": 98,
+                "visits": 336
+            },
+            {
+                "date": "2023-04-09T00:00:00Z",
+                "dayNumber": 99,
+                "visits": 382
+            },
+            {
+                "date": "2023-04-10T00:00:00Z",
+                "dayNumber": 100,
+                "visits": 633
+            },
+            {
+                "date": "2023-04-11T00:00:00Z",
+                "dayNumber": 101,
+                "visits": 499
+            },
+            {
+                "date": "2023-04-12T00:00:00Z",
+                "dayNumber": 102,
+                "visits": 482
+            },
+            {
+                "date": "2023-04-13T00:00:00Z",
+                "dayNumber": 103,
+                "visits": 713
+            },
+            {
+                "date": "2023-04-14T00:00:00Z",
+                "dayNumber": 104,
+                "visits": 686
+            },
+            {
+                "date": "2023-04-15T00:00:00Z",
+                "dayNumber": 105,
+                "visits": 686
+            },
+            {
+                "date": "2023-04-16T00:00:00Z",
+                "dayNumber": 106,
+                "visits": 458
+            },
+            {
+                "date": "2023-04-17T00:00:00Z",
+                "dayNumber": 107,
+                "visits": 459
+            },
+            {
+                "date": "2023-04-18T00:00:00Z",
+                "dayNumber": 108,
+                "visits": 455
+            },
+            {
+                "date": "2023-04-19T00:00:00Z",
+                "dayNumber": 109,
+                "visits": 746
+            },
+            {
+                "date": "2023-04-20T00:00:00Z",
+                "dayNumber": 110,
+                "visits": 791
+            },
+            {
+                "date": "2023-04-21T00:00:00Z",
+                "dayNumber": 111,
+                "visits": 522
+            },
+            {
+                "date": "2023-04-22T00:00:00Z",
+                "dayNumber": 112,
+                "visits": 478
+            },
+            {
+                "date": "2023-04-23T00:00:00Z",
+                "dayNumber": 113,
+                "visits": 507
+            },
+            {
+                "date": "2023-04-24T00:00:00Z",
+                "dayNumber": 114,
+                "visits": 620
+            },
+            {
+                "date": "2023-04-25T00:00:00Z",
+                "dayNumber": 115,
+                "visits": 490
+            },
+            {
+                "date": "2023-04-26T00:00:00Z",
+                "dayNumber": 116,
+                "visits": 315
+            },
+            {
+                "date": "2023-04-27T00:00:00Z",
+                "dayNumber": 117,
+                "visits": 496
+            },
+            {
+                "date": "2023-04-28T00:00:00Z",
+                "dayNumber": 118,
+                "visits": 531
+            },
+            {
+                "date": "2023-04-29T00:00:00Z",
+                "dayNumber": 119,
+                "visits": 749
+            },
+            {
+                "date": "2023-04-30T00:00:00Z",
+                "dayNumber": 120,
+                "visits": 790
+            },
+            {
+                "date": "2023-05-01T00:00:00Z",
+                "dayNumber": 121,
+                "visits": 753
+            },
+            {
+                "date": "2023-05-02T00:00:00Z",
+                "dayNumber": 122,
+                "visits": 522
+            },
+            {
+                "date": "2023-05-03T00:00:00Z",
+                "dayNumber": 123,
+                "visits": 774
+            },
+            {
+                "date": "2023-05-04T00:00:00Z",
+                "dayNumber": 124,
+                "visits": 552
+            },
+            {
+                "date": "2023-05-05T00:00:00Z",
+                "dayNumber": 125,
+                "visits": 607
+            },
+            {
+                "date": "2023-05-06T00:00:00Z",
+                "dayNumber": 126,
+                "visits": 315
+            },
+            {
+                "date": "2023-05-07T00:00:00Z",
+                "dayNumber": 127,
+                "visits": 346
+            },
+            {
+                "date": "2023-05-08T00:00:00Z",
+                "dayNumber": 128,
+                "visits": 405
+            },
+            {
+                "date": "2023-05-09T00:00:00Z",
+                "dayNumber": 129,
+                "visits": 364
+            },
+            {
+                "date": "2023-05-10T00:00:00Z",
+                "dayNumber": 130,
+                "visits": 614
+            },
+            {
+                "date": "2023-05-11T00:00:00Z",
+                "dayNumber": 131,
+                "visits": 380
+            },
+            {
+                "date": "2023-05-12T00:00:00Z",
+                "dayNumber": 132,
+                "visits": 377
+            },
+            {
+                "date": "2023-05-13T00:00:00Z",
+                "dayNumber": 133,
+                "visits": 437
+            },
+            {
+                "date": "2023-05-14T00:00:00Z",
+                "dayNumber": 134,
+                "visits": 317
+            },
+            {
+                "date": "2023-05-15T00:00:00Z",
+                "dayNumber": 135,
+                "visits": 371
+            },
+            {
+                "date": "2023-05-16T00:00:00Z",
+                "dayNumber": 136,
+                "visits": 577
+            },
+            {
+                "date": "2023-05-17T00:00:00Z",
+                "dayNumber": 137,
+                "visits": 533
+            },
+            {
+                "date": "2023-05-18T00:00:00Z",
+                "dayNumber": 138,
+                "visits": 495
+            },
+            {
+                "date": "2023-05-19T00:00:00Z",
+                "dayNumber": 139,
+                "visits": 322
+            },
+            {
+                "date": "2023-05-20T00:00:00Z",
+                "dayNumber": 140,
+                "visits": 737
+            },
+            {
+                "date": "2023-05-21T00:00:00Z",
+                "dayNumber": 141,
+                "visits": 323
+            },
+            {
+                "date": "2023-05-22T00:00:00Z",
+                "dayNumber": 142,
+                "visits": 629
+            },
+            {
+                "date": "2023-05-23T00:00:00Z",
+                "dayNumber": 143,
+                "visits": 395
+            },
+            {
+                "date": "2023-05-24T00:00:00Z",
+                "dayNumber": 144,
+                "visits": 749
+            },
+            {
+                "date": "2023-05-25T00:00:00Z",
+                "dayNumber": 145,
+                "visits": 739
+            },
+            {
+                "date": "2023-05-26T00:00:00Z",
+                "dayNumber": 146,
+                "visits": 384
+            },
+            {
+                "date": "2023-05-27T00:00:00Z",
+                "dayNumber": 147,
+                "visits": 524
+            },
+            {
+                "date": "2023-05-28T00:00:00Z",
+                "dayNumber": 148,
+                "visits": 405
+            },
+            {
+                "date": "2023-05-29T00:00:00Z",
+                "dayNumber": 149,
+                "visits": 404
+            },
+            {
+                "date": "2023-05-30T00:00:00Z",
+                "dayNumber": 150,
+                "visits": 710
+            },
+            {
+                "date": "2023-05-31T00:00:00Z",
+                "dayNumber": 151,
+                "visits": 793
+            },
+            {
+                "date": "2023-06-01T00:00:00Z",
+                "dayNumber": 152,
+                "visits": 637
+            },
+            {
+                "date": "2023-06-02T00:00:00Z",
+                "dayNumber": 153,
+                "visits": 383
+            },
+            {
+                "date": "2023-06-03T00:00:00Z",
+                "dayNumber": 154,
+                "visits": 567
+            },
+            {
+                "date": "2023-06-04T00:00:00Z",
+                "dayNumber": 155,
+                "visits": 770
+            },
+            {
+                "date": "2023-06-05T00:00:00Z",
+                "dayNumber": 156,
+                "visits": 633
+            },
+            {
+                "date": "2023-06-06T00:00:00Z",
+                "dayNumber": 157,
+                "visits": 369
+            },
+            {
+                "date": "2023-06-07T00:00:00Z",
+                "dayNumber": 158,
+                "visits": 355
+            },
+            {
+                "date": "2023-06-08T00:00:00Z",
+                "dayNumber": 159,
+                "visits": 306
+            },
+            {
+                "date": "2023-06-09T00:00:00Z",
+                "dayNumber": 160,
+                "visits": 423
+            },
+            {
+                "date": "2023-06-10T00:00:00Z",
+                "dayNumber": 161,
+                "visits": 667
+            },
+            {
+                "date": "2023-06-11T00:00:00Z",
+                "dayNumber": 162,
+                "visits": 362
+            },
+            {
+                "date": "2023-06-12T00:00:00Z",
+                "dayNumber": 163,
+                "visits": 568
+            },
+            {
+                "date": "2023-06-13T00:00:00Z",
+                "dayNumber": 164,
+                "visits": 546
+            },
+            {
+                "date": "2023-06-14T00:00:00Z",
+                "dayNumber": 165,
+                "visits": 469
+            },
+            {
+                "date": "2023-06-15T00:00:00Z",
+                "dayNumber": 166,
+                "visits": 313
+            },
+            {
+                "date": "2023-06-16T00:00:00Z",
+                "dayNumber": 167,
+                "visits": 498
+            },
+            {
+                "date": "2023-06-17T00:00:00Z",
+                "dayNumber": 168,
+                "visits": 337
+            },
+            {
+                "date": "2023-06-18T00:00:00Z",
+                "dayNumber": 169,
+                "visits": 380
+            },
+            {
+                "date": "2023-06-19T00:00:00Z",
+                "dayNumber": 170,
+                "visits": 349
+            },
+            {
+                "date": "2023-06-20T00:00:00Z",
+                "dayNumber": 171,
+                "visits": 583
+            },
+            {
+                "date": "2023-06-21T00:00:00Z",
+                "dayNumber": 172,
+                "visits": 387
+            },
+            {
+                "date": "2023-06-22T00:00:00Z",
+                "dayNumber": 173,
+                "visits": 681
+            },
+            {
+                "date": "2023-06-23T00:00:00Z",
+                "dayNumber": 174,
+                "visits": 419
+            },
+            {
+                "date": "2023-06-24T00:00:00Z",
+                "dayNumber": 175,
+                "visits": 698
+            },
+            {
+                "date": "2023-06-25T00:00:00Z",
+                "dayNumber": 176,
+                "visits": 373
+            },
+            {
+                "date": "2023-06-26T00:00:00Z",
+                "dayNumber": 177,
+                "visits": 694
+            },
+            {
+                "date": "2023-06-27T00:00:00Z",
+                "dayNumber": 178,
+                "visits": 374
+            },
+            {
+                "date": "2023-06-28T00:00:00Z",
+                "dayNumber": 179,
+                "visits": 683
+            },
+            {
+                "date": "2023-06-29T00:00:00Z",
+                "dayNumber": 180,
+                "visits": 502
+            },
+            {
+                "date": "2023-06-30T00:00:00Z",
+                "dayNumber": 181,
+                "visits": 774
+            },
+            {
+                "date": "2023-07-01T00:00:00Z",
+                "dayNumber": 182,
+                "visits": 397
+            },
+            {
+                "date": "2023-07-02T00:00:00Z",
+                "dayNumber": 183,
+                "visits": 482
+            },
+            {
+                "date": "2023-07-03T00:00:00Z",
+                "dayNumber": 184,
+                "visits": 449
+            },
+            {
+                "date": "2023-07-04T00:00:00Z",
+                "dayNumber": 185,
+                "visits": 741
+            },
+            {
+                "date": "2023-07-05T00:00:00Z",
+                "dayNumber": 186,
+                "visits": 665
+            },
+            {
+                "date": "2023-07-06T00:00:00Z",
+                "dayNumber": 187,
+                "visits": 727
+            },
+            {
+                "date": "2023-07-07T00:00:00Z",
+                "dayNumber": 188,
+                "visits": 576
+            },
+            {
+                "date": "2023-07-08T00:00:00Z",
+                "dayNumber": 189,
+                "visits": 627
+            },
+            {
+                "date": "2023-07-09T00:00:00Z",
+                "dayNumber": 190,
+                "visits": 409
+            },
+            {
+                "date": "2023-07-10T00:00:00Z",
+                "dayNumber": 191,
+                "visits": 331
+            },
+            {
+                "date": "2023-07-11T00:00:00Z",
+                "dayNumber": 192,
+                "visits": 330
+            },
+            {
+                "date": "2023-07-12T00:00:00Z",
+                "dayNumber": 193,
+                "visits": 400
+            },
+            {
+                "date": "2023-07-13T00:00:00Z",
+                "dayNumber": 194,
+                "visits": 700
+            },
+            {
+                "date": "2023-07-14T00:00:00Z",
+                "dayNumber": 195,
+                "visits": 464
+            },
+            {
+                "date": "2023-07-15T00:00:00Z",
+                "dayNumber": 196,
+                "visits": 418
+            },
+            {
+                "date": "2023-07-16T00:00:00Z",
+                "dayNumber": 197,
+                "visits": 460
+            },
+            {
+                "date": "2023-07-17T00:00:00Z",
+                "dayNumber": 198,
+                "visits": 498
+            },
+            {
+                "date": "2023-07-18T00:00:00Z",
+                "dayNumber": 199,
+                "visits": 579
+            },
+            {
+                "date": "2023-07-19T00:00:00Z",
+                "dayNumber": 200,
+                "visits": 496
+            },
+            {
+                "date": "2023-07-20T00:00:00Z",
+                "dayNumber": 201,
+                "visits": 706
+            },
+            {
+                "date": "2023-07-21T00:00:00Z",
+                "dayNumber": 202,
+                "visits": 386
+            },
+            {
+                "date": "2023-07-22T00:00:00Z",
+                "dayNumber": 203,
+                "visits": 612
+            },
+            {
+                "date": "2023-07-23T00:00:00Z",
+                "dayNumber": 204,
+                "visits": 728
+            },
+            {
+                "date": "2023-07-24T00:00:00Z",
+                "dayNumber": 205,
+                "visits": 714
+            },
+            {
+                "date": "2023-07-25T00:00:00Z",
+                "dayNumber": 206,
+                "visits": 476
+            },
+            {
+                "date": "2023-07-26T00:00:00Z",
+                "dayNumber": 207,
+                "visits": 569
+            },
+            {
+                "date": "2023-07-27T00:00:00Z",
+                "dayNumber": 208,
+                "visits": 563
+            },
+            {
+                "date": "2023-07-28T00:00:00Z",
+                "dayNumber": 209,
+                "visits": 535
+            },
+            {
+                "date": "2023-07-29T00:00:00Z",
+                "dayNumber": 210,
+                "visits": 772
+            },
+            {
+                "date": "2023-07-30T00:00:00Z",
+                "dayNumber": 211,
+                "visits": 774
+            },
+            {
+                "date": "2023-07-31T00:00:00Z",
+                "dayNumber": 212,
+                "visits": 672
+            },
+            {
+                "date": "2023-08-01T00:00:00Z",
+                "dayNumber": 213,
+                "visits": 537
+            },
+            {
+                "date": "2023-08-02T00:00:00Z",
+                "dayNumber": 214,
+                "visits": 384
+            },
+            {
+                "date": "2023-08-03T00:00:00Z",
+                "dayNumber": 215,
+                "visits": 559
+            },
+            {
+                "date": "2023-08-04T00:00:00Z",
+                "dayNumber": 216,
+                "visits": 732
+            },
+            {
+                "date": "2023-08-05T00:00:00Z",
+                "dayNumber": 217,
+                "visits": 300
+            },
+            {
+                "date": "2023-08-06T00:00:00Z",
+                "dayNumber": 218,
+                "visits": 537
+            },
+            {
+                "date": "2023-08-07T00:00:00Z",
+                "dayNumber": 219,
+                "visits": 510
+            },
+            {
+                "date": "2023-08-08T00:00:00Z",
+                "dayNumber": 220,
+                "visits": 517
+            },
+            {
+                "date": "2023-08-09T00:00:00Z",
+                "dayNumber": 221,
+                "visits": 469
+            },
+            {
+                "date": "2023-08-10T00:00:00Z",
+                "dayNumber": 222,
+                "visits": 687
+            },
+            {
+                "date": "2023-08-11T00:00:00Z",
+                "dayNumber": 223,
+                "visits": 310
+            },
+            {
+                "date": "2023-08-12T00:00:00Z",
+                "dayNumber": 224,
+                "visits": 395
+            },
+            {
+                "date": "2023-08-13T00:00:00Z",
+                "dayNumber": 225,
+                "visits": 308
+            },
+            {
+                "date": "2023-08-14T00:00:00Z",
+                "dayNumber": 226,
+                "visits": 568
+            },
+            {
+                "date": "2023-08-15T00:00:00Z",
+                "dayNumber": 227,
+                "visits": 519
+            },
+            {
+                "date": "2023-08-16T00:00:00Z",
+                "dayNumber": 228,
+                "visits": 772
+            },
+            {
+                "date": "2023-08-17T00:00:00Z",
+                "dayNumber": 229,
+                "visits": 635
+            },
+            {
+                "date": "2023-08-18T00:00:00Z",
+                "dayNumber": 230,
+                "visits": 497
+            },
+            {
+                "date": "2023-08-19T00:00:00Z",
+                "dayNumber": 231,
+                "visits": 331
+            },
+            {
+                "date": "2023-08-20T00:00:00Z",
+                "dayNumber": 232,
+                "visits": 391
+            },
+            {
+                "date": "2023-08-21T00:00:00Z",
+                "dayNumber": 233,
+                "visits": 488
+            },
+            {
+                "date": "2023-08-22T00:00:00Z",
+                "dayNumber": 234,
+                "visits": 374
+            },
+            {
+                "date": "2023-08-23T00:00:00Z",
+                "dayNumber": 235,
+                "visits": 792
+            },
+            {
+                "date": "2023-08-24T00:00:00Z",
+                "dayNumber": 236,
+                "visits": 461
+            },
+            {
+                "date": "2023-08-25T00:00:00Z",
+                "dayNumber": 237,
+                "visits": 399
+            },
+            {
+                "date": "2023-08-26T00:00:00Z",
+                "dayNumber": 238,
+                "visits": 601
+            },
+            {
+                "date": "2023-08-27T00:00:00Z",
+                "dayNumber": 239,
+                "visits": 548
+            },
+            {
+                "date": "2023-08-28T00:00:00Z",
+                "dayNumber": 240,
+                "visits": 648
+            },
+            {
+                "date": "2023-08-29T00:00:00Z",
+                "dayNumber": 241,
+                "visits": 614
+            },
+            {
+                "date": "2023-08-30T00:00:00Z",
+                "dayNumber": 242,
+                "visits": 618
+            },
+            {
+                "date": "2023-08-31T00:00:00Z",
+                "dayNumber": 243,
+                "visits": 346
+            },
+            {
+                "date": "2023-09-01T00:00:00Z",
+                "dayNumber": 244,
+                "visits": 794
+            },
+            {
+                "date": "2023-09-02T00:00:00Z",
+                "dayNumber": 245,
+                "visits": 754
+            },
+            {
+                "date": "2023-09-03T00:00:00Z",
+                "dayNumber": 246,
+                "visits": 377
+            },
+            {
+                "date": "2023-09-04T00:00:00Z",
+                "dayNumber": 247,
+                "visits": 776
+            },
+            {
+                "date": "2023-09-05T00:00:00Z",
+                "dayNumber": 248,
+                "visits": 421
+            },
+            {
+                "date": "2023-09-06T00:00:00Z",
+                "dayNumber": 249,
+                "visits": 642
+            },
+            {
+                "date": "2023-09-07T00:00:00Z",
+                "dayNumber": 250,
+                "visits": 526
+            },
+            {
+                "date": "2023-09-08T00:00:00Z",
+                "dayNumber": 251,
+                "visits": 589
+            },
+            {
+                "date": "2023-09-09T00:00:00Z",
+                "dayNumber": 252,
+                "visits": 499
+            },
+            {
+                "date": "2023-09-10T00:00:00Z",
+                "dayNumber": 253,
+                "visits": 524
+            },
+            {
+                "date": "2023-09-11T00:00:00Z",
+                "dayNumber": 254,
+                "visits": 566
+            },
+            {
+                "date": "2023-09-12T00:00:00Z",
+                "dayNumber": 255,
+                "visits": 339
+            },
+            {
+                "date": "2023-09-13T00:00:00Z",
+                "dayNumber": 256,
+                "visits": 368
+            },
+            {
+                "date": "2023-09-14T00:00:00Z",
+                "dayNumber": 257,
+                "visits": 716
+            },
+            {
+                "date": "2023-09-15T00:00:00Z",
+                "dayNumber": 258,
+                "visits": 698
+            },
+            {
+                "date": "2023-09-16T00:00:00Z",
+                "dayNumber": 259,
+                "visits": 424
+            },
+            {
+                "date": "2023-09-17T00:00:00Z",
+                "dayNumber": 260,
+                "visits": 576
+            },
+            {
+                "date": "2023-09-18T00:00:00Z",
+                "dayNumber": 261,
+                "visits": 585
+            },
+            {
+                "date": "2023-09-19T00:00:00Z",
+                "dayNumber": 262,
+                "visits": 735
+            },
+            {
+                "date": "2023-09-20T00:00:00Z",
+                "dayNumber": 263,
+                "visits": 513
+            },
+            {
+                "date": "2023-09-21T00:00:00Z",
+                "dayNumber": 264,
+                "visits": 380
+            },
+            {
+                "date": "2023-09-22T00:00:00Z",
+                "dayNumber": 265,
+                "visits": 388
+            },
+            {
+                "date": "2023-09-23T00:00:00Z",
+                "dayNumber": 266,
+                "visits": 795
+            },
+            {
+                "date": "2023-09-24T00:00:00Z",
+                "dayNumber": 267,
+                "visits": 479
+            },
+            {
+                "date": "2023-09-25T00:00:00Z",
+                "dayNumber": 268,
+                "visits": 776
+            },
+            {
+                "date": "2023-09-26T00:00:00Z",
+                "dayNumber": 269,
+                "visits": 717
+            },
+            {
+                "date": "2023-09-27T00:00:00Z",
+                "dayNumber": 270,
+                "visits": 317
+            },
+            {
+                "date": "2023-09-28T00:00:00Z",
+                "dayNumber": 271,
+                "visits": 723
+            },
+            {
+                "date": "2023-09-29T00:00:00Z",
+                "dayNumber": 272,
+                "visits": 559
+            },
+            {
+                "date": "2023-09-30T00:00:00Z",
+                "dayNumber": 273,
+                "visits": 591
+            },
+            {
+                "date": "2023-10-01T00:00:00Z",
+                "dayNumber": 274,
+                "visits": 565
+            },
+            {
+                "date": "2023-10-02T00:00:00Z",
+                "dayNumber": 275,
+                "visits": 786
+            },
+            {
+                "date": "2023-10-03T00:00:00Z",
+                "dayNumber": 276,
+                "visits": 531
+            },
+            {
+                "date": "2023-10-04T00:00:00Z",
+                "dayNumber": 277,
+                "visits": 329
+            },
+            {
+                "date": "2023-10-05T00:00:00Z",
+                "dayNumber": 278,
+                "visits": 501
+            },
+            {
+                "date": "2023-10-06T00:00:00Z",
+                "dayNumber": 279,
+                "visits": 707
+            },
+            {
+                "date": "2023-10-07T00:00:00Z",
+                "dayNumber": 280,
+                "visits": 336
+            },
+            {
+                "date": "2023-10-08T00:00:00Z",
+                "dayNumber": 281,
+                "visits": 641
+            },
+            {
+                "date": "2023-10-09T00:00:00Z",
+                "dayNumber": 282,
+                "visits": 441
+            },
+            {
+                "date": "2023-10-10T00:00:00Z",
+                "dayNumber": 283,
+                "visits": 614
+            },
+            {
+                "date": "2023-10-11T00:00:00Z",
+                "dayNumber": 284,
+                "visits": 623
+            },
+            {
+                "date": "2023-10-12T00:00:00Z",
+                "dayNumber": 285,
+                "visits": 581
+            },
+            {
+                "date": "2023-10-13T00:00:00Z",
+                "dayNumber": 286,
+                "visits": 489
+            },
+            {
+                "date": "2023-10-14T00:00:00Z",
+                "dayNumber": 287,
+                "visits": 653
+            },
+            {
+                "date": "2023-10-15T00:00:00Z",
+                "dayNumber": 288,
+                "visits": 533
+            },
+            {
+                "date": "2023-10-16T00:00:00Z",
+                "dayNumber": 289,
+                "visits": 327
+            },
+            {
+                "date": "2023-10-17T00:00:00Z",
+                "dayNumber": 290,
+                "visits": 733
+            },
+            {
+                "date": "2023-10-18T00:00:00Z",
+                "dayNumber": 291,
+                "visits": 688
+            },
+            {
+                "date": "2023-10-19T00:00:00Z",
+                "dayNumber": 292,
+                "visits": 314
+            },
+            {
+                "date": "2023-10-20T00:00:00Z",
+                "dayNumber": 293,
+                "visits": 541
+            },
+            {
+                "date": "2023-10-21T00:00:00Z",
+                "dayNumber": 294,
+                "visits": 383
+            },
+            {
+                "date": "2023-10-22T00:00:00Z",
+                "dayNumber": 295,
+                "visits": 582
+            },
+            {
+                "date": "2023-10-23T00:00:00Z",
+                "dayNumber": 296,
+                "visits": 775
+            },
+            {
+                "date": "2023-10-24T00:00:00Z",
+                "dayNumber": 297,
+                "visits": 751
+            },
+            {
+                "date": "2023-10-25T00:00:00Z",
+                "dayNumber": 298,
+                "visits": 451
+            },
+            {
+                "date": "2023-10-26T00:00:00Z",
+                "dayNumber": 299,
+                "visits": 715
+            },
+            {
+                "date": "2023-10-27T00:00:00Z",
+                "dayNumber": 300,
+                "visits": 375
+            },
+            {
+                "date": "2023-10-28T00:00:00Z",
+                "dayNumber": 301,
+                "visits": 647
+            },
+            {
+                "date": "2023-10-29T00:00:00Z",
+                "dayNumber": 302,
+                "visits": 363
+            },
+            {
+                "date": "2023-10-30T00:00:00Z",
+                "dayNumber": 303,
+                "visits": 319
+            },
+            {
+                "date": "2023-10-31T00:00:00Z",
+                "dayNumber": 304,
+                "visits": 766
+            },
+            {
+                "date": "2023-11-01T00:00:00Z",
+                "dayNumber": 305,
+                "visits": 402
+            },
+            {
+                "date": "2023-11-02T00:00:00Z",
+                "dayNumber": 306,
+                "visits": 604
+            },
+            {
+                "date": "2023-11-03T00:00:00Z",
+                "dayNumber": 307,
+                "visits": 430
+            },
+            {
+                "date": "2023-11-04T00:00:00Z",
+                "dayNumber": 308,
+                "visits": 399
+            },
+            {
+                "date": "2023-11-05T00:00:00Z",
+                "dayNumber": 309,
+                "visits": 401
+            },
+            {
+                "date": "2023-11-06T00:00:00Z",
+                "dayNumber": 310,
+                "visits": 685
+            },
+            {
+                "date": "2023-11-07T00:00:00Z",
+                "dayNumber": 311,
+                "visits": 659
+            },
+            {
+                "date": "2023-11-08T00:00:00Z",
+                "dayNumber": 312,
+                "visits": 631
+            },
+            {
+                "date": "2023-11-09T00:00:00Z",
+                "dayNumber": 313,
+                "visits": 533
+            },
+            {
+                "date": "2023-11-10T00:00:00Z",
+                "dayNumber": 314,
+                "visits": 614
+            },
+            {
+                "date": "2023-11-11T00:00:00Z",
+                "dayNumber": 315,
+                "visits": 675
+            },
+            {
+                "date": "2023-11-12T00:00:00Z",
+                "dayNumber": 316,
+                "visits": 401
+            },
+            {
+                "date": "2023-11-13T00:00:00Z",
+                "dayNumber": 317,
+                "visits": 797
+            },
+            {
+                "date": "2023-11-14T00:00:00Z",
+                "dayNumber": 318,
+                "visits": 697
+            },
+            {
+                "date": "2023-11-15T00:00:00Z",
+                "dayNumber": 319,
+                "visits": 416
+            },
+            {
+                "date": "2023-11-16T00:00:00Z",
+                "dayNumber": 320,
+                "visits": 730
+            },
+            {
+                "date": "2023-11-17T00:00:00Z",
+                "dayNumber": 321,
+                "visits": 553
+            },
+            {
+                "date": "2023-11-18T00:00:00Z",
+                "dayNumber": 322,
+                "visits": 728
+            },
+            {
+                "date": "2023-11-19T00:00:00Z",
+                "dayNumber": 323,
+                "visits": 746
+            },
+            {
+                "date": "2023-11-20T00:00:00Z",
+                "dayNumber": 324,
+                "visits": 636
+            },
+            {
+                "date": "2023-11-21T00:00:00Z",
+                "dayNumber": 325,
+                "visits": 342
+            },
+            {
+                "date": "2023-11-22T00:00:00Z",
+                "dayNumber": 326,
+                "visits": 781
+            },
+            {
+                "date": "2023-11-23T00:00:00Z",
+                "dayNumber": 327,
+                "visits": 628
+            },
+            {
+                "date": "2023-11-24T00:00:00Z",
+                "dayNumber": 328,
+                "visits": 681
+            },
+            {
+                "date": "2023-11-25T00:00:00Z",
+                "dayNumber": 329,
+                "visits": 745
+            },
+            {
+                "date": "2023-11-26T00:00:00Z",
+                "dayNumber": 330,
+                "visits": 310
+            },
+            {
+                "date": "2023-11-27T00:00:00Z",
+                "dayNumber": 331,
+                "visits": 441
+            },
+            {
+                "date": "2023-11-28T00:00:00Z",
+                "dayNumber": 332,
+                "visits": 752
+            },
+            {
+                "date": "2023-11-29T00:00:00Z",
+                "dayNumber": 333,
+                "visits": 524
+            },
+            {
+                "date": "2023-11-30T00:00:00Z",
+                "dayNumber": 334,
+                "visits": 747
+            },
+            {
+                "date": "2023-12-01T00:00:00Z",
+                "dayNumber": 335,
+                "visits": 426
+            },
+            {
+                "date": "2023-12-02T00:00:00Z",
+                "dayNumber": 336,
+                "visits": 426
+            },
+            {
+                "date": "2023-12-03T00:00:00Z",
+                "dayNumber": 337,
+                "visits": 648
+            },
+            {
+                "date": "2023-12-04T00:00:00Z",
+                "dayNumber": 338,
+                "visits": 438
+            },
+            {
+                "date": "2023-12-05T00:00:00Z",
+                "dayNumber": 339,
+                "visits": 495
+            },
+            {
+                "date": "2023-12-06T00:00:00Z",
+                "dayNumber": 340,
+                "visits": 531
+            },
+            {
+                "date": "2023-12-07T00:00:00Z",
+                "dayNumber": 341,
+                "visits": 490
+            },
+            {
+                "date": "2023-12-08T00:00:00Z",
+                "dayNumber": 342,
+                "visits": 481
+            },
+            {
+                "date": "2023-12-09T00:00:00Z",
+                "dayNumber": 343,
+                "visits": 726
+            },
+            {
+                "date": "2023-12-10T00:00:00Z",
+                "dayNumber": 344,
+                "visits": 464
+            },
+            {
+                "date": "2023-12-11T00:00:00Z",
+                "dayNumber": 345,
+                "visits": 578
+            },
+            {
+                "date": "2023-12-12T00:00:00Z",
+                "dayNumber": 346,
+                "visits": 375
+            },
+            {
+                "date": "2023-12-13T00:00:00Z",
+                "dayNumber": 347,
+                "visits": 460
+            },
+            {
+                "date": "2023-12-14T00:00:00Z",
+                "dayNumber": 348,
+                "visits": 491
+            },
+            {
+                "date": "2023-12-15T00:00:00Z",
+                "dayNumber": 349,
+                "visits": 461
+            },
+            {
+                "date": "2023-12-16T00:00:00Z",
+                "dayNumber": 350,
+                "visits": 608
+            },
+            {
+                "date": "2023-12-17T00:00:00Z",
+                "dayNumber": 351,
+                "visits": 796
+            },
+            {
+                "date": "2023-12-18T00:00:00Z",
+                "dayNumber": 352,
+                "visits": 399
+            },
+            {
+                "date": "2023-12-19T00:00:00Z",
+                "dayNumber": 353,
+                "visits": 397
+            },
+            {
+                "date": "2023-12-20T00:00:00Z",
+                "dayNumber": 354,
+                "visits": 785
+            },
+            {
+                "date": "2023-12-21T00:00:00Z",
+                "dayNumber": 355,
+                "visits": 555
+            },
+            {
+                "date": "2023-12-22T00:00:00Z",
+                "dayNumber": 356,
+                "visits": 551
+            },
+            {
+                "date": "2023-12-23T00:00:00Z",
+                "dayNumber": 357,
+                "visits": 359
+            },
+            {
+                "date": "2023-12-24T00:00:00Z",
+                "dayNumber": 358,
+                "visits": 736
+            },
+            {
+                "date": "2023-12-25T00:00:00Z",
+                "dayNumber": 359,
+                "visits": 391
+            },
+            {
+                "date": "2023-12-26T00:00:00Z",
+                "dayNumber": 360,
+                "visits": 590
+            },
+            {
+                "date": "2023-12-27T00:00:00Z",
+                "dayNumber": 361,
+                "visits": 327
+            },
+            {
+                "date": "2023-12-28T00:00:00Z",
+                "dayNumber": 362,
+                "visits": 784
+            },
+            {
+                "date": "2023-12-29T00:00:00Z",
+                "dayNumber": 363,
+                "visits": 317
+            },
+            {
+                "date": "2023-12-30T00:00:00Z",
+                "dayNumber": 364,
+                "visits": 721
+            },
+            {
+                "date": "2023-12-31T00:00:00Z",
+                "dayNumber": 365,
+                "visits": 550
+            }
+        ],
+        "weeklyVisits": [
+            {
+                "startDate": "2023-01-01T00:00:00Z",
+                "endDate": "2023-01-07T00:00:00Z",
+                "weekNumber": 1,
+                "visits": 3707
+            },
+            {
+                "startDate": "2023-01-08T00:00:00Z",
+                "endDate": "2023-01-14T00:00:00Z",
+                "weekNumber": 2,
+                "visits": 3876
+            },
+            {
+                "startDate": "2023-01-15T00:00:00Z",
+                "endDate": "2023-01-21T00:00:00Z",
+                "weekNumber": 3,
+                "visits": 3706
+            },
+            {
+                "startDate": "2023-01-22T00:00:00Z",
+                "endDate": "2023-01-28T00:00:00Z",
+                "weekNumber": 4,
+                "visits": 3629
+            },
+            {
+                "startDate": "2023-01-29T00:00:00Z",
+                "endDate": "2023-02-04T00:00:00Z",
+                "weekNumber": 5,
+                "visits": 3713
+            },
+            {
+                "startDate": "2023-02-05T00:00:00Z",
+                "endDate": "2023-02-11T00:00:00Z",
+                "weekNumber": 6,
+                "visits": 3481
+            },
+            {
+                "startDate": "2023-02-12T00:00:00Z",
+                "endDate": "2023-02-18T00:00:00Z",
+                "weekNumber": 7,
+                "visits": 3712
+            },
+            {
+                "startDate": "2023-02-19T00:00:00Z",
+                "endDate": "2023-02-25T00:00:00Z",
+                "weekNumber": 8,
+                "visits": 2947
+            },
+            {
+                "startDate": "2023-02-26T00:00:00Z",
+                "endDate": "2023-03-04T00:00:00Z",
+                "weekNumber": 9,
+                "visits": 4670
+            },
+            {
+                "startDate": "2023-03-05T00:00:00Z",
+                "endDate": "2023-03-11T00:00:00Z",
+                "weekNumber": 10,
+                "visits": 3906
+            },
+            {
+                "startDate": "2023-03-12T00:00:00Z",
+                "endDate": "2023-03-18T00:00:00Z",
+                "weekNumber": 11,
+                "visits": 3880
+            },
+            {
+                "startDate": "2023-03-19T00:00:00Z",
+                "endDate": "2023-03-25T00:00:00Z",
+                "weekNumber": 12,
+                "visits": 4283
+            },
+            {
+                "startDate": "2023-03-26T00:00:00Z",
+                "endDate": "2023-04-01T00:00:00Z",
+                "weekNumber": 13,
+                "visits": 4569
+            },
+            {
+                "startDate": "2023-04-02T00:00:00Z",
+                "endDate": "2023-04-08T00:00:00Z",
+                "weekNumber": 14,
+                "visits": 3189
+            },
+            {
+                "startDate": "2023-04-09T00:00:00Z",
+                "endDate": "2023-04-15T00:00:00Z",
+                "weekNumber": 15,
+                "visits": 4081
+            },
+            {
+                "startDate": "2023-04-16T00:00:00Z",
+                "endDate": "2023-04-22T00:00:00Z",
+                "weekNumber": 16,
+                "visits": 3909
+            },
+            {
+                "startDate": "2023-04-23T00:00:00Z",
+                "endDate": "2023-04-29T00:00:00Z",
+                "weekNumber": 17,
+                "visits": 3708
+            },
+            {
+                "startDate": "2023-04-30T00:00:00Z",
+                "endDate": "2023-05-06T00:00:00Z",
+                "weekNumber": 18,
+                "visits": 4313
+            },
+            {
+                "startDate": "2023-05-07T00:00:00Z",
+                "endDate": "2023-05-13T00:00:00Z",
+                "weekNumber": 19,
+                "visits": 2923
+            },
+            {
+                "startDate": "2023-05-14T00:00:00Z",
+                "endDate": "2023-05-20T00:00:00Z",
+                "weekNumber": 20,
+                "visits": 3352
+            },
+            {
+                "startDate": "2023-05-21T00:00:00Z",
+                "endDate": "2023-05-27T00:00:00Z",
+                "weekNumber": 21,
+                "visits": 3743
+            },
+            {
+                "startDate": "2023-05-28T00:00:00Z",
+                "endDate": "2023-06-03T00:00:00Z",
+                "weekNumber": 22,
+                "visits": 3899
+            },
+            {
+                "startDate": "2023-06-04T00:00:00Z",
+                "endDate": "2023-06-10T00:00:00Z",
+                "weekNumber": 23,
+                "visits": 3523
+            },
+            {
+                "startDate": "2023-06-11T00:00:00Z",
+                "endDate": "2023-06-17T00:00:00Z",
+                "weekNumber": 24,
+                "visits": 3093
+            },
+            {
+                "startDate": "2023-06-18T00:00:00Z",
+                "endDate": "2023-06-24T00:00:00Z",
+                "weekNumber": 25,
+                "visits": 3497
+            },
+            {
+                "startDate": "2023-06-25T00:00:00Z",
+                "endDate": "2023-07-01T00:00:00Z",
+                "weekNumber": 26,
+                "visits": 3797
+            },
+            {
+                "startDate": "2023-07-02T00:00:00Z",
+                "endDate": "2023-07-08T00:00:00Z",
+                "weekNumber": 27,
+                "visits": 4267
+            },
+            {
+                "startDate": "2023-07-09T00:00:00Z",
+                "endDate": "2023-07-15T00:00:00Z",
+                "weekNumber": 28,
+                "visits": 3052
+            },
+            {
+                "startDate": "2023-07-16T00:00:00Z",
+                "endDate": "2023-07-22T00:00:00Z",
+                "weekNumber": 29,
+                "visits": 3737
+            },
+            {
+                "startDate": "2023-07-23T00:00:00Z",
+                "endDate": "2023-07-29T00:00:00Z",
+                "weekNumber": 30,
+                "visits": 4357
+            },
+            {
+                "startDate": "2023-07-30T00:00:00Z",
+                "endDate": "2023-08-05T00:00:00Z",
+                "weekNumber": 31,
+                "visits": 3958
+            },
+            {
+                "startDate": "2023-08-06T00:00:00Z",
+                "endDate": "2023-08-12T00:00:00Z",
+                "weekNumber": 32,
+                "visits": 3425
+            },
+            {
+                "startDate": "2023-08-13T00:00:00Z",
+                "endDate": "2023-08-19T00:00:00Z",
+                "weekNumber": 33,
+                "visits": 3630
+            },
+            {
+                "startDate": "2023-08-20T00:00:00Z",
+                "endDate": "2023-08-26T00:00:00Z",
+                "weekNumber": 34,
+                "visits": 3506
+            },
+            {
+                "startDate": "2023-08-27T00:00:00Z",
+                "endDate": "2023-09-02T00:00:00Z",
+                "weekNumber": 35,
+                "visits": 4322
+            },
+            {
+                "startDate": "2023-09-03T00:00:00Z",
+                "endDate": "2023-09-09T00:00:00Z",
+                "weekNumber": 36,
+                "visits": 3830
+            },
+            {
+                "startDate": "2023-09-10T00:00:00Z",
+                "endDate": "2023-09-16T00:00:00Z",
+                "weekNumber": 37,
+                "visits": 3635
+            },
+            {
+                "startDate": "2023-09-17T00:00:00Z",
+                "endDate": "2023-09-23T00:00:00Z",
+                "weekNumber": 38,
+                "visits": 3972
+            },
+            {
+                "startDate": "2023-09-24T00:00:00Z",
+                "endDate": "2023-09-30T00:00:00Z",
+                "weekNumber": 39,
+                "visits": 4162
+            },
+            {
+                "startDate": "2023-10-01T00:00:00Z",
+                "endDate": "2023-10-07T00:00:00Z",
+                "weekNumber": 40,
+                "visits": 3755
+            },
+            {
+                "startDate": "2023-10-08T00:00:00Z",
+                "endDate": "2023-10-14T00:00:00Z",
+                "weekNumber": 41,
+                "visits": 4042
+            },
+            {
+                "startDate": "2023-10-15T00:00:00Z",
+                "endDate": "2023-10-21T00:00:00Z",
+                "weekNumber": 42,
+                "visits": 3519
+            },
+            {
+                "startDate": "2023-10-22T00:00:00Z",
+                "endDate": "2023-10-28T00:00:00Z",
+                "weekNumber": 43,
+                "visits": 4296
+            },
+            {
+                "startDate": "2023-10-29T00:00:00Z",
+                "endDate": "2023-11-04T00:00:00Z",
+                "weekNumber": 44,
+                "visits": 3283
+            },
+            {
+                "startDate": "2023-11-05T00:00:00Z",
+                "endDate": "2023-11-11T00:00:00Z",
+                "weekNumber": 45,
+                "visits": 4198
+            },
+            {
+                "startDate": "2023-11-12T00:00:00Z",
+                "endDate": "2023-11-18T00:00:00Z",
+                "weekNumber": 46,
+                "visits": 4322
+            },
+            {
+                "startDate": "2023-11-19T00:00:00Z",
+                "endDate": "2023-11-25T00:00:00Z",
+                "weekNumber": 47,
+                "visits": 4559
+            },
+            {
+                "startDate": "2023-11-26T00:00:00Z",
+                "endDate": "2023-12-02T00:00:00Z",
+                "weekNumber": 48,
+                "visits": 3626
+            },
+            {
+                "startDate": "2023-12-03T00:00:00Z",
+                "endDate": "2023-12-09T00:00:00Z",
+                "weekNumber": 49,
+                "visits": 3809
+            },
+            {
+                "startDate": "2023-12-10T00:00:00Z",
+                "endDate": "2023-12-16T00:00:00Z",
+                "weekNumber": 50,
+                "visits": 3437
+            },
+            {
+                "startDate": "2023-12-17T00:00:00Z",
+                "endDate": "2023-12-23T00:00:00Z",
+                "weekNumber": 51,
+                "visits": 3842
+            },
+            {
+                "startDate": "2023-12-24T00:00:00Z",
+                "endDate": "2023-12-30T00:00:00Z",
+                "weekNumber": 52,
+                "visits": 3866
+            }
+        ]
+    }
+]

@@ -6,3 +6,13 @@ spring:
     name: analytics
   main:
     banner-mode: "off"
+  config:
+    import: classpath:.env[.properties]
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: ${MONGO_DATABASE}
+      username: ${MONGO_USER}
+      password: ${MONGO_PASSWORD}
+      authentication-database: admin
