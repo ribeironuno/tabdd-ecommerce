@@ -82,6 +82,30 @@ public class ShoppingCartService {
         return shoppingCartRepository.save(cart);
     }
 
+    public ShoppingCartDomain removeItemFromCart(String customerId, String itemId) {
+
+        // Get the customer's cart
+        ShoppingCartDomain cart = shoppingCartRepository.findCartByCustomerId(customerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Shopping cart not found for customer id: " + customerId));
+
+        // Find the item to remove
+        boolean removed = cart.getShoppingCartItems().removeIf(item -> item.getId().equals(itemId));
+
+        if (!removed) {
+            throw new ResourceNotFoundException("Item not found in the cart with id: " + itemId);
+        }
+
+        // Recalculate the total after item removal
+        double newTotal = cart.getShoppingCartItems().stream()
+                .mapToDouble(item -> item.getPurchasePrice() * item.getQuantity())
+                .sum();
+
+        cart.setTotal(newTotal);
+
+        // Save and return the updated cart
+        return shoppingCartRepository.save(cart);
+    }
+
     //------------------------------------------------------------------------------------------------------------------
     // HELPERS
     //------------------------------------------------------------------------------------------------------------------
