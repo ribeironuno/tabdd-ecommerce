@@ -27,5 +27,17 @@ public interface ProductRepository extends MongoRepository<ProductDomain, String
             "{ '$limit': 5 }"
     })
     List<ProductDomain> getBestSellingProducts();
+
+    @Aggregation(pipeline = {
+            "{ '$sort': { 'numReviews': -1 } }",
+            "{ '$project': { " +
+                    "'_id': 1, " +
+                    "'name': 1, " +
+                    "'numReviews': 1, " +
+                    "'suppliersList': 1, " +
+                    "} }",
+            "{ '$limit': 5 }"
+    })
+    List<ProductDomain> getMostVotedProducts();
 }
 

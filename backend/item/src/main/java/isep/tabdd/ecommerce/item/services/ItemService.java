@@ -4,6 +4,7 @@ import isep.tabdd.ecommerce.item.domain.item.ItemDomain;
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
 import isep.tabdd.ecommerce.item.domain.item.ServiceDomain;
 import isep.tabdd.ecommerce.item.dtos.BestSellingItem;
+import isep.tabdd.ecommerce.item.dtos.MostVotedItem;
 import isep.tabdd.ecommerce.item.exceptions.ResourceNotFoundException;
 import isep.tabdd.ecommerce.item.repositories.items.ProductRepository;
 import isep.tabdd.ecommerce.item.repositories.items.ServiceRepository;
@@ -21,6 +22,7 @@ public class ItemService {
     private final ServiceRepository serviceRepository;
 
     public final int NUM_OF_BEST_SELLING_ITEMS = 5;
+    public final int NUM_OF_MOST_VOTED_ITEMS = 5;
 
     public ItemService(ProductRepository productRepository, ServiceRepository serviceRepository) {
         this.productRepository = productRepository;
@@ -48,6 +50,17 @@ public class ItemService {
         itemDomains.addAll(services);
 
         return convertToBestSellingItemList(itemDomains);
+    }
+
+    public List<MostVotedItem> getMostVotedItems() {
+        List<ProductDomain> products = productRepository.getMostVotedProducts();
+        List<ServiceDomain> services = serviceRepository.getMostVotedServices();
+
+        List<ItemDomain> itemDomains = new ArrayList<>();
+        itemDomains.addAll(products);
+        itemDomains.addAll(services);
+
+        return convertToMostVotedItemList(itemDomains);
     }
 
     // Products
@@ -91,4 +104,18 @@ public class ItemService {
                 .collect(Collectors.toList());
     }
 
+    private List<MostVotedItem> convertToMostVotedItemList(List<ItemDomain> itemDomains) {
+        return itemDomains.stream()
+                .sorted(Comparator.comparingInt(ItemDomain::getNumReviews).reversed())
+                .limit(NUM_OF_MOST_VOTED_ITEMS)
+                .map(item -> {
+                    MostVotedItem mostVotedItem = new MostVotedItem();
+                    mostVotedItem.setId(item.getId());
+                    mostVotedItem.setName(item.getName());
+                    mostVotedItem.setNumReviews(item.getNumReviews());
+                    mostVotedItem.setSuppliersList(item.getSuppliersList());
+                    return mostVotedItem;
+                })
+                .collect(Collectors.toList());
+    }
 }

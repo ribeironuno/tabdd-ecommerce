@@ -27,4 +27,16 @@ public interface ServiceRepository extends MongoRepository<ServiceDomain, String
             "{ '$limit': 5 }"
     })
     List<ServiceDomain> getBestSellingServices();
+
+    @Aggregation(pipeline = {
+            "{ '$sort': { 'numReviews': -1 } }",
+            "{ '$project': { " +
+                    "'_id': 1, " +
+                    "'name': 1, " +
+                    "'numReviews': 1, " +
+                    "'suppliersList': 1, " +
+                    "} }",
+            "{ '$limit': 5 }"
+    })
+    List<ServiceDomain> getMostVotedServices();
 }

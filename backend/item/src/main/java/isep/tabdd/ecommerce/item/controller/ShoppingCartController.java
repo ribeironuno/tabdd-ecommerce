@@ -38,4 +38,12 @@ public class ShoppingCartController {
         ShoppingCartDomain updatedCart = shoppingCartService.addItemToCart(customerId, newItem);
         return new ResponseEntity<>(updatedCart, HttpStatus.OK);
     }
+
+    @PostMapping("/removeItem")
+    public ResponseEntity<ShoppingCartDomain> removeItemFromCart(
+            @RequestParam String customerId,
+            @RequestParam String itemId) {
+        ShoppingCartDomain updatedCart = shoppingCartService.removeItemFromCart(customerId, itemId);
+        return new ResponseEntity<>(updatedCart, HttpStatus.OK);
+    }
 }
