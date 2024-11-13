@@ -1,0 +1,59 @@
+package isep.taabd.ecommerce.customer.services;
+
+import isep.taabd.ecommerce.customer.domain.Address;
+import isep.taabd.ecommerce.customer.domain.Customer;
+import isep.taabd.ecommerce.customer.domain.Order;
+import isep.taabd.ecommerce.customer.domain.OrderItem;
+import isep.taabd.ecommerce.customer.dtos.CreateOrderDto;
+import isep.taabd.ecommerce.customer.dtos.OrderIdentifiersDto;
+import isep.taabd.ecommerce.customer.exceptions.CustomerNotFoundException;
+import isep.taabd.ecommerce.customer.repositories.CustomerRepository;
+import isep.taabd.ecommerce.customer.repositories.OrderRepository;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
+
+import java.util.UUID;
+
+@Service
+public class OrderService {
+
+    private final OrderRepository orderRepository;
+
+    private final CustomerRepository customerRepository;
+
+    public OrderService(OrderRepository orderRepository, CustomerRepository customerRepository) {
+        this.orderRepository = orderRepository;
+        this.customerRepository = customerRepository;
+    }
+
+    @Transactional
+    public void createOrder(CreateOrderDto orderDto) {
+        Customer c = this.customerRepository.getByAccountId(UUID.fromString(orderDto.getAccountId()))
+                .orElseThrow(CustomerNotFoundException::new);
+
+        Address deliveryAddress = new Address(
+                orderDto.getDeliveryAddress().getCountry(),
+                orderDto.getDeliveryAddress().getCity(),
+                orderDto.getDeliveryAddress().getStreet(),
+                orderDto.getDeliveryAddress().getPostalCode()
+        );
+
+        Order order = new Order(
+                c.getId(),
+                deliveryAddress,
+                orderDto.getTotal(),
+                orderDto.getDiscount(),
+                orderDto.getShippingFee(),
+                orderDto.getOrderItems()
+                        .stream().map(o -> new OrderItem(UUID.fromString(o.getPublicId()), o.getName(), o.getQuantity(),
+                                o.getUnitSalePrice())).toList()
+        );
+
+        this.orderRepository.create(order);
+        OrderIdentifiersDto ids = this.orderRepository.getIdByPublicId(order.getPublicId());
+        for (OrderItem o : order.getItems()) {
+            o.setOrderId(ids.getId());
+            this.orderRepository.createOrderItem(o);
+        }
+    }
+}
