@@ -6,3 +6,16 @@ spring:
     name: customer
   main:
     banner-mode: "off"
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:XE
+    username: C##admin
+    password: admin
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+  sql:
+    init:
+      schema-locations: classpath:schema.sql
+      mode: never
