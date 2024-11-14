@@ -56,20 +56,6 @@
         "capacity": 5000
       }
     ],
-    "warehouseStocks": [
-      {
-        "warehouseCode": "WH-001",
-        "stock": 100,
-        "liveStock": 95,
-        "minStock": 10
-      },
-      {
-        "warehouseCode": "WH-002",
-        "stock": 50,
-        "liveStock": 45,
-        "minStock": 5
-      }
-    ],
     "attribute": "Electronics",
     "physicalAttributes": [
       {
@@ -181,20 +167,6 @@
           "postalCode": "62703"
         },
         "capacity": 7000
-      }
-    ],
-    "warehouseStocks": [
-      {
-        "warehouseCode": "WH-002",
-        "stock": 30,
-        "liveStock": 28,
-        "minStock": 5
-      },
-      {
-        "warehouseCode": "WH-003",
-        "stock": 60,
-        "liveStock": 55,
-        "minStock": 10
       }
     ],
     "attribute": "Computing",

@@ -12,6 +12,13 @@ public interface ShoppingCartRepository extends MongoRepository<ShoppingCartDoma
     @Query("{}")
     List<ShoppingCartDomain> getAll();
 
+    @Query("{ '_id': ?0 }")
+    Optional<ShoppingCartDomain> findCartById(String customerId);
+
     @Query("{ 'customerId': ?0 }")
     Optional<ShoppingCartDomain> findCartByCustomerId(String customerId);
+
+    @Query("{ 'checkout.expiresAt': { $lt: ?0 } }")
+    List<ShoppingCartDomain> findExpiredShoppingCarts(long currentTimeMillis);
+
 }

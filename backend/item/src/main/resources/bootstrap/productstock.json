@@ -1,0 +1,30 @@
+[
+  {
+    "productId": "product-1",
+    "warehouseCode": "WH-001",
+    "stock": 100,
+    "liveStock": 100,
+    "minStock": 10
+  },
+  {
+    "productId": "product-1",
+    "warehouseCode": "WH-002",
+    "stock": 50,
+    "liveStock": 50,
+    "minStock": 5
+  },
+  {
+    "productId": "product-2",
+    "warehouseCode": "WH-002",
+    "stock": 30,
+    "liveStock": 30,
+    "minStock": 5
+  },
+  {
+    "productId": "product-2",
+    "warehouseCode": "WH-003",
+    "stock": 100,
+    "liveStock": 100,
+    "minStock": 10
+  }
+]

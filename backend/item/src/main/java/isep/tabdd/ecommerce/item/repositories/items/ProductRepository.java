@@ -7,6 +7,7 @@ import org.springframework.data.mongodb.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public interface ProductRepository extends MongoRepository<ProductDomain, String> {
 
@@ -27,5 +28,9 @@ public interface ProductRepository extends MongoRepository<ProductDomain, String
             "{ '$limit': 5 }"
     })
     List<ProductDomain> getBestSellingProducts();
+
+    @Query("{ '_id' : { $in : ?0 } } " )
+    Set<ProductDomain> getProductsOfIdList(Set<String> productIds);
+
 }
 
