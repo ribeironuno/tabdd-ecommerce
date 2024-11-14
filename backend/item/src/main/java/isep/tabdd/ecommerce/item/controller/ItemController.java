@@ -4,10 +4,14 @@ import isep.tabdd.ecommerce.item.domain.item.ItemDomain;
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
 import isep.tabdd.ecommerce.item.domain.item.ServiceDomain;
 import isep.tabdd.ecommerce.item.dtos.BestSellingItem;
+import isep.tabdd.ecommerce.item.dtos.MostVotedItem;
 import isep.tabdd.ecommerce.item.services.ItemService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
@@ -33,6 +37,12 @@ public class ItemController {
     public ResponseEntity<List<BestSellingItem>> getBestSelling() {
         List<BestSellingItem> bestSellingItems = itemService.getBestSellingItems();
         return new ResponseEntity<>(bestSellingItems, HttpStatus.OK);
+    }
+
+    @GetMapping("/getMostVoted")
+    public ResponseEntity<List<MostVotedItem>> getMostVoted() {
+        List<MostVotedItem> mostVotedItems = itemService.getMostVotedItems();
+        return new ResponseEntity<>(mostVotedItems, HttpStatus.OK);
     }
 
     // Products

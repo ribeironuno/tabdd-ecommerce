@@ -41,6 +41,14 @@ public class ShoppingCartController {
         return new ResponseEntity<>(updatedCart, HttpStatus.OK);
     }
 
+    @PostMapping("/removeItem")
+    public ResponseEntity<ShoppingCartDomain> removeItemFromCart(
+            @RequestParam String customerId,
+            @RequestParam String itemId) {
+        ShoppingCartDomain updatedCart = shoppingCartService.removeItemFromCart(customerId, itemId);
+        return new ResponseEntity<>(updatedCart, HttpStatus.OK);
+    }
+
     @PostMapping("/{customerId}/submit")
     public ResponseEntity<CheckoutInfoDomain> submitShoppingCart(@PathVariable String customerId) {
         CheckoutInfoDomain updatedCart = shoppingCartService.createCheckout(customerId);
