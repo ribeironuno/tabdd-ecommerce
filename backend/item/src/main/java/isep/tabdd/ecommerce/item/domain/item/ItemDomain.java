@@ -3,6 +3,7 @@ package isep.tabdd.ecommerce.item.domain.item;
 import org.springframework.data.annotation.Id;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
@@ -17,8 +18,8 @@ public abstract class ItemDomain {
     private List<String> suppliersList;
     private String primarySupplier;
     private double iva;
-    private double salePrice;
-    private double purchasePrice;
+    private BigDecimal salePrice;
+    private BigDecimal purchasePrice;
     private int purchaseCounter;
     private List<PriceHistoryDomain> priceHistory;
     private List<WarehouseDomain> warehousesList;

@@ -16,3 +16,25 @@ spring:
       username: ${MONGO_USER}
       password: ${MONGO_PASSWORD}
       authentication-database: admin
+  datasource:
+    url: jdbc:oracle:thin:@//vsgate-s1.dei.isep.ipp.pt:10983/XEPDB1
+    username: admin
+    password: admin
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+  sql:
+    init:
+      schema-locations: classpath:schema.sql
+      mode: never
+
+revolut:
+  url: ${REVOLUT_URL_API}
+  api-version: ${REVOLUT_API_VERSION}
+  api-key: ${REVOLUT_API_KEY}
+  webhook-sign-secret: ${REVOLUT_WEBHOOK_SECRET}
+
+order-service:
+  url: ${REVOLUT_URL_API}

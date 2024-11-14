@@ -1,31 +1,55 @@
 package isep.tabdd.ecommerce.item.services;
 
+import isep.tabdd.ecommerce.item.clients.OrderServiceClient;
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
-import isep.tabdd.ecommerce.item.domain.item.WarehouseStockDomain;
+import isep.tabdd.ecommerce.item.domain.item.WarehouseProductStock;
+import isep.tabdd.ecommerce.item.domain.shoppingCart.CheckoutInfoDomain;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.ShoppingCartDomain;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.ShoppingCartItemDomain;
+import isep.tabdd.ecommerce.item.dtos.Wrapper;
+import isep.tabdd.ecommerce.item.dtos.revolut.auxiliary.MerchantOrderData;
+import isep.tabdd.ecommerce.item.dtos.revolut.enums.RevolutWebhookEvent;
+import isep.tabdd.ecommerce.item.dtos.revolut.requests.CreateOrderRevolut;
+import isep.tabdd.ecommerce.item.dtos.revolut.responses.CancelOrderRevolut;
+import isep.tabdd.ecommerce.item.dtos.revolut.responses.ErrorRevolut;
+import isep.tabdd.ecommerce.item.dtos.revolut.responses.OrderInfoRevolut;
 import isep.tabdd.ecommerce.item.exceptions.BillingLimitExceededException;
 import isep.tabdd.ecommerce.item.exceptions.InsufficientStockException;
 import isep.tabdd.ecommerce.item.exceptions.ResourceNotFoundException;
 import isep.tabdd.ecommerce.item.repositories.items.ProductRepository;
+import isep.tabdd.ecommerce.item.repositories.items.WarehouseProductStockRepository;
 import isep.tabdd.ecommerce.item.repositories.shoppingCarts.ShoppingCartRepository;
+import isep.tabdd.ecommerce.item.utils.NumericConversionUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.math.BigDecimal;
+import java.util.*;
+import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 public class ShoppingCartService {
 
     private final ShoppingCartRepository shoppingCartRepository;
+    private final RevolutService revolutService;
     private final ProductRepository productRepository;
+    private final OrderServiceClient orderServiceClient;
+    private final WarehouseProductStockRepository whProductStockRepository;
     private static final double MAX_BILLING_LIMIT = 2000.0;
 
-
-    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductRepository productRepository) {
+    public ShoppingCartService(
+            ShoppingCartRepository shoppingCartRepository,
+            RevolutService revolutService,
+            ProductRepository productRepository,
+            OrderServiceClient orderServiceClient,
+            WarehouseProductStockRepository warehouseProductStockRepository
+    ) {
         this.shoppingCartRepository = shoppingCartRepository;
+        this.revolutService = revolutService;
         this.productRepository = productRepository;
+        this.orderServiceClient = orderServiceClient;
+        this.whProductStockRepository = warehouseProductStockRepository;
     }
 
     public List<ShoppingCartDomain> getAll() {
@@ -35,7 +59,7 @@ public class ShoppingCartService {
     public ShoppingCartDomain getByCustomerId(String customerId) {
         return shoppingCartRepository.findCartByCustomerId(customerId)
                 .orElseThrow(() -> new ResourceNotFoundException("Shopping cart not found for customer id: "
-                        + customerId));
+                                                                 + customerId));
     }
 
     public ShoppingCartDomain addItemToCart(String customerId, ShoppingCartItemDomain newItem) {
@@ -64,16 +88,15 @@ public class ShoppingCartService {
             if ("product".equalsIgnoreCase(newItem.getType())) {
                 checkProductStockAvailability(newItem);
             }
-
             cart.getShoppingCartItems().add(newItem);
         }
 
-        // Update the quantity
-        double newTotal = cart.getShoppingCartItems().stream()
-                .mapToDouble(item -> item.getPurchasePrice() * item.getQuantity())
-                .sum();
+        // Update the total
+        BigDecimal newTotal = cart.getShoppingCartItems().stream()
+                .map(item -> item.getPurchasePrice().multiply(BigDecimal.valueOf(item.getQuantity())))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
 
-        if (newTotal > MAX_BILLING_LIMIT) {
+        if (newTotal.compareTo(BigDecimal.valueOf(MAX_BILLING_LIMIT)) > 0) {
             throw new BillingLimitExceededException("Cart total exceeds the maximum limit of 2000€");
         }
 
@@ -96,9 +119,9 @@ public class ShoppingCartService {
         }
 
         // Recalculate the total after item removal
-        double newTotal = cart.getShoppingCartItems().stream()
-                .mapToDouble(item -> item.getPurchasePrice() * item.getQuantity())
-                .sum();
+        BigDecimal newTotal = cart.getShoppingCartItems().stream()
+                .map(item -> item.getPurchasePrice().multiply(BigDecimal.valueOf(item.getQuantity())))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         cart.setTotal(newTotal);
 
@@ -106,16 +129,181 @@ public class ShoppingCartService {
         return shoppingCartRepository.save(cart);
     }
 
-    //------------------------------------------------------------------------------------------------------------------
-    // HELPERS
-    //------------------------------------------------------------------------------------------------------------------
+    public CheckoutInfoDomain createCheckout(String customerId) {
+        ShoppingCartDomain shoppingCartDomain = shoppingCartRepository.findCartByCustomerId(customerId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Shopping cart not found for customer id: " + customerId)
+                );
+
+        if (shoppingCartDomain.getCheckout() != null) {
+            throw new IllegalArgumentException("The shopping cart already has a checkout in course.");
+        }
+
+        if (shoppingCartDomain.getShoppingCartItems().isEmpty()) {
+            throw new IllegalArgumentException("The shopping cart is empty.");
+        }
+
+        // Put on a map for quickly access the relation of product with quantity, filtering out the services
+        Map<String, Integer> productQuantitydMap = shoppingCartDomain.getShoppingCartItems().stream()
+                .filter(p -> p.getType() == null || !p.getType().equalsIgnoreCase("service"))
+                .collect(Collectors.toMap(
+                        ShoppingCartItemDomain::getId,
+                        ShoppingCartItemDomain::getQuantity,
+                        (existingValue, newValue) -> newValue
+                ));
+
+        // Obtains all the relations of the products with the warehouses
+        Set<WarehouseProductStock> productStocks = new HashSet<>(
+                whProductStockRepository.getStockByProductId(productQuantitydMap.keySet())
+        );
+
+        // ProductId -> <WarehouseId, Quantity>
+        Map<String, Map<String, Integer>> productLinkWarehouseMap = new HashMap<>();
+        List<WarehouseProductStock> updatedStocks = new ArrayList<>();
+
+        int targetQuantity;
+        int removed;
+        for (WarehouseProductStock productStock : productStocks) {
+            targetQuantity = productQuantitydMap.get(productStock.getProductId());
+            // For each warehouse tries to decrease the live stock until it reaches 0
+            if (productStock.getLiveStock() > 0 && targetQuantity != 0) {
+                removed = Math.min(targetQuantity, productStock.getLiveStock());
+                productStock.setLiveStock(productStock.getLiveStock() - removed);
+                // Adds it to the map
+                if (productLinkWarehouseMap.containsKey(productStock.getProductId())) {
+                    productLinkWarehouseMap.get(productStock.getProductId())
+                            .put(productStock.getWarehouseCode(), removed);
+                } else {
+                    var map = new HashMap<String, Integer>();
+                    map.put(productStock.getWarehouseCode(), removed);
+                    productLinkWarehouseMap.put(productStock.getProductId(), map);
+                }
+                targetQuantity -= removed;
+                productQuantitydMap.put(productStock.getProductId(), targetQuantity);
+                updatedStocks.add(productStock);
+            }
+        }
+
+        if (productQuantitydMap.values().stream().anyMatch(v -> v > 0)) {
+            throw new IllegalArgumentException("There is no stock sufficient for some product!");
+        }
+
+        // Creates the checkout model
+        OrderInfoRevolut response = createCheckout(shoppingCartDomain);
+        CheckoutInfoDomain checkoutInfoDomain = new CheckoutInfoDomain(response);
+        shoppingCartDomain.setCheckout(checkoutInfoDomain);
+
+        // For each product saves what is the pre-order warehouse or each product
+        for (var item : shoppingCartDomain.getShoppingCartItems()) {
+            item.setWarehouseMap(productLinkWarehouseMap.get(item.getId()));
+        }
+
+        // Save the product and warehouse stock relation table
+        for (var updateStock : updatedStocks) {
+            whProductStockRepository.updateWarehouseStock(updateStock);
+        }
+        // Update the shopping cart with the map relating the item to the warehouses
+        shoppingCartRepository.save(shoppingCartDomain);
+
+        return checkoutInfoDomain;
+    }
+
+    private void cancelCheckout(String shoppingCartId) {
+        Optional<ShoppingCartDomain> shoppingCartDomainOpt = shoppingCartRepository.findCartById(shoppingCartId);
+        if (shoppingCartDomainOpt.isEmpty()) {
+            log.error("Received a cancelled webhook for an not existing shopping cart. Shopping cart: {}", shoppingCartId);
+            return;
+        }
+        ShoppingCartDomain shoppingCartDomain = shoppingCartDomainOpt.get();
+
+        if (shoppingCartDomain.getCheckout() == null) {
+            log.error("Received a cancelled webhook for a shopping cart without checkout session. Shopping cart: {}", shoppingCartId);
+            return;
+        }
+
+        // For each product restore the reserved stock on each warehouse
+        List<ShoppingCartItemDomain> products = shoppingCartDomain.getShoppingCartItems().stream()
+                .filter(p -> p.getType() == null || !p.getType().equalsIgnoreCase("service"))
+                .toList();
+
+        for (var product : products) {
+            for (var stockMap : product.getWarehouseMap().entrySet()) {
+                whProductStockRepository.addLiveStock(product.getId(), stockMap.getKey(), stockMap.getValue());
+            }
+        }
+
+        // Cancel and removes the checkout session
+        CheckoutInfoDomain checkout = shoppingCartDomain.getCheckout();
+        Wrapper<CancelOrderRevolut, ErrorRevolut> response = revolutService.cancelOrder(checkout.getExternalOrderId());
+        if (response.isError()) {
+            log.warn("Error trying to cancel the session on the provider of shopping cart {}", shoppingCartId);
+        }
+        shoppingCartDomain.setCheckout(null);
+
+        // Update the shopping cart with the map relating the item to the warehouses
+        shoppingCartRepository.save(shoppingCartDomain);
+    }
+
+    private void confirmCheckout(String shoppingCartId) {
+        Optional<ShoppingCartDomain> shoppingCartDomainOpt = shoppingCartRepository.findCartById(shoppingCartId);
+        if (shoppingCartDomainOpt.isEmpty()) {
+            log.error("Received a confirm webhook for an not existing shopping cart. Shopping cart: {}", shoppingCartId);
+            return;
+        }
+        ShoppingCartDomain shoppingCartDomain = shoppingCartDomainOpt.get();
+
+        if (shoppingCartDomain.getCheckout() == null) {
+            log.error("Received a confirm webhook for a shopping cart without checkout session. Shopping cart: {}", shoppingCartId);
+            return;
+        }
+
+        // For each product update the real stock
+        List<ShoppingCartItemDomain> products = shoppingCartDomain.getShoppingCartItems().stream()
+                .filter(p -> p.getType() == null || !p.getType().equalsIgnoreCase("service"))
+                .toList();
+
+        for (var product : products) {
+            for (var stockMap : product.getWarehouseMap().entrySet()) {
+                whProductStockRepository.removeRealStock(product.getId(), stockMap.getKey(), stockMap.getValue());
+            }
+        }
+
+        // Notifies the order service of the new checkout
+        try {
+            orderServiceClient.createOrder(shoppingCartDomain);
+        } catch (Exception e) {
+            log.error("Failed communicating with order service. Shopping cart: {}", shoppingCartId);
+        }
+
+        // Clears the shopping cart
+        shoppingCartDomain.clear();
+
+        // Update the shopping cart with the map relating the item to the warehouses
+        shoppingCartRepository.save(shoppingCartDomain);
+    }
+
+    public void handleWebhook(String shoppingCart, RevolutWebhookEvent eventType) {
+        if (eventType == RevolutWebhookEvent.ORDER_CANCELLED) {
+            cancelCheckout(shoppingCart);
+        } else if (eventType == RevolutWebhookEvent.ORDER_COMPLETED) {
+            confirmCheckout(shoppingCart);
+        } else {
+            log.warn("Webhook type not supported : {}", eventType.getValue());
+        }
+    }
+
+//------------------------------------------------------------------------------------------------------------------
+// HELPERS
+//------------------------------------------------------------------------------------------------------------------
 
     private void checkProductStockAvailability(ShoppingCartItemDomain newItem) {
         ProductDomain product = productRepository.getProductById(newItem.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + newItem.getId()));
 
-        int totalAvailableStock = product.getWarehouseStocks().stream()
-                .mapToInt(WarehouseStockDomain::getLiveStock)
+        List<WarehouseProductStock> productStocks = whProductStockRepository.getStockByProductId(List.of(product.getId()));
+
+        int totalAvailableStock = productStocks.stream()
+                .mapToInt(WarehouseProductStock::getLiveStock)
                 .sum();
 
         if (newItem.getQuantity() > totalAvailableStock) {
@@ -127,9 +315,39 @@ public class ShoppingCartService {
         ShoppingCartDomain newCart = new ShoppingCartDomain();
         newCart.setCustomerId(customerId);
         newCart.setShoppingCartItems(new ArrayList<>());
-        newCart.setTotal(0.0);
-        newCart.setShippingCost(0.0);
-        newCart.setDiscount(0.0);
+        newCart.setTotal(BigDecimal.ZERO);
+        newCart.setShippingCost(BigDecimal.ZERO);
+        newCart.setDiscount(BigDecimal.ZERO);
         return newCart;
     }
+
+    private OrderInfoRevolut createCheckout(ShoppingCartDomain shoppingCartDomain) {
+        // Create the request and sends it to the Provider
+        CreateOrderRevolut createOrderRequest = new CreateOrderRevolut();
+        createOrderRequest.setAmount(
+                NumericConversionUtils.bigDecimalToInt(shoppingCartDomain.getTotal(), 2)
+        );
+        createOrderRequest.setCurrency("EUR");
+        createOrderRequest.setDescription("Amazonify");
+        createOrderRequest.setMerchantOrderData(new
+
+                MerchantOrderData(shoppingCartDomain.getId()));
+        createOrderRequest.setRedirectUrl("https://www.amazon.com");
+        createOrderRequest.setLineItems(
+                shoppingCartDomain.getShoppingCartItems().stream()
+                        .map(ShoppingCartItemDomain::toRevolutItemLine)
+                        .toList()
+        );
+
+        Wrapper<OrderInfoRevolut, ErrorRevolut> wrapperResponse = revolutService.createOrder(createOrderRequest);
+        if (wrapperResponse.isError()) {
+            log.error("Error creating order for shopping card {}, with revolut error: {}",
+                    shoppingCartDomain.getId(),
+                    wrapperResponse.getErrorPayload().getCode() != null ? wrapperResponse.getErrorPayload().getCode() : "N/A"
+            );
+            throw new IllegalStateException("Some error occurred processing your request. Try again, please!");
+        }
+        return wrapperResponse.getSuccessPayload();
+    }
+
 }

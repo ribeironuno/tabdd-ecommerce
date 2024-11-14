@@ -39,5 +39,6 @@ public interface ProductRepository extends MongoRepository<ProductDomain, String
             "{ '$limit': 5 }"
     })
     List<ProductDomain> getMostVotedProducts();
+
 }
 

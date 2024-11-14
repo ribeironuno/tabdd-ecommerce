@@ -1,5 +1,6 @@
 package isep.tabdd.ecommerce.item.controller;
 
+import isep.tabdd.ecommerce.item.domain.shoppingCart.CheckoutInfoDomain;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.ShoppingCartDomain;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.ShoppingCartItemDomain;
 import isep.tabdd.ecommerce.item.services.ShoppingCartService;
@@ -34,7 +35,8 @@ public class ShoppingCartController {
     @PostMapping("/addItem")
     public ResponseEntity<ShoppingCartDomain> addItemToCart(
             @RequestParam String customerId,
-            @RequestBody ShoppingCartItemDomain newItem) {
+            @RequestBody ShoppingCartItemDomain newItem
+    ) {
         ShoppingCartDomain updatedCart = shoppingCartService.addItemToCart(customerId, newItem);
         return new ResponseEntity<>(updatedCart, HttpStatus.OK);
     }
@@ -46,4 +48,11 @@ public class ShoppingCartController {
         ShoppingCartDomain updatedCart = shoppingCartService.removeItemFromCart(customerId, itemId);
         return new ResponseEntity<>(updatedCart, HttpStatus.OK);
     }
+
+    @PostMapping("/{customerId}/submit")
+    public ResponseEntity<CheckoutInfoDomain> submitShoppingCart(@PathVariable String customerId) {
+        CheckoutInfoDomain updatedCart = shoppingCartService.createCheckout(customerId);
+        return new ResponseEntity<>(updatedCart, HttpStatus.OK);
+    }
+
 }

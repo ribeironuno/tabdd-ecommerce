@@ -11,7 +11,6 @@ import java.util.List;
 @Document(collection = "products")
 public class ProductDomain extends ItemDomain {
 
-    private List<WarehouseStockDomain> warehouseStocks;
     private String attribute;
     private List<AttributeDomain> physicalAttributes;
     private List<AttributeDomain> technicalAttributes;
