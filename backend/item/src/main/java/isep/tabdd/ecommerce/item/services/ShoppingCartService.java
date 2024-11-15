@@ -7,6 +7,7 @@ import isep.tabdd.ecommerce.item.domain.shoppingCart.CheckoutInfoDomain;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.ShoppingCartDomain;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.ShoppingCartItemDomain;
 import isep.tabdd.ecommerce.item.dtos.Wrapper;
+import isep.tabdd.ecommerce.item.dtos.order.CreateOrderDto;
 import isep.tabdd.ecommerce.item.dtos.revolut.auxiliary.MerchantOrderData;
 import isep.tabdd.ecommerce.item.dtos.revolut.enums.RevolutWebhookEvent;
 import isep.tabdd.ecommerce.item.dtos.revolut.requests.CreateOrderRevolut;
@@ -270,7 +271,8 @@ public class ShoppingCartService {
 
         // Notifies the order service of the new checkout
         try {
-            orderServiceClient.createOrder(shoppingCartDomain);
+            CreateOrderDto createOrderDto = new CreateOrderDto(shoppingCartDomain);
+            orderServiceClient.createOrder(createOrderDto);
         } catch (Exception e) {
             log.error("Failed communicating with order service. Shopping cart: {}", shoppingCartId);
         }

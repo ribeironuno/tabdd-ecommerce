@@ -18,6 +18,12 @@
         "quantity": 2
       }
     ],
+    "deliveryAddress": {
+      "country": "PT",
+      "city": "Moreira",
+      "street": "Travessa ",
+      "postalCode": "4810-123"
+    },
     "shippingCost": 20.0,
     "total": 590.0,
     "discount": 50.0
@@ -35,6 +41,12 @@
         "quantity": 1
       }
     ],
+    "deliveryAddress": {
+      "country": "PT",
+      "city": "Lisboa",
+      "street": "Rua",
+      "postalCode": "5200-123"
+    },
     "shippingCost": 30.0,
     "total": 1530.0,
     "discount": 100.0
