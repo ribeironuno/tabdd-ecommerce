@@ -48,6 +48,7 @@ public class SecurityConfig {
                 .requestMatchers("auth/login").permitAll()
                 .requestMatchers("auth/register").permitAll()
                 .requestMatchers("order/stripe-webhook").permitAll()
+                .requestMatchers("order/test-create-voucher").permitAll()
                 .anyRequest().authenticated()
         );
 
