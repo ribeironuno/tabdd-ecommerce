@@ -1,6 +1,6 @@
 package isep.taabd.ecommerce.customer.config.auth;
 
-import isep.taabd.ecommerce.customer.exceptions.CustomerNotFoundException;
+import isep.taabd.ecommerce.customer.domain.Customer;
 import isep.taabd.ecommerce.customer.repositories.CustomerRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Optional;
 import java.util.UUID;
 
 @Component
@@ -37,8 +38,14 @@ public class SecurityFilter extends OncePerRequestFilter {
         String role = claims.get("role").asString();
 
         if(role.equals("ROLE_CUSTOMER")) {
-            var customer = this.customerRepository.getByAccountId(UUID.fromString(accountId)).orElseThrow(CustomerNotFoundException::new);
-            var authentication = new UsernamePasswordAuthenticationToken(customer, null, customer.getAuthorities());
+            Optional<Customer> customer = this.customerRepository.getByAccountId(UUID.fromString(accountId));
+            if(!customer.isPresent()) {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                response.getWriter().write("customer not found");
+                return;
+            }
+
+            var authentication = new UsernamePasswordAuthenticationToken(customer, null, customer.get().getAuthorities());
             SecurityContextHolder.getContext().setAuthentication(authentication);
         } else {
             //todo
