@@ -71,15 +71,16 @@ alter table order_items
 
 create table order_logs
 (
-    id           number(19, 0)      not null,
-    order_id     number(19, 0)      not null,
-    created_at   date               not null,
-    order_status number(3, 0)       not null check (order_status between 0 and 5),
+    id           number(19, 0) not null,
+    order_id     number(19, 0) not null,
+    created_at   date          not null,
+    author       number(3, 0)  not null check (author between 0 and 1),
+    order_status number(3, 0)  not null check (order_status between 0 and 5),
     notes        varchar2(255 char),
-    country      varchar2(255 char) not null,
-    city         varchar2(255 char) not null,
-    street       varchar2(255 char) not null,
-    postal_code  varchar2(255 char) not null,
+    country      varchar2(255 char),
+    city         varchar2(255 char),
+    street       varchar2(255 char),
+    postal_code  varchar2(255 char),
     primary key (id, order_id)
 );
 
@@ -97,3 +98,4 @@ create sequence customers_seq start with 1 increment by 1;
 create sequence orders_seq start with 1 increment by 1;
 create sequence order_items_seq start with 1 increment by 1;
 create sequence order_logs_seq start with 1 increment by 1;
+create sequence vouchers_seq start with 1 increment by 1;

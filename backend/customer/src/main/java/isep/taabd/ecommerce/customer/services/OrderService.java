@@ -1,9 +1,7 @@
 package isep.taabd.ecommerce.customer.services;
 
-import isep.taabd.ecommerce.customer.domain.Address;
-import isep.taabd.ecommerce.customer.domain.Customer;
-import isep.taabd.ecommerce.customer.domain.Order;
-import isep.taabd.ecommerce.customer.domain.OrderItem;
+import isep.labdsof.ecoloop.common.exceptions.NotFoundException;
+import isep.taabd.ecommerce.customer.domain.*;
 import isep.taabd.ecommerce.customer.dtos.CreateOrderDto;
 import isep.taabd.ecommerce.customer.dtos.OrderIdentifiersDto;
 import isep.taabd.ecommerce.customer.exceptions.CustomerNotFoundException;
@@ -27,9 +25,13 @@ public class OrderService {
     }
 
     @Transactional
-    public void createOrder(CreateOrderDto orderDto) {
+    public void createOrder(CreateOrderDto orderDto) throws NotFoundException {
+        if (orderDto.getVoucherId() != null) {
+            verifyVoucher(orderDto.getVoucherId());
+        }
+
         Customer c = this.customerRepository.getByAccountId(UUID.fromString(orderDto.getAccountId()))
-                .orElseThrow(CustomerNotFoundException::new);
+                .orElseThrow(() -> new NotFoundException("customer not found"));
 
         Address deliveryAddress = new Address(
                 orderDto.getDeliveryAddress().getCountry(),
@@ -51,9 +53,23 @@ public class OrderService {
 
         this.orderRepository.create(order);
         OrderIdentifiersDto ids = this.orderRepository.getIdByPublicId(order.getPublicId());
+
         for (OrderItem o : order.getItems()) {
             o.setOrderId(ids.getId());
             this.orderRepository.createOrderItem(o);
         }
+
+        OrderLog log = new OrderLog(OrderLogAuthor.WAREHOUSE);
+        this.orderRepository.createOrderLog(ids.getId(), log);
+    }
+
+    private void verifyVoucher(String voucherId) {
+
+    }
+
+    @Transactional
+    public void createVoucher(long customerId, float value) {
+        Voucher voucher = new Voucher(customerId, value);
+        this.customerRepository.createVoucher(voucher);
     }
 }
