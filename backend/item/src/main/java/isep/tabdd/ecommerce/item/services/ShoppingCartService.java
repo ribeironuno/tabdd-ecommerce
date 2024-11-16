@@ -274,7 +274,7 @@ public class ShoppingCartService {
             CreateOrderDto createOrderDto = new CreateOrderDto(shoppingCartDomain);
             orderServiceClient.createOrder(createOrderDto);
         } catch (Exception e) {
-            log.error("Failed communicating with order service. Shopping cart: {}", shoppingCartId);
+            log.error("Failed communicating with order service. Shopping cart: {}. Error: {}", shoppingCartId, e.getMessage());
         }
 
         // Clears the shopping cart

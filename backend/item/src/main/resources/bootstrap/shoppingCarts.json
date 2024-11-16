@@ -2,16 +2,16 @@
   {
     "id": "cart-1",
     "schemaVersion": 1,
-    "customerId": "customer-1",
+    "customerId": "f5019df5-4234-4aab-ad1b-ab5d68c6be42",
     "shoppingCartItems": [
       {
-        "id": "product-1",
+        "id": "e06ebe03-8c2a-49c6-b3fc-1a9c00b7bd04",
         "name": "Smartphone X",
         "purchasePrice": 450.0,
         "quantity": 1
       },
       {
-        "id": "service-1",
+        "id": "61461986-e419-43d9-a183-49bf29064377",
         "name": "Home Cleaning Service",
         "type": "service",
         "purchasePrice": 60.0,
@@ -31,10 +31,10 @@
   {
     "id": "cart-2",
     "schemaVersion": 1,
-    "customerId": "customer-2",
+    "customerId": "c9654d76-d70a-49cd-be80-eb041c6b961a",
     "shoppingCartItems": [
       {
-        "id": "product-2",
+        "id": "6d514201-6002-47ad-85a7-25777c52200f",
         "name": "Laptop Pro",
         "type": "product",
         "purchasePrice": 1000.0,

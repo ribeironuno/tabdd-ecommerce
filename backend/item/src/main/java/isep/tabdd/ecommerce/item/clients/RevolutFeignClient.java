@@ -1,6 +1,6 @@
 package isep.tabdd.ecommerce.item.clients;
 
-import isep.tabdd.ecommerce.item.config.RevolutFeignConfig;
+import isep.tabdd.ecommerce.item.config.InterceptorFeignConfig;
 import isep.tabdd.ecommerce.item.dtos.revolut.requests.CreateOrderRevolut;
 import isep.tabdd.ecommerce.item.dtos.revolut.responses.CancelOrderRevolut;
 import isep.tabdd.ecommerce.item.dtos.revolut.responses.OrderInfoRevolut;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.Map;
 
-@FeignClient(name = "RevolutClient", url = "${revolut.url}", configuration = RevolutFeignConfig.class)
+@FeignClient(name = "RevolutClient", url = "${revolut.url}", configuration = InterceptorFeignConfig.class)
 public interface RevolutFeignClient {
 
     @PostMapping(value = "/api/orders", consumes = MediaType.APPLICATION_JSON_VALUE)

@@ -7,8 +7,8 @@ spring:
   main:
     banner-mode: "off"
   datasource:
-    url: jdbc:oracle:thin:@localhost:1521:XE
-    username: C##admin
+    url: jdbc:oracle:thin:@//vsgate-s1.dei.isep.ipp.pt:10983/XEPDB1
+    username: admin
     password: admin
     driver-class-name: oracle.jdbc.driver.OracleDriver
   jpa:

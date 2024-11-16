@@ -37,4 +37,4 @@ revolut:
   webhook-sign-secret: ${REVOLUT_WEBHOOK_SECRET}
 
 order-service:
-  url: ${REVOLUT_URL_API}
+  url: http://localhost:7001
