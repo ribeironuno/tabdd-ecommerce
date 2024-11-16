@@ -1,27 +1,27 @@
 [
   {
-    "productId": "product-1",
+    "productId": "e06ebe03-8c2a-49c6-b3fc-1a9c00b7bd04",
     "warehouseCode": "WH-001",
     "stock": 100,
     "liveStock": 100,
     "minStock": 10
   },
   {
-    "productId": "product-1",
+    "productId": "e06ebe03-8c2a-49c6-b3fc-1a9c00b7bd04",
     "warehouseCode": "WH-002",
     "stock": 50,
     "liveStock": 50,
     "minStock": 5
   },
   {
-    "productId": "product-2",
+    "productId": "6d514201-6002-47ad-85a7-25777c52200f",
     "warehouseCode": "WH-002",
     "stock": 30,
     "liveStock": 30,
     "minStock": 5
   },
   {
-    "productId": "product-2",
+    "productId": "6d514201-6002-47ad-85a7-25777c52200f",
     "warehouseCode": "WH-003",
     "stock": 100,
     "liveStock": 100,

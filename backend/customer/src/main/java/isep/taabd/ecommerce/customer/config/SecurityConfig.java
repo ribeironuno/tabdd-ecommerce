@@ -47,9 +47,9 @@ public class SecurityConfig {
         http.authorizeHttpRequests(requests -> requests
                 .requestMatchers("auth/login").permitAll()
                 .requestMatchers("auth/register").permitAll()
-                .requestMatchers("order/stripe-webhook").permitAll()
+                .requestMatchers("order/create-order").permitAll()
                 .requestMatchers("order/test-create-voucher").permitAll()
-                .anyRequest().authenticated()
+                .anyRequest().permitAll()
         );
 
         return http.build();

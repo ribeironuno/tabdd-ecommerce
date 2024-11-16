@@ -1,6 +1,6 @@
 [
   {
-    "id": "service-1",
+    "id": "61461986-e419-43d9-a183-49bf29064377",
     "schemaVersion": 1,
     "name": "Home Cleaning Service",
     "description": "Professional cleaning services for homes.",
@@ -46,7 +46,7 @@
       {
         "id": "review-5",
         "schemaVersion": 1,
-        "serviceId": "service-1",
+        "serviceId": "61461986-e419-43d9-a183-49bf29064377",
         "accountId": "user-1",
         "rating": 5,
         "comment": "Excellent service! My home has never looked cleaner."
@@ -54,7 +54,7 @@
       {
         "id": "review-6",
         "schemaVersion": 1,
-        "serviceId": "service-1",
+        "serviceId": "61461986-e419-43d9-a183-49bf29064377",
         "accountId": "user-2",
         "rating": 4,
         "comment": "Good service but took slightly longer than expected."
@@ -65,7 +65,7 @@
     "totalRating": 9
   },
   {
-    "id": "service-2",
+    "id": "5a2c9eb9-3018-4d83-86e5-d480ea1a43e3",
     "schemaVersion": 1,
     "name": "IT Support",
     "description": "Remote IT support for small businesses.",
@@ -111,7 +111,7 @@
       {
         "id": "review-7",
         "schemaVersion": 1,
-        "serviceId": "service-2",
+        "serviceId": "5a2c9eb9-3018-4d83-86e5-d480ea1a43e3",
         "accountId": "user-3",
         "rating": 4,
         "comment": "Helpful and resolved my issues quickly."
@@ -119,7 +119,7 @@
       {
         "id": "review-8",
         "schemaVersion": 1,
-        "serviceId": "service-2",
+        "serviceId": "5a2c9eb9-3018-4d83-86e5-d480ea1a43e3",
         "accountId": "user-4",
         "rating": 5,
         "comment": "Top-notch support! Highly recommend."

@@ -19,7 +19,7 @@ public class OrderController {
         this.orderService = orderService;
     }
 
-    @PostMapping(value = "/stripe-webhook")
+    @PostMapping(value = "/create-order")
     public ResponseEntity<Void> createOrder(@RequestBody CreateOrderDto orderDto) throws NotFoundException {
         this.orderService.createOrder(orderDto);
         return ResponseEntity.ok().build();

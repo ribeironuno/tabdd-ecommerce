@@ -26,16 +26,18 @@ public class ShoppingCartDomain {
 
     private CheckoutInfoDomain checkout;
 
-    private List<String> voucherIds;
+    private String voucherId;
     private BigDecimal shippingCost;
     private BigDecimal total;
     private BigDecimal discount;
+
+    private DeliveryAddressDomain deliveryAddress;
 
     public void clear() {
         this.schemaVersion++;
         checkout = null;
         this.shoppingCartItems = new ArrayList<>();
-        this.voucherIds = new ArrayList<>();
+        this.voucherId = null;
         this.shippingCost = BigDecimal.ZERO;
         this.total = BigDecimal.ZERO;
         this.discount = BigDecimal.ZERO;
