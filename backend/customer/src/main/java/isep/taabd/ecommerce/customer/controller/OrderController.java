@@ -2,12 +2,11 @@ package isep.taabd.ecommerce.customer.controller;
 
 import isep.labdsof.ecoloop.common.exceptions.NotFoundException;
 import isep.taabd.ecommerce.customer.dtos.CreateOrderDto;
+import isep.taabd.ecommerce.customer.dtos.GetOrderDto;
 import isep.taabd.ecommerce.customer.services.OrderService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller()
 @RequestMapping(value = "/order")
@@ -25,6 +24,15 @@ public class OrderController {
         return ResponseEntity.ok().build();
     }
 
+    @GetMapping(value = "/{accountId}/{orderPublicId}")
+    public ResponseEntity<GetOrderDto> getOrder(@PathVariable String accountId, @PathVariable String orderPublicId) {
+        GetOrderDto order =  this.orderService.getOrderByOrderPublicId(accountId, orderPublicId);
+        return ResponseEntity.ok().body(order);
+    }
+
+    /**
+     * This is a test endpoint and the service must be invoked via cronjob
+     */
     @PostMapping(value = "test-create-voucher")
     public ResponseEntity<Void> createVoucher() {
         this.orderService.createVoucher(1, 100);

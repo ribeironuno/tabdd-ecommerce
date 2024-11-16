@@ -4,11 +4,13 @@ import isep.taabd.ecommerce.customer.domain.Order;
 import isep.taabd.ecommerce.customer.domain.OrderItem;
 import isep.taabd.ecommerce.customer.domain.OrderLog;
 import isep.taabd.ecommerce.customer.dtos.OrderIdentifiersDto;
+import isep.taabd.ecommerce.customer.queryMapper.JoinOrderWithOrderLogWithOrderItem;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
+import java.util.List;
 import java.util.UUID;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
@@ -115,4 +117,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             END;
             """, nativeQuery = true)
     void createOrderLog(long orderId, OrderLog orderLog);
+
+    @Query(nativeQuery = true)
+    List<JoinOrderWithOrderLogWithOrderItem> getOrderByPublicId(long customerId);
 }
