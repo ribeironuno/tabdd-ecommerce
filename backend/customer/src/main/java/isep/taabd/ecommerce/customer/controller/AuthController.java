@@ -34,12 +34,7 @@ public class AuthController {
 
     @PostMapping(value = "/register")
     public ResponseEntity<JwtDto> register(@RequestBody RegisterCustomerDto registerCustomerDto) {
-        try {
-            this.authService.registerCustomer(registerCustomerDto);
-            return ResponseEntity.ok().build();
-        } catch (Exception e) {
-            // todo: handle this status
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
+        this.authService.registerCustomer(registerCustomerDto);
+        return ResponseEntity.ok().build();
     }
 }

@@ -2,6 +2,7 @@ package isep.taabd.ecommerce.customer.repositories;
 
 import isep.taabd.ecommerce.customer.domain.Order;
 import isep.taabd.ecommerce.customer.domain.OrderItem;
+import isep.taabd.ecommerce.customer.domain.OrderLog;
 import isep.taabd.ecommerce.customer.dtos.OrderIdentifiersDto;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -84,5 +85,34 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             """)
     OrderIdentifiersDto getIdByPublicId(UUID publicId);
 
-    void createOrderLog();
+    @Modifying
+    @Transactional
+    @Query(value = """
+            BEGIN
+                INSERT INTO order_logs(
+                    id,
+                    order_id,
+                    created_at,
+                    author,
+                    order_status,
+                    notes,
+                    country,
+                    city,
+                    street,
+                    postal_code
+                )
+                VALUES (
+                    order_logs_seq.NEXTVAL,:orderId,
+                    :#{#orderLog.createdAt},
+                    :#{#orderLog.author},
+                    :#{#orderLog.status},
+                    :#{#orderLog.notes},
+                    :#{#orderLog.location != null ? orderLog.location.country : null},
+                    :#{#orderLog.location != null ? orderLog.location.city : null},
+                    :#{#orderLog.location != null ? orderLog.location.street : null},
+                    :#{#orderLog.location != null ? orderLog.location.postalCode : null}
+                );
+            END;
+            """, nativeQuery = true)
+    void createOrderLog(long orderId, OrderLog orderLog);
 }

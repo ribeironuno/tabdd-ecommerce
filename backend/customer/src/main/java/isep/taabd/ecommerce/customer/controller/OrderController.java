@@ -1,5 +1,6 @@
 package isep.taabd.ecommerce.customer.controller;
 
+import isep.labdsof.ecoloop.common.exceptions.NotFoundException;
 import isep.taabd.ecommerce.customer.dtos.CreateOrderDto;
 import isep.taabd.ecommerce.customer.services.OrderService;
 import org.springframework.http.ResponseEntity;
@@ -18,9 +19,15 @@ public class OrderController {
         this.orderService = orderService;
     }
 
-    @PostMapping(value = "/stripe-webhook")
-    public ResponseEntity<Void> createOrder(@RequestBody CreateOrderDto orderDto) {
+    @PostMapping(value = "/create-order")
+    public ResponseEntity<Void> createOrder(@RequestBody CreateOrderDto orderDto) throws NotFoundException {
         this.orderService.createOrder(orderDto);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping(value = "test-create-voucher")
+    public ResponseEntity<Void> createVoucher() {
+        this.orderService.createVoucher(1, 100);
         return ResponseEntity.ok().build();
     }
 }

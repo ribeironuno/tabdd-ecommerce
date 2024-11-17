@@ -1,6 +1,7 @@
 package isep.taabd.ecommerce.customer.repositories;
 
 import isep.taabd.ecommerce.customer.domain.Customer;
+import isep.taabd.ecommerce.customer.domain.Voucher;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -69,4 +70,35 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
             WHERE c.email = :email
             """)
     Optional<Customer> getByEmail(String email);
+
+    @Modifying
+    @Transactional
+    @Query(value = """
+            BEGIN
+                INSERT INTO vouchers (
+                    id,
+                    public_id,
+                    customer_id,
+                    expires_at,
+                    value,
+                    used
+                )
+                VALUES (
+                    vouchers_seq.NEXTVAL,
+                    :#{#voucher.publicId},
+                    :#{#voucher.customerId},
+                    :#{#voucher.expiresAt},
+                    :#{#voucher.value},
+                    :#{#voucher.used}
+                );
+            END;
+            """, nativeQuery = true)
+    void createVoucher(Voucher voucher);
+
+//    @Query(value = """
+//            SELECT new isep.taabd.ecommerce.customer.domain.Voucher(v.id, v.customerId, v.publicId, v.expiresAt, v.value, v.used)
+//            FROM Voucher v
+//            WHERE v.publicId = :voucherPublicId AND v.customerId = :customerId
+//            """)
+//    Optional<Voucher> findVoucherByPublicId(String voucherPublicId, long costumerId);
 }

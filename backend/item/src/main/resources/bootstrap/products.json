@@ -1,6 +1,6 @@
 [
   {
-    "id": "product-1",
+    "id": "e06ebe03-8c2a-49c6-b3fc-1a9c00b7bd04",
     "schemaVersion": 1,
     "name": "Smartphone X",
     "description": "A high-end smartphone with advanced features.",
@@ -54,20 +54,6 @@
           "postalCode": "62702"
         },
         "capacity": 5000
-      }
-    ],
-    "warehouseStocks": [
-      {
-        "warehouseCode": "WH-001",
-        "stock": 100,
-        "liveStock": 95,
-        "minStock": 10
-      },
-      {
-        "warehouseCode": "WH-002",
-        "stock": 50,
-        "liveStock": 45,
-        "minStock": 5
       }
     ],
     "attribute": "Electronics",
@@ -127,7 +113,7 @@
     "totalRating": 9
   },
   {
-    "id": "product-2",
+    "id": "6d514201-6002-47ad-85a7-25777c52200f",
     "schemaVersion": 1,
     "name": "Laptop Pro",
     "description": "High-performance laptop for professionals.",
@@ -181,20 +167,6 @@
           "postalCode": "62703"
         },
         "capacity": 7000
-      }
-    ],
-    "warehouseStocks": [
-      {
-        "warehouseCode": "WH-002",
-        "stock": 30,
-        "liveStock": 28,
-        "minStock": 5
-      },
-      {
-        "warehouseCode": "WH-003",
-        "stock": 60,
-        "liveStock": 55,
-        "minStock": 10
       }
     ],
     "attribute": "Computing",
