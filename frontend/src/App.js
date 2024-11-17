@@ -1,7 +1,9 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import Home from './home/Home';
-import Items from './items/Items';
+import Products from './items/Products';
+import Services from './items/Services';
+import ProductDetails from './items/ProductDetails';
 import Cart from './cart/Cart';
 
 function App() {
@@ -15,9 +17,9 @@ function App() {
               Ecommerce
             </Link>
             <nav className="flex items-center space-x-6">
-              {/* Change link text color to white */}
               <Link to="/" className="text-white hover:text-blue-400">Home</Link>
-              <Link to="/items" className="text-white hover:text-blue-400">Items</Link>
+              <Link to="/products" className="text-white hover:text-blue-400">Products</Link>
+              <Link to="/services" className="text-white hover:text-blue-400">Services</Link>
               <Link to="/cart" className="text-white hover:text-blue-400">Cart</Link>
             </nav>
           </div>
@@ -27,12 +29,14 @@ function App() {
         <main className="flex-grow container mx-auto px-6 py-4">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/items" element={<Items />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
           </Routes>
         </main>
 
-        {/* Footer at the bottom */}
+        {/* Footer */}
         <footer className="bg-gray-800 py-6 text-center text-gray-400">
           <p>© 2024 Ecommerce. All rights reserved.</p>
         </footer>

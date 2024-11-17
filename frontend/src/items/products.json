@@ -1,0 +1,256 @@
+[
+  {
+    "id": "product-1",
+    "schemaVersion": 1,
+    "name": "Smartphone X",
+    "description": "A high-end smartphone with advanced features.",
+    "brand": "TechBrand",
+    "suppliersList": [
+      "Supplier1",
+      "Supplier2"
+    ],
+    "primarySupplier": "Supplier1",
+    "iva": 23.0,
+    "salePrice": 699.99,
+    "purchasePrice": 450.0,
+    "purchaseCounter": 0,
+    "priceHistory": [
+      {
+        "startDate": "2023-01-01T00:00:00",
+        "endDate": "2023-06-01T00:00:00",
+        "price": 749.99
+      },
+      {
+        "startDate": "2023-06-02T00:00:00",
+        "endDate": "2023-12-31T00:00:00",
+        "price": 699.99
+      }
+    ],
+    "warehousesList": [
+      {
+        "id": "warehouse-1",
+        "schemaVersion": 1,
+        "code": "WH-001",
+        "name": "Central Warehouse",
+        "address": "123 Main St, Springfield",
+        "location": {
+          "country": "IL",
+          "city": "Springfield",
+          "street": "123 Main St",
+          "postalCode": "62701"
+        },
+        "capacity": 10000
+      },
+      {
+        "id": "warehouse-2",
+        "schemaVersion": 1,
+        "code": "WH-002",
+        "name": "East Warehouse",
+        "address": "456 Elm St, Springfield",
+        "location": {
+          "country": "IL",
+          "city": "Springfield",
+          "street": "456 Elm St",
+          "postalCode": "62702"
+        },
+        "capacity": 5000
+      }
+    ],
+    "warehouseStocks": [
+      {
+        "warehouseCode": "WH-001",
+        "stock": 100,
+        "liveStock": 95,
+        "minStock": 10
+      },
+      {
+        "warehouseCode": "WH-002",
+        "stock": 50,
+        "liveStock": 45,
+        "minStock": 5
+      }
+    ],
+    "attribute": "Electronics",
+    "physicalAttributes": [
+      {
+        "type": "Color",
+        "value": "Black"
+      },
+      {
+        "type": "Weight",
+        "value": "180g"
+      },
+      {
+        "type": "Dimensions",
+        "value": "150 x 75 x 7.7 mm"
+      }
+    ],
+    "technicalAttributes": [
+      {
+        "type": "Processor",
+        "value": "Octa-core 2.9 GHz"
+      },
+      {
+        "type": "RAM",
+        "value": "8GB"
+      },
+      {
+        "type": "Storage",
+        "value": "128GB"
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "schemaVersion": 1,
+        "productId": "product-1",
+        "accountId": "user-1",
+        "rating": 5,
+        "comment": "Fantastic product, exceeded expectations!"
+      },
+      {
+        "id": "review-2",
+        "schemaVersion": 1,
+        "productId": "product-1",
+        "accountId": "user-2",
+        "rating": 4,
+        "comment": "Good quality, but a bit pricey."
+      }
+    ],
+    "averageRating": 4.5,
+    "generalCategory": "Electronics",
+    "ancestorCategories": [
+      "Electronics",
+      "Smartphones"
+    ],
+    "numReviews": 2,
+    "totalRating": 9
+  },
+  {
+    "id": "product-2",
+    "schemaVersion": 1,
+    "name": "Laptop Pro",
+    "description": "High-performance laptop for professionals.",
+    "brand": "CompBrand",
+    "suppliersList": [
+      "SupplierA",
+      "SupplierB"
+    ],
+    "primarySupplier": "SupplierA",
+    "iva": 18.0,
+    "salePrice": 1499.99,
+    "purchasePrice": 1000.0,
+    "purchaseCounter": 50,
+    "priceHistory": [
+      {
+        "startDate": "2023-02-01T00:00:00",
+        "endDate": "2023-07-01T00:00:00",
+        "price": 1599.99
+      },
+      {
+        "startDate": "2023-07-02T00:00:00",
+        "endDate": "2023-12-31T00:00:00",
+        "price": 1499.99
+      }
+    ],
+    "warehousesList": [
+      {
+        "id": "warehouse-2",
+        "schemaVersion": 1,
+        "code": "WH-002",
+        "name": "East Warehouse",
+        "address": "456 Elm St, Springfield",
+        "location": {
+          "country": "IL",
+          "city": "Springfield",
+          "street": "456 Elm St",
+          "postalCode": "62702"
+        },
+        "capacity": 5000
+      },
+      {
+        "id": "warehouse-3",
+        "schemaVersion": 1,
+        "code": "WH-003",
+        "name": "West Warehouse",
+        "address": "789 Oak St, Springfield",
+        "location": {
+          "country": "IL",
+          "city": "Springfield",
+          "street": "789 Oak St",
+          "postalCode": "62703"
+        },
+        "capacity": 7000
+      }
+    ],
+    "warehouseStocks": [
+      {
+        "warehouseCode": "WH-002",
+        "stock": 30,
+        "liveStock": 28,
+        "minStock": 5
+      },
+      {
+        "warehouseCode": "WH-003",
+        "stock": 60,
+        "liveStock": 55,
+        "minStock": 10
+      }
+    ],
+    "attribute": "Computing",
+    "physicalAttributes": [
+      {
+        "type": "Color",
+        "value": "Silver"
+      },
+      {
+        "type": "Weight",
+        "value": "1.8kg"
+      },
+      {
+        "type": "Dimensions",
+        "value": "350 x 245 x 18 mm"
+      }
+    ],
+    "technicalAttributes": [
+      {
+        "type": "Processor",
+        "value": "Intel Core i7 11th Gen"
+      },
+      {
+        "type": "RAM",
+        "value": "16GB"
+      },
+      {
+        "type": "Storage",
+        "value": "512GB SSD"
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-3",
+        "schemaVersion": 1,
+        "productId": "product-2",
+        "accountId": "user-3",
+        "rating": 4,
+        "comment": "Great laptop for work and play."
+      },
+      {
+        "id": "review-4",
+        "schemaVersion": 1,
+        "productId": "product-2",
+        "accountId": "user-4",
+        "rating": 5,
+        "comment": "Excellent performance and battery life!"
+      }
+    ],
+    "averageRating": 4.5,
+    "generalCategory": "Computing",
+    "ancestorCategories": [
+      "Electronics",
+      "Laptops"
+    ],
+    "numReviews": 2,
+    "totalRating": 9
+  }
+]

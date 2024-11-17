@@ -9,7 +9,7 @@ function Home() {
         <h1 className="text-4xl md:text-5xl font-bold mb-4">Welcome to Ecommerce!</h1>
         <p className="text-lg md:text-xl mb-6">Discover quality products, services and exclusive deals just for you!</p>
         <a
-          href="/items"
+          href="/products"
           className="bg-white text-gray-800 font-semibold py-2 px-6 rounded-full shadow hover:bg-gray-200 transition duration-300"
         >
           Start Shopping
