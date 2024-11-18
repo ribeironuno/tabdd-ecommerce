@@ -1,11 +1,12 @@
 import React from 'react';
 
-function Services() {
+const HomeCIO = () => {
+
     return (
         <div>
-
+            HomeCIO
         </div>
     );
-}
+};
 
-export default Services;
+export default HomeCIO;

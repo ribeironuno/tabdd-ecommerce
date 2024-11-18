@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import products from './products.json';
+import products from '../../../assets/products.json';
 
 function Products() {
   return (
     <div>
-      <h2 className="text-xl font-semibold text-gray-700">Our Products</h2>
+      <h2 className="text-xl font-semibold text-gray-700 mt-6">Our Products</h2>
       <p className="text-gray-600">Browse our range of amazing products available for purchase.</p>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-4">
