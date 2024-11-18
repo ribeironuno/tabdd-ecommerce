@@ -95,13 +95,20 @@ public class ControllerAdvisor {
                 .body(this.createPayload(exception, request, HttpStatus.BAD_REQUEST, mapToString(errorMap)));
     }
 
-    @ExceptionHandler(NotFoundException.class)
+    @ExceptionHandler({
+            NotFoundException.class,
+            ResourceNotFoundException.class
+    })
     public ResponseEntity<Object> handleNotFoundExceptions(Exception exception, WebRequest request) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(createPayload(exception, HttpStatus.NOT_FOUND, request));
     }
 
-    @ExceptionHandler({IllegalArgumentException.class})
+    @ExceptionHandler({
+            IllegalArgumentException.class,
+            InsufficientStockException.class,
+            BillingLimitExceededException.class
+    })
     public ResponseEntity<Object> handleBadRequestExceptions(Exception exception, WebRequest request) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(createPayload(exception, HttpStatus.BAD_REQUEST, request));
@@ -114,25 +121,8 @@ public class ControllerAdvisor {
         exception.printStackTrace();
         // END-NOSCAN
         String genericMsg = "Some generic error occurred. Contact administrator.";
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(this.createPayload(genericMsg, HttpStatus.BAD_REQUEST, request));
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(this.createPayload(genericMsg, HttpStatus.INTERNAL_SERVER_ERROR, request));
     }
 
-    @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<Object> handleResourceNotFoundException(ResourceNotFoundException exception, WebRequest request) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(createPayload(exception, HttpStatus.NOT_FOUND, request));
-    }
-
-    @ExceptionHandler(InsufficientStockException.class)
-    public ResponseEntity<Object> handleInsufficientStockException(InsufficientStockException exception, WebRequest request) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(createPayload(exception, HttpStatus.BAD_REQUEST, request));
-    }
-
-    @ExceptionHandler(BillingLimitExceededException.class)
-    public ResponseEntity<Object> handleBillingLimitExceededException(BillingLimitExceededException exception, WebRequest request) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(createPayload(exception, HttpStatus.BAD_REQUEST, request));
-    }
 }
