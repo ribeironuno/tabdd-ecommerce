@@ -1,9 +1,7 @@
 package isep.taabd.ecommerce.customer.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
+import isep.taabd.ecommerce.customer.queryMapper.JoinOrderWithOrderLogWithOrderItem;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,6 +15,48 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
+@org.hibernate.annotations.NamedNativeQuery(
+        name = "Order.getOrderByPublicIdAndCustomerId",
+        query = """
+                SELECT
+                    o.ID AS orderId,
+                    o.PUBLIC_ID AS orderPublicId,
+                    o.CUSTOMER_ID AS orderCustomerId,
+                    o.CREATED_AT As orderCreatedAt,
+                    o.SHIPPING_CODE AS orderShippingCode,
+                    o.VOUCHER_ID AS orderVoucherId,
+                    o.TOTAL AS orderTotal,
+                    o.DISCOUNT AS orderDiscount,
+                    o.SHIPPING_FEE AS orderShippingFee,
+                    o.STATUS As orderStatus,
+                    o.COUNTRY AS orderCountry,
+                    o.CITY AS orderCity,
+                    o.STREET AS orderStreet,
+                    o.POSTAL_CODE AS orderPostalCode,
+                    ol.ID AS orderLogId
+                FROM ORDERS o
+                INNER JOIN ORDER_LOGS ol ON o.ID = oL.ORDER_ID
+                WHERE o.customer_id = 1 AND o.public_id= '6C6DC9E6B4C1421FB4EEEA7E99824ED9'
+                """,
+        resultSetMapping = "GetOrderByPublicIdMapping")
+@SqlResultSetMapping(
+        name = "GetOrderByPublicIdMapping",
+        classes = {
+                @ConstructorResult(
+                        targetClass = JoinOrderWithOrderLogWithOrderItem.class,
+                        columns = {
+                                @ColumnResult(name = "orderId"),
+                                @ColumnResult(name = "orderPublicId"),
+                                @ColumnResult(name = "orderCustomerId"),
+                                @ColumnResult(name = "orderCreatedAt"),
+                                @ColumnResult(name = "orderShippingCode"),
+                                @ColumnResult(name = "orderVoucherId"),
+//                                @ColumnResult(name = "orderTotal"),
+//                                @ColumnResult(name = "orderDiscount"),
+//                                @ColumnResult(name = "orderShippingFee")
+
+                        }),
+        })
 public class Order {
 
     @Id
