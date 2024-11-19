@@ -119,5 +119,5 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     void createOrderLog(long orderId, OrderLog orderLog);
 
     @Query(nativeQuery = true)
-    List<JoinOrderWithOrderLogWithOrderItem> getOrderByPublicId(long customerId);
+    List<JoinOrderWithOrderLogWithOrderItem> getOrderByPublicIdAndCustomerId(UUID publicId, long customerId);
 }

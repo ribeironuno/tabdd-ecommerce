@@ -16,27 +16,27 @@ import java.util.UUID;
 @NoArgsConstructor
 @Data
 @org.hibernate.annotations.NamedNativeQuery(
-        name = "Order.getXpto",
-        query = """ 
+        name = "Order.getOrderByPublicIdAndCustomerId",
+        query = """
                 SELECT
                     o.ID AS orderId,
-                    --o.PUBLIC_ID AS OrderPublicId,
-                    --o.CUSTOMER_ID AS customerId,
-                    --o.CREATED_AT As orderCreatedAt,
-                    --o.SHIPPING_CODE AS orderShippingCode,
-                    --o.VOUCHER_ID AS orderVoucherId,
-                    --o.TOTAL AS orderTotal,
-                    --o.DISCOUNT AS orderDiscount,
-                    --o.SHIPPING_FEE AS orderShippingFee,
-                    --o.STATUS As orderStatus,
-                    --o.COUNTRY AS orderCountry,
-                    --o.CITY AS orderCity,
-                    --o.STREET AS orderStreet,
-                    --o.POSTAL_CODE AS orderPostalCode
+                    o.PUBLIC_ID AS orderPublicId,
+                    o.CUSTOMER_ID AS orderCustomerId,
+                    o.CREATED_AT As orderCreatedAt,
+                    o.SHIPPING_CODE AS orderShippingCode,
+                    o.VOUCHER_ID AS orderVoucherId,
+                    o.TOTAL AS orderTotal,
+                    o.DISCOUNT AS orderDiscount,
+                    o.SHIPPING_FEE AS orderShippingFee,
+                    o.STATUS As orderStatus,
+                    o.COUNTRY AS orderCountry,
+                    o.CITY AS orderCity,
+                    o.STREET AS orderStreet,
+                    o.POSTAL_CODE AS orderPostalCode,
                     ol.ID AS orderLogId
                 FROM ORDERS o
-                INNER JOIN ORDER_LOGS oL ON o.ID = oL.ORDER_ID
-                WHERE o.customer_id = :customerId AND o.public_id= '6C6DC9E6B4C1421FB4EEEA7E99824ED9'
+                INNER JOIN ORDER_LOGS ol ON o.ID = oL.ORDER_ID
+                WHERE o.customer_id = 1 AND o.public_id= '6C6DC9E6B4C1421FB4EEEA7E99824ED9'
                 """,
         resultSetMapping = "GetOrderByPublicIdMapping")
 @SqlResultSetMapping(
@@ -46,7 +46,15 @@ import java.util.UUID;
                         targetClass = JoinOrderWithOrderLogWithOrderItem.class,
                         columns = {
                                 @ColumnResult(name = "orderId"),
-                                @ColumnResult(name = "orderLogId"),
+                                @ColumnResult(name = "orderPublicId"),
+                                @ColumnResult(name = "orderCustomerId"),
+                                @ColumnResult(name = "orderCreatedAt"),
+                                @ColumnResult(name = "orderShippingCode"),
+                                @ColumnResult(name = "orderVoucherId"),
+//                                @ColumnResult(name = "orderTotal"),
+//                                @ColumnResult(name = "orderDiscount"),
+//                                @ColumnResult(name = "orderShippingFee")
+
                         }),
         })
 public class Order {

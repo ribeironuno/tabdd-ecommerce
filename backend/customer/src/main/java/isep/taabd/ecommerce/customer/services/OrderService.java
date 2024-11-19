@@ -71,7 +71,7 @@ public class OrderService {
 
     public GetOrderDto getOrderByOrderPublicId(String accountId, String orderPublicId) {
 
-        var o = JoinOrderWithOrderLogWithOrderItem.convertToOrder(this.orderRepository.getOrderByPublicId(1));
+        var o = this.orderRepository.getOrderByPublicIdAndCustomerId(UUID.fromString(orderPublicId), 1);
         return null;
     }
 

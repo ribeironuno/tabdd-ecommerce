@@ -1,0 +1,14 @@
+[
+  {
+    "email": "michael@ecommerce.com",
+    "password": "secretpassword"
+  },
+  {
+    "email": "dwight@ecommerce.com",
+    "password": "secretpassword"
+  },
+  {
+    "email": "jim@ecommerce.com",
+    "password": "secretpassword"
+  }
+]
