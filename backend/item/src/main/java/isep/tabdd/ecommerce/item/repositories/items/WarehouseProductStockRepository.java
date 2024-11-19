@@ -47,11 +47,13 @@ public interface WarehouseProductStockRepository extends JpaRepository<Warehouse
     List<WarehouseProductStock> getStockByProductId(Collection<String> ids);
 
     @Query(value = """
-        SELECT wps.product_id
-        FROM warehouse_product_stock wps
-        WHERE wps.live_stock < wps.min_stock
-        """, nativeQuery = true)
-    List<String> getProductsByMinStock();
+            SELECT new WarehouseProductStock(
+                wps.productId, wps.warehouseCode, wps.liveStock, wps.stock, wps.minStock
+            )
+            FROM WarehouseProductStock wps
+            WHERE wps.liveStock < wps.minStock
+            """)
+    List<WarehouseProductStock> getProductsByMinStock();
 
     @Modifying
     @Transactional

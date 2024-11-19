@@ -3,7 +3,9 @@ package isep.tabdd.ecommerce.item.services;
 import isep.tabdd.ecommerce.item.domain.item.ItemDomain;
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
 import isep.tabdd.ecommerce.item.domain.item.ServiceDomain;
+import isep.tabdd.ecommerce.item.domain.item.WarehouseProductStock;
 import isep.tabdd.ecommerce.item.dtos.BestSellingItem;
+import isep.tabdd.ecommerce.item.dtos.MinStockProductDto;
 import isep.tabdd.ecommerce.item.dtos.MostVotedItem;
 import isep.tabdd.ecommerce.item.exceptions.ResourceNotFoundException;
 import isep.tabdd.ecommerce.item.repositories.items.ProductRepository;
@@ -81,9 +83,31 @@ public class ItemService {
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + productId));
     }
 
-    public List<ProductDomain> getProductsByMinStock() {
-        List<String> productIdList = warehouseProductStockRepository.getProductsByMinStock();
-        return productRepository.getProductByIdList(productIdList);
+    public List<MinStockProductDto> getProductsByMinStock() {
+        List<WarehouseProductStock> warehouseProductStocks = warehouseProductStockRepository.getProductsByMinStock();
+        List<String> productsId = warehouseProductStocks.stream().map(WarehouseProductStock::getProductId).toList();
+
+        return productRepository.getProductByIdList(productsId).stream()
+                .map(sr -> {
+                    MinStockProductDto minStockProductDto = new MinStockProductDto();
+                    minStockProductDto.setProductId(sr.getId());
+                    minStockProductDto.setProductName(sr.getName());
+                    minStockProductDto.setSuppliers(sr.getSuppliersList());
+                    var stocks = warehouseProductStocks.stream()
+                            .filter(wps -> wps.getProductId().equals(sr.getId()))
+                            .map(warehouseProductStock -> {
+                                MinStockProductDto.MinStockProductInfo minStockProductInfo = new MinStockProductDto.MinStockProductInfo();
+                                minStockProductInfo.setWarehouseCode(warehouseProductStock.getWarehouseCode());
+                                minStockProductInfo.setLiveStock(warehouseProductStock.getLiveStock());
+                                minStockProductInfo.setStock(warehouseProductStock.getStock());
+                                minStockProductInfo.setMinStock(warehouseProductStock.getMinStock());
+                                return minStockProductInfo;
+                            })
+                            .toList();
+                    minStockProductDto.setWarehouseLimits(stocks);
+                    return minStockProductDto;
+                })
+                .toList();
     }
 
     // Services

@@ -9,7 +9,7 @@ import {AuthProvider, useAuth} from './AuthContext';
 import ProtectedRoute from './pages/auth/ProtectedRoute';
 import Login from './pages/auth/Login';
 import {FaInfoCircle} from 'react-icons/fa';
-import HomeWarehouse from "./pages/backoffice/HomeWarehouse";
+import HomeWarehouse from "./pages/backoffice/warehouse/HomeWarehouse";
 import HomeDeliveryOrder from "./pages/backoffice/HomeDeliveryOrder";
 import HomeManager from "./pages/backoffice/HomeManager";
 import HomeCIO from "./pages/backoffice/HomeCIO";

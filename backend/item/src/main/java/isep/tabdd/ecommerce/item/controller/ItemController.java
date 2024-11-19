@@ -4,6 +4,7 @@ import isep.tabdd.ecommerce.item.domain.item.ItemDomain;
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
 import isep.tabdd.ecommerce.item.domain.item.ServiceDomain;
 import isep.tabdd.ecommerce.item.dtos.BestSellingItem;
+import isep.tabdd.ecommerce.item.dtos.MinStockProductDto;
 import isep.tabdd.ecommerce.item.dtos.MostVotedItem;
 import isep.tabdd.ecommerce.item.services.ItemService;
 import org.springframework.http.HttpStatus;
@@ -54,9 +55,9 @@ public class ItemController {
     }
 
     @GetMapping("/products/minStock")
-    public ResponseEntity<List<ProductDomain>> getProductsByMinStock() {
-        List<ProductDomain> product = itemService.getProductsByMinStock();
-        return new ResponseEntity<>(product, HttpStatus.OK);
+    public ResponseEntity<List<MinStockProductDto>> getProductsByMinStock() {
+        List<MinStockProductDto> productsByMinStock = itemService.getProductsByMinStock();
+        return new ResponseEntity<>(productsByMinStock, HttpStatus.OK);
     }
 
     @GetMapping("/products/{productId}")
