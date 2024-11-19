@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from "react";
 import config from "../../../config";
+import {hasSelectionSupport} from "@testing-library/user-event/dist/utils";
 
 const PRODUCT_URL = config.PRODUCTS_URL;
 const userId = "c9654d76-d70a-49cd-be80-eb041c6b961a";
@@ -102,7 +103,7 @@ function Cart() {
     };
 
     // Handle voucher removal
-    const handleRemoveVoucher = async (voucherId) => {
+    const handleRemoveVoucher = async () => {
         try {
             const url = `${PRODUCT_URL}/shoppingCarts/deleteVoucher?customerId=${userId}`;
             const response = await fetch(url, {
@@ -149,6 +150,8 @@ function Cart() {
     const handleAddItem = async (newItem) => {
         try {
             const url = `${PRODUCT_URL}/shoppingCarts/addItem?customerId=${userId}`;
+            console.log(newItem)
+            newItem.quantity = 1;
             const response = await fetch(url, {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
@@ -160,6 +163,7 @@ function Cart() {
             }
 
             const updatedCart = await response.json();
+            console.log(updatedCart)
             setCartData(updatedCart);
         } catch (error) {
             alert(error.message);
@@ -284,7 +288,7 @@ function Cart() {
                                     <div className="flex justify-between text-gray-700">
                                         <span>Voucher: {voucherId}</span>
                                         <button
-                                            onClick={() => handleRemoveVoucher(voucherId)}
+                                            onClick={() => handleRemoveVoucher()}
                                             className="text-red-500 text-sm"
                                         >
                                             (Remove voucher)

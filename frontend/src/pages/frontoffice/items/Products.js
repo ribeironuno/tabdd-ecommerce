@@ -10,6 +10,7 @@ function Products() {
         const fetchProducts = async () => {
             try {
                 const fetchedProducts = await getAllProducts();
+                fetchedProducts.map((product) => {product.type = "product"})
                 setProducts(fetchedProducts);
             } catch (err) {
                 console.error('Failed to fetch products:', err);
