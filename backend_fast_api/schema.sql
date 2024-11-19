@@ -55,14 +55,6 @@ alter table orders
 alter table orders
     add constraint orders_fk_voucher foreign key (voucher_id, customer_id) references vouchers (id, customer_id);
 
-create table products
-(
-    id        number(19, 0)      not null,
-    public_id raw(16)            not null unique,
-    name      varchar2(255 char) not null,
-    primary key (id)
-);
-
 create table order_items
 (
     id              number(19, 0)      not null,
@@ -76,9 +68,6 @@ create table order_items
 
 alter table order_items
     add constraint order_items_fk_order foreign key (order_id) references orders (id);
-
-alter table order_items
-    add constraint order_items_fk_product foreign key (product_id) references products (id);
 
 create table order_logs
 (
@@ -107,7 +96,6 @@ create table backoffice_users
 
 create sequence customers_seq start with 1 increment by 1;
 create sequence orders_seq start with 1 increment by 1;
-create sequence products_seq start with 1 increment by 1;
 create sequence order_items_seq start with 1 increment by 1;
 create sequence order_logs_seq start with 1 increment by 1;
 create sequence vouchers_seq start with 1 increment by 1;

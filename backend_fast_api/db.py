@@ -69,9 +69,6 @@ async def insert_data(query: str, params: Dict):
 
 
 async def insert_data_begin():
-    connection = None
-    cursor = None
-
     try:
         connection = await get_db_connection()
         cursor = connection.cursor()
@@ -79,12 +76,6 @@ async def insert_data_begin():
 
     except oracledb.Error as e:
         print(f"Error: {e}")
-
-    finally:
-        if cursor is not None:
-            cursor.close()
-        if connection is not None:
-            await connection.close()
 
 
 async def insert_data_commit(connection, cursor):

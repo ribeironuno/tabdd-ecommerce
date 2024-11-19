@@ -36,6 +36,7 @@ def gen_order_logs(lb_time_stamp, warehouse_location):
                                                  end_date=lb_time_stamp + timedelta(days=1)).isoformat(),
             'author': OrderLogAuthor.WAREHOUSE.name,
             'order_status': OrderStatus.SUSPENDED.name,
+            'notes': None,
             'location': warehouse_location
         })
     else:
@@ -46,6 +47,7 @@ def gen_order_logs(lb_time_stamp, warehouse_location):
                 'created_at': time_stamp.isoformat(),
                 'author': OrderLogAuthor.WAREHOUSE.name,
                 'order_status': OrderStatus.get_status_by_number(warehouse_log_counter).name,
+                'notes': None,
                 'location': warehouse_location
             })
             time_stamp = fake.date_time_between(start_date=time_stamp + timedelta(days=1),
@@ -63,9 +65,10 @@ def gen_orders(customers):
         selected_costumer = random.choice(customers)
         uses_voucher = random.choice([True, False])
         voucher = None
-
         created_at = fake.date_time_between(start_date=selected_costumer['acceptance_date'] + timedelta(days=1),
                                             end_date=DATE_UPPER_BOUND)
+
+        logs = gen_order_logs(created_at, {'country': 'Portugal', 'city': 'St tirso', 'street': 'xpto', 'postal_code': '12345'})
 
         if uses_voucher:
             voucher = gen_voucher(created_at)
@@ -79,13 +82,14 @@ def gen_orders(customers):
             'total': 0,
             'discount': 0,
             'shipping_fee': 0,
+            'status': logs[-1]['order_status'],
             'delivery_address': {
                 'country': selected_costumer['address']['country'],
                 'city': selected_costumer['address']['city'],
                 'street': selected_costumer['address']['street'],
                 'postal_code': selected_costumer['address']['postal_code'],
             },
-            'logs': gen_order_logs(created_at, None)
+            'logs': logs
         }
         orders.append(order)
     return orders

@@ -1,6 +1,9 @@
 import uuid
 from typing import List
 
+import oracledb
+
+from controllers.dtos.order_dtos import OrderStatus, OrderLogAuthor
 from db import fetch_all_rows, insert_data_begin, insert_data_commit
 
 query_get_order_by_customer_id_and_public_id = """
@@ -80,34 +83,46 @@ async def get_order_by_customer_id_and_public_id(customer_id: int, public_id: st
     return order
 
 
-create_order_query = """
+query_create_order = """
         INSERT INTO ORDERS(
             ID, PUBLIC_ID, CUSTOMER_ID, CREATED_AT, SHIPPING_CODE, VOUCHER_ID, TOTAL, DISCOUNT, SHIPPING_FEE, STATUS, 
             COUNTRY, CITY, STREET, POSTAL_CODE
         ) VALUES (
             ORDERS_SEQ.nextval, :public_id, :customer_id, :created_at, :shipping_code, :voucher_id, :total, :discount, 
             :shipping_fee, :status, :country, :city, :street, :postal_code
-        )
+        ) RETURNING ID INTO :order_id
 """
 
-create_order_item_query = """
+query_create_order_item = """
     INSERT INTO ORDER_ITEMS(ID, PRODUCT_ID, ORDER_ID, NAME, QUANTITY, UNIT_SALE_PRICE) VALUES (ORDER_ITEMS_SEQ.nextval,
     :product_id, :order_id, :name, :quantity, :unit_sale_price
     )
 """
+query_create_order_log = """
+    INSERT INTO ORDER_LOGS(ID, ORDER_ID, CREATED_AT, AUTHOR, ORDER_STATUS, NOTES, COUNTRY, CITY, STREET, POSTAL_CODE) 
+    VALUES (ORDER_LOGS_SEQ.nextval, :order_id, :created_at, :author, :order_status, :notes, :country, :city, :street, :postal_code)
+"""
 
 
-
-async def create(order: dict, order_items: List[dict], order_logs: List[dict]):
+async def create(order: dict, customer_id: int, voucher_id: int):
     connection, cursor = await insert_data_begin()
 
-    params = {'public_id': order['public_id'], 'customer_id': order['customer_id'], 'created_at': order['created_at'],
-              'shipping_code': order['shipping_code'], 'voucher_id': order['voucher_id'], 'total': order['total'],
-              'discount': order['discount'], 'shipping_fee': order['shipping_fee'], 'status': order['status'],
-              'country': order['country'], 'city': order['city'], 'street': order['street'],
-              'postal_code': order['postal_code']}
+    order_id = cursor.var(oracledb.NUMBER, outconverter=int)
+    address = order['delivery_address']
+    params = {'public_id': order['public_id'], 'customer_id': customer_id, 'created_at': order['created_at'],
+              'shipping_code': order['shipping_code'], 'voucher_id': voucher_id, 'total': order['total'],
+              'discount': order['discount'], 'shipping_fee': order['shipping_fee'],
+              'status': OrderStatus[order['status']].value, 'country': address['country'], 'city': address['city'],
+              'street': address['street'], 'postal_code': address['postal_code'], 'order_id': order_id}
 
-    result = await cursor.execute(create_order_query, params)
-    print(result)
+    await cursor.execute(query_create_order, params)
+    order_id = order_id.getvalue()[0]
 
+    for log in order['logs']:
+        location = log['location']
+        params = {'order_id': order_id, 'created_at': log['created_at'], 'author': OrderLogAuthor[log['author']].value,
+                  'order_status': OrderStatus[order['status']].value, 'notes': log['notes'], 'country': location['country'],
+                  'city': location['city'], 'street': location['street'], 'postal_code': location['postal_code']}
+
+        await cursor.execute(query_create_order_log, params)
     await insert_data_commit(connection, cursor)
