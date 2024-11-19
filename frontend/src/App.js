@@ -13,6 +13,7 @@ import HomeWarehouse from "./pages/backoffice/HomeWarehouse";
 import HomeDeliveryOrder from "./pages/backoffice/HomeDeliveryOrder";
 import HomeManager from "./pages/backoffice/HomeManager";
 import HomeCIO from "./pages/backoffice/HomeCIO";
+import ServiceDetails from "./pages/frontoffice/items/ServiceDetails";
 
 const Navbar = () => {
     const {user, logout} = useAuth();
@@ -137,6 +138,7 @@ const AppContent = () => {
                     <Route path="/products" element={<Products/>}/>
                     <Route path="/services" element={<Services/>}/>
                     <Route path="/products/:id" element={<ProductDetails/>}/>
+                    <Route path="/services/:id" element={<ServiceDetails/>}/>
                     <Route path="/cart" element={<Cart/>}/>
                     <Route path="/login" element={<Login/>}/>
                     <Route

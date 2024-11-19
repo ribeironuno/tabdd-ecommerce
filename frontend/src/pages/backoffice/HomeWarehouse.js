@@ -4,7 +4,7 @@ const HomeWarehouse = () => {
 
     return (
         <div>
-            HomeWarehouse
+            <h2 className="text-xl font-semibold text-gray-700 mt-6">Home Warehouse</h2>
         </div>
     );
 };

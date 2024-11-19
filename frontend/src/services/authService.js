@@ -1,5 +1,8 @@
 import axios from 'axios';
 import User from "../domain/User";
+import config from "../config";
+
+const CUSTOMER_URL = config.CUSTOMER_URL;
 
 const API_URL = 'https://backend-url.com/api';
 

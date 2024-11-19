@@ -4,7 +4,7 @@ const HomeDeliveryOrder = () => {
 
     return (
         <div>
-            HomeDeliveryOrder
+            <h2 className="text-xl font-semibold text-gray-700 mt-6">Delivery Order</h2>
         </div>
     );
 };

@@ -32,6 +32,21 @@ public class ShoppingCartController {
         return new ResponseEntity<>(shoppingCart, HttpStatus.OK);
     }
 
+    @PostMapping("/addVoucher")
+    public ResponseEntity<ShoppingCartDomain> addVoucher(
+            @RequestParam String customerId,
+            @RequestParam String voucherId
+    ) {
+        ShoppingCartDomain updatedCart = shoppingCartService.addVoucher(customerId, voucherId);
+        return new ResponseEntity<>(updatedCart, HttpStatus.OK);
+    }
+
+    @PostMapping("/deleteVoucher")
+    public ResponseEntity<ShoppingCartDomain> deleteVoucher(@RequestParam String customerId) {
+        ShoppingCartDomain updatedCart = shoppingCartService.deleteVoucher(customerId);
+        return new ResponseEntity<>(updatedCart, HttpStatus.OK);
+    }
+
     @PostMapping("/addItem")
     public ResponseEntity<ShoppingCartDomain> addItemToCart(
             @RequestParam String customerId,

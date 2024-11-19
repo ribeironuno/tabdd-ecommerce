@@ -106,6 +106,45 @@ public class ShoppingCartService {
         return shoppingCartRepository.save(cart);
     }
 
+    public ShoppingCartDomain addVoucher(String customerId, String voucher) {
+        ShoppingCartDomain cart = shoppingCartRepository.findCartByCustomerId(customerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Shopping cart not found for customer id: "
+                                                                 + customerId));
+
+        if (cart.getVoucherId() != null) {
+            throw new IllegalArgumentException("There is already an voucher associated");
+        }
+
+        // todo: Call another service to retrieve the voucher by id
+        boolean isVoucherValid = true;
+
+        if (!isVoucherValid) {
+            throw new IllegalArgumentException("Voucher is not valid");
+        }
+
+        BigDecimal voucherValue = new BigDecimal(10);
+
+        cart.setVoucherId(voucher);
+        cart.setDiscount(voucherValue);
+
+        return shoppingCartRepository.save(cart);
+    }
+
+    public ShoppingCartDomain deleteVoucher(String customerId) {
+        ShoppingCartDomain cart = shoppingCartRepository.findCartByCustomerId(customerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Shopping cart not found for customer id: "
+                                                                 + customerId));
+
+        if (cart.getVoucherId() == null ) {
+            throw new IllegalArgumentException("There is no voucher associated");
+        }
+
+        cart.setVoucherId(null);
+        cart.setDiscount(BigDecimal.ZERO);
+
+        return shoppingCartRepository.save(cart);
+    }
+
     public ShoppingCartDomain removeItemFromCart(String customerId, String itemId) {
 
         // Get the customer's cart
