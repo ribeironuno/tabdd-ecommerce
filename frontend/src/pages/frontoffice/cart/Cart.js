@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import config from "../config";
+import config from "../../../config";
 
 const PRODUCT_URL = config.PRODUCTS_URL;
 const userId = "c9654d76-d70a-49cd-be80-eb041c6b961a";
