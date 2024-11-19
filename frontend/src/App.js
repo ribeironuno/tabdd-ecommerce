@@ -1,48 +1,178 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
-import Home from './home/Home';
-import Products from './items/Products';
-import Services from './items/Services';
-import ProductDetails from './items/ProductDetails';
-import Cart from './cart/Cart';
+import {BrowserRouter as Router, Routes, Route, Link, useLocation} from 'react-router-dom';
+import Home from './pages/frontoffice/home/Home';
+import Products from './pages/frontoffice/items/Products';
+import Services from './pages/frontoffice/items/Services';
+import ProductDetails from './pages/frontoffice/items/ProductDetails';
+import Cart from './pages/frontoffice/cart/Cart';
+import {AuthProvider, useAuth} from './AuthContext';
+import ProtectedRoute from './pages/auth/ProtectedRoute';
+import Login from './pages/auth/Login';
+import {FaInfoCircle} from 'react-icons/fa';
+import HomeWarehouse from "./pages/backoffice/HomeWarehouse";
+import HomeDeliveryOrder from "./pages/backoffice/HomeDeliveryOrder";
+import HomeManager from "./pages/backoffice/HomeManager";
+import HomeCIO from "./pages/backoffice/HomeCIO";
+import ServiceDetails from "./pages/frontoffice/items/ServiceDetails";
+
+const Navbar = () => {
+    const {user, logout} = useAuth();
+
+    const handleLogout = () => {
+        logout();
+    };
+
+    return (
+        <header className="bg-gray-800 shadow">
+            <div className="container mx-auto py-4 flex justify-between items-center">
+                <Link to="/" className="text-2xl font-bold text-white">
+                    Ecommerce
+                </Link>
+                <nav className="flex items-center space-x-6">
+                    <Link to="/products" className="text-white hover:text-blue-400">
+                        Products
+                    </Link>
+                    <Link to="/services" className="text-white hover:text-blue-400">
+                        Services
+                    </Link>
+                    <Link to="/cart" className="text-white hover:text-blue-400">
+                        Cart
+                    </Link>
+                    {user ? (
+                        <button
+                            onClick={handleLogout}
+                            className="text-white hover:text-blue-400"
+                        >
+                            Logout
+                        </button>
+                    ) : (
+                        <Link to="/login" className="text-white hover:text-blue-400">
+                            Login
+                        </Link>
+                    )}
+                </nav>
+            </div>
+        </header>
+    );
+};
+
+const BackOfficeNavbar = () => {
+    const {logout} = useAuth();
+
+    const handleLogout = () => {
+        logout();
+    };
+
+    return (
+        <header className="bg-gray-900 shadow">
+            <div className="container mx-auto py-4 flex justify-between items-center">
+                <Link to="/backoffice" className="text-2xl font-bold text-white">
+                    BackOffice
+                </Link>
+                <nav className="flex items-center space-x-6">
+                    <Link to="/backoffice/warehouse" className="text-white hover:text-blue-400">
+                        Warehouse
+                    </Link>
+                    <Link to="/backoffice/deliveryorder" className="text-white hover:text-blue-400">
+                        Delivery Order
+                    </Link>
+                    <Link to="/backoffice/manager" className="text-white hover:text-blue-400">
+                        Manager
+                    </Link>
+                    <Link to="/backoffice/cio" className="text-white hover:text-blue-400">
+                        CIO
+                    </Link>
+                    <button
+                        onClick={handleLogout}
+                        className="text-white hover:text-blue-400"
+                    >
+                        Logout
+                    </button>
+                </nav>
+            </div>
+        </header>
+    );
+};
+
+const Footer = () => {
+    const handleInfoButtonClick = () => {
+        alert('Good Information. Siga!');
+    };
+
+    return (
+        <footer className="bg-gray-800 py-6 text-center text-gray-400">
+            <div className="container mx-auto flex justify-between items-center">
+                <p>© 2024 Ecommerce. All rights reserved.</p>
+                <button
+                    className="flex items-center bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition"
+                    onClick={handleInfoButtonClick}
+                >
+                    <FaInfoCircle className="w-5 h-5 mr-2"/>
+                    Info about this page
+                </button>
+            </div>
+        </footer>
+    );
+};
+
+// Main Content Component
+const AppContent = () => {
+    const location = useLocation();
+    const {loading} = useAuth();
+
+    const isBackOffice = location.pathname.startsWith('/backoffice');
+    const hideNavbarAndFooterRoutes = ['/login'];
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+
+    return (
+        <div className="flex flex-col min-h-screen">
+            {!hideNavbarAndFooterRoutes.includes(location.pathname) &&
+                (isBackOffice ? <BackOfficeNavbar/> : <Navbar/>)}
+
+            <main className="flex-grow container mx-auto">
+                <Routes>
+                    <Route path="/" element={<Home/>}/>
+                    <Route path="/products" element={<Products/>}/>
+                    <Route path="/services" element={<Services/>}/>
+                    <Route path="/products/:id" element={<ProductDetails/>}/>
+                    <Route path="/services/:id" element={<ServiceDetails/>}/>
+                    <Route path="/cart" element={<Cart/>}/>
+                    <Route path="/login" element={<Login/>}/>
+                    <Route
+                        path="/backoffice/*"
+                        element={
+                            <ProtectedRoute
+                                roles={['backoffice']}
+                                element={
+                                    <Routes>
+                                        <Route path="warehouse" element={<HomeWarehouse/>}/>
+                                        <Route path="deliveryorder" element={<HomeDeliveryOrder/>}/>
+                                        <Route path="manager" element={<HomeManager/>}/>
+                                        <Route path="cio" element={<HomeCIO/>}/>
+                                    </Routes>
+                                }
+                            />
+                        }
+                    />
+                </Routes>
+            </main>
+
+            {!hideNavbarAndFooterRoutes.includes(location.pathname) && <Footer/>}
+        </div>
+    );
+};
 
 function App() {
-  return (
-    <Router>
-      <div className="flex flex-col min-h-screen">
-        {/* Navbar with dark background and white text */}
-        <header className="bg-gray-800 shadow">
-          <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-            <Link to="/" className="text-2xl font-bold text-white">
-              Ecommerce
-            </Link>
-            <nav className="flex items-center space-x-6">
-              <Link to="/" className="text-white hover:text-blue-400">Home</Link>
-              <Link to="/products" className="text-white hover:text-blue-400">Products</Link>
-              <Link to="/services" className="text-white hover:text-blue-400">Services</Link>
-              <Link to="/cart" className="text-white hover:text-blue-400">Cart</Link>
-            </nav>
-          </div>
-        </header>
-
-        {/* Main content area with Routes */}
-        <main className="flex-grow container mx-auto px-6 py-4">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/products/:id" element={<ProductDetails />} />
-            <Route path="/cart" element={<Cart />} />
-          </Routes>
-        </main>
-
-        {/* Footer */}
-        <footer className="bg-gray-800 py-6 text-center text-gray-400">
-          <p>© 2024 Ecommerce. All rights reserved.</p>
-        </footer>
-      </div>
-    </Router>
-  );
+    return (
+        <Router>
+            <AuthProvider>
+                <AppContent/>
+            </AuthProvider>
+        </Router>
+    );
 }
 
 export default App;
