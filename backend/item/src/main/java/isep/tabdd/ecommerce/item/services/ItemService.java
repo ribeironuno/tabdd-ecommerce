@@ -8,6 +8,7 @@ import isep.tabdd.ecommerce.item.dtos.MostVotedItem;
 import isep.tabdd.ecommerce.item.exceptions.ResourceNotFoundException;
 import isep.tabdd.ecommerce.item.repositories.items.ProductRepository;
 import isep.tabdd.ecommerce.item.repositories.items.ServiceRepository;
+import isep.tabdd.ecommerce.item.repositories.items.WarehouseProductStockRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -20,13 +21,19 @@ public class ItemService {
 
     private final ProductRepository productRepository;
     private final ServiceRepository serviceRepository;
+    private final WarehouseProductStockRepository warehouseProductStockRepository;
 
     public final int NUM_OF_BEST_SELLING_ITEMS = 5;
     public final int NUM_OF_MOST_VOTED_ITEMS = 5;
 
-    public ItemService(ProductRepository productRepository, ServiceRepository serviceRepository) {
+    public ItemService(
+            ProductRepository productRepository,
+            ServiceRepository serviceRepository,
+            WarehouseProductStockRepository warehouseProductStockRepository
+    ) {
         this.productRepository = productRepository;
         this.serviceRepository = serviceRepository;
+        this.warehouseProductStockRepository = warehouseProductStockRepository;
     }
 
     // Items
@@ -72,6 +79,11 @@ public class ItemService {
     public ProductDomain getProductById(String productId) {
         return productRepository.getProductById(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + productId));
+    }
+
+    public List<ProductDomain> getProductsByMinStock() {
+        List<String> productIdList = warehouseProductStockRepository.getProductsByMinStock();
+        return productRepository.getProductByIdList(productIdList);
     }
 
     // Services

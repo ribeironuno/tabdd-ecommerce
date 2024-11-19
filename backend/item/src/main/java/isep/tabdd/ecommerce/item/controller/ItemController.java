@@ -53,6 +53,12 @@ public class ItemController {
         return new ResponseEntity<>(products, HttpStatus.OK);
     }
 
+    @GetMapping("/products/minStock")
+    public ResponseEntity<List<ProductDomain>> getProductsByMinStock() {
+        List<ProductDomain> product = itemService.getProductsByMinStock();
+        return new ResponseEntity<>(product, HttpStatus.OK);
+    }
+
     @GetMapping("/products/{productId}")
     public ResponseEntity<ProductDomain> getProductById(@PathVariable String productId) {
         ProductDomain product = itemService.getProductById(productId);
