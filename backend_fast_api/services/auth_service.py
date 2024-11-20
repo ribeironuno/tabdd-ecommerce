@@ -42,6 +42,9 @@ async def register_customer(register_data: RegisterCustomerDto):
     hashed = bcrypt.hashpw(pwd_bytes, salt)
     address = register_data.address
 
-    return await customer_repository.create(account_id, register_data.vat_number, register_data.name, code,
-                                            register_data.email, hashed, acceptance_date, loyalty_points,
-                                            address.country, address.city, address.street, address.postal_code)
+    return await customer_repository.create(
+        {"account_id": account_id, "vat_number": register_data.vat_number, "name": register_data.name,
+         "code": code, "email": register_data.email, "password": hashed.decode('utf-8'),
+         "acceptance_date": acceptance_date, "loyalty_points": loyalty_points,
+         "country": address.country, "city": address.city, "street": address.street,
+         "postal_code": address.postal_code})

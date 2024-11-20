@@ -48,16 +48,14 @@ query_create = """
 """
 
 
-async def create(account_id: bytes, vat_number: str, name: str, code: str, email: str, password: bytes,
-                 acceptance_date: datetime, loyalty_points: int, country: str, city: str, street: str,
-                 postal_code: str):
+async def create(customer: dict):
+    address = customer["address"]
     query = query_create
-    params = {"account_id": account_id, "vat_number": vat_number, "name": name, "code": code, "email": email,
-              "password": password.decode('utf-8'), "acceptance_date": acceptance_date,
-              "loyalty_points": loyalty_points, "country": country, "city": city, "street": street,
-              "postal_code": postal_code}
-
-    print(params)
+    params = {"account_id": customer['account_id'], "vat_number": customer['vat_number'], "name": customer['name'],
+              "code": customer['code'], "email": customer['email'], "password": customer['password'].decode('utf-8'),
+              "acceptance_date": customer['acceptance_date'], "loyalty_points": customer['loyalty_points'],
+              "country": address['country'], "city": address['city'], "street": address['street'],
+              "postal_code": address['postal_code']}
 
     return await insert_data(query, params)
 
