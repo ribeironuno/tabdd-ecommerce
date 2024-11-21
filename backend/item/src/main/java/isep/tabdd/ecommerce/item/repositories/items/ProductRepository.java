@@ -16,6 +16,9 @@ public interface ProductRepository extends MongoRepository<ProductDomain, String
     @Query("{ '_id': ?0 }")
     Optional<ProductDomain> getProductById(String productId);
 
+    @Query("{ 'ancestorCategories': ?0 }")
+    List<ProductDomain> getProductsByCategory(String category);
+
     @Aggregation(pipeline = {
             "{ '$sort': { 'purchaseCounter': -1 } }",
             "{ '$project': { " +
@@ -39,6 +42,5 @@ public interface ProductRepository extends MongoRepository<ProductDomain, String
             "{ '$limit': 5 }"
     })
     List<ProductDomain> getMostVotedProducts();
-
 }
 
