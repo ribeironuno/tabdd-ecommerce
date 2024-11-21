@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ff4be3d6-e164-406b-9ae5-261145db07e7",
+    "schema_version": 1,
+    "code": "vaw",
+    "name": "Warehouse Lance Clay",
+    "location": {
+      "country": "Belarus",
+      "city": "South Jaredburgh",
+      "street": "06562 Cameron Ranch",
+      "postal_code": "69787"
+    },
+    "capacity": 6769,
+    "stock": 55,
+    "live_stock": 55,
+    "min_stock": 40
+  },
+  {
+    "id": "0eff5a00-7565-45bf-9c3b-aac03422c6d5",
+    "schema_version": 1,
+    "code": "cyo",
+    "name": "Warehouse Ricardo Lang",
+    "location": {
+      "country": "French Southern Territories",
+      "city": "Josephbury",
+      "street": "0474 Tammy Field Apt. 694",
+      "postal_code": "73433"
+    },
+    "capacity": 8004,
+    "stock": 64,
+    "live_stock": 64,
+    "min_stock": 52
+  },
+  {
+    "id": "608927b4-7156-45e4-8b40-7172cc51fa21",
+    "schema_version": 1,
+    "code": "xbh",
+    "name": "Warehouse Jennifer Wagner",
+    "location": {
+      "country": "French Guiana",
+      "city": "Tylerchester",
+      "street": "087 Craig Squares Apt. 738",
+      "postal_code": "12911"
+    },
+    "capacity": 8745,
+    "stock": 20,
+    "live_stock": 20,
+    "min_stock": 43
+  },
+  {
+    "id": "ee4c3c14-3ed1-4a5e-b458-d023756fc1e3",
+    "schema_version": 1,
+    "code": "rNk",
+    "name": "Warehouse Debbie Jackson",
+    "location": {
+      "country": "Lesotho",
+      "city": "Gilbertberg",
+      "street": "2584 Hart Village Suite 050",
+      "postal_code": "54343"
+    },
+    "capacity": 9877,
+    "stock": 64,
+    "live_stock": 64,
+    "min_stock": 55
+  },
+  {
+    "id": "e014b1bd-a843-417a-8ed3-762cdacb95dc",
+    "schema_version": 1,
+    "code": "FNM",
+    "name": "Warehouse Kenneth Sherman",
+    "location": {
+      "country": "New Caledonia",
+      "city": "Michelletown",
+      "street": "016 Michelle Square Suite 260",
+      "postal_code": "37890"
+    },
+    "capacity": 6174,
+    "stock": 60,
+    "live_stock": 60,
+    "min_stock": 47
+  },
+  {
+    "id": "8e98be67-0fb2-424f-ba1a-21d061ad6d92",
+    "schema_version": 1,
+    "code": "slF",
+    "name": "Warehouse Jason Garcia MD",
+    "location": {
+      "country": "Haiti",
+      "city": "New Krista",
+      "street": "378 David Alley",
+      "postal_code": "04235"
+    },
+    "capacity": 6443,
+    "stock": 61,
+    "live_stock": 61,
+    "min_stock": 51
+  },
+  {
+    "id": "f918a786-1a29-4e7b-9b0f-14aafac67a71",
+    "schema_version": 1,
+    "code": "GcG",
+    "name": "Warehouse Tammy Keller",
+    "location": {
+      "country": "Japan",
+      "city": "Lake Johnmouth",
+      "street": "3795 Matthews Station",
+      "postal_code": "57486"
+    },
+    "capacity": 5102,
+    "stock": 38,
+    "live_stock": 38,
+    "min_stock": 44
+  },
+  {
+    "id": "2907e186-cbbc-4cae-98da-59fee675fced",
+    "schema_version": 1,
+    "code": "Lqa",
+    "name": "Warehouse Christopher Mclean",
+    "location": {
+      "country": "Denmark",
+      "city": "Dominguezmouth",
+      "street": "5846 Craig Ports",
+      "postal_code": "10282"
+    },
+    "capacity": 8871,
+    "stock": 62,
+    "live_stock": 62,
+    "min_stock": 40
+  },
+  {
+    "id": "63baa8b4-c751-4f80-92ef-f024e2fa8262",
+    "schema_version": 1,
+    "code": "GJp",
+    "name": "Warehouse Kirsten Young",
+    "location": {
+      "country": "Azerbaijan",
+      "city": "North Kimberly",
+      "street": "789 Diaz Ways",
+      "postal_code": "66728"
+    },
+    "capacity": 6317,
+    "stock": 76,
+    "live_stock": 76,
+    "min_stock": 44
+  },
+  {
+    "id": "ec0b4472-a59e-45d7-b971-bc7ed6daba6f",
+    "schema_version": 1,
+    "code": "DHK",
+    "name": "Warehouse Gail Gibson",
+    "location": {
+      "country": "China",
+      "city": "Millerfurt",
+      "street": "1755 Angela Gardens Suite 952",
+      "postal_code": "78982"
+    },
+    "capacity": 8167,
+    "stock": 50,
+    "live_stock": 50,
+    "min_stock": 56
+  }
+]

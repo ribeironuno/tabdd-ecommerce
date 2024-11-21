@@ -94,14 +94,14 @@ query_create_order = """
 """
 
 query_create_order_item = """
-    INSERT INTO ORDER_ITEMS(ID, PRODUCT_ID, ORDER_ID, NAME, QUANTITY, UNIT_SALE_PRICE) VALUES (ORDER_ITEMS_SEQ.nextval,
-    :product_id, :order_id, :name, :quantity, :unit_sale_price
-    )
+    INSERT INTO ORDER_ITEMS(ID, ITEM_ID, ORDER_ID, NAME, QUANTITY, UNIT_SALE_PRICE) VALUES 
+    (ORDER_ITEMS_SEQ.nextval, :item_id, :order_id, :name, :quantity, :unit_sale_price)
 """
 query_create_order_log = """
     INSERT INTO ORDER_LOGS(ID, ORDER_ID, CREATED_AT, AUTHOR, ORDER_STATUS, NOTES, COUNTRY, CITY, STREET, POSTAL_CODE) 
     VALUES (ORDER_LOGS_SEQ.nextval, :order_id, :created_at, :author, :order_status, :notes, :country, :city, :street, :postal_code)
 """
+
 
 
 async def create(order: dict, customer_id: int, voucher_id: int):
@@ -125,4 +125,11 @@ async def create(order: dict, customer_id: int, voucher_id: int):
                   'city': location['city'], 'street': location['street'], 'postal_code': location['postal_code']}
 
         await cursor.execute(query_create_order_log, params)
+
+    for item in order['items']:
+        params = {'item_id': item['item_id'], 'order_id': order_id, 'name': item['name'], 'quantity': item['quantity'],
+                  'unit_sale_price': item['unit_sale_price']}
+
+        await cursor.execute(query_create_order_item, params)
+
     await insert_data_commit(connection, cursor)

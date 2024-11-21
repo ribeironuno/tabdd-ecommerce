@@ -1,0 +1,1602 @@
+[
+  {
+    "account_id": "ddc05eed-a1a9-4071-aa93-3352626c91e7",
+    "vat_number": "443269609",
+    "name": "Monique Stevenson",
+    "code": "CUST443269609-ddc05",
+    "email": "sandraduncan@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-10-05T07:42:55.348432",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Luxembourg",
+      "city": "Boydchester",
+      "street": "81960 Adams Hills Apt. 511",
+      "postal_code": "09021"
+    }
+  },
+  {
+    "account_id": "9c9edb32-28c7-4f58-b118-d424f7a2d50f",
+    "vat_number": "823569837",
+    "name": "Devon Ball",
+    "code": "CUST823569837-9c9ed",
+    "email": "ihammond@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-25T02:54:26.742214",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Japan",
+      "city": "Kristenborough",
+      "street": "629 Cheryl Shore Suite 085",
+      "postal_code": "16695"
+    }
+  },
+  {
+    "account_id": "4855a8a2-9ff6-4f1b-ab77-88f0033430db",
+    "vat_number": "800068699",
+    "name": "Katherine Vaughn",
+    "code": "CUST800068699-4855a",
+    "email": "andrewoliver@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-01T03:00:55.463215",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Jersey",
+      "city": "Waltersstad",
+      "street": "1057 Marc Summit Suite 692",
+      "postal_code": "24716"
+    }
+  },
+  {
+    "account_id": "69f17c06-2505-4f32-b6ec-0fd93f017345",
+    "vat_number": "348345029",
+    "name": "Ruben Branch",
+    "code": "CUST348345029-69f17",
+    "email": "russelllinda@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-10-02T13:12:20.967625",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Puerto Rico",
+      "city": "West Joseph",
+      "street": "70866 Hannah Ville Apt. 756",
+      "postal_code": "04882"
+    }
+  },
+  {
+    "account_id": "f8aee2a1-38ba-4e5e-b390-5e6c55ebfa91",
+    "vat_number": "250885814",
+    "name": "Timothy Wilcox",
+    "code": "CUST250885814-f8aee",
+    "email": "ngraham@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-28T15:48:34.404803",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Puerto Rico",
+      "city": "Edwardsborough",
+      "street": "11912 Charles Summit Apt. 126",
+      "postal_code": "58231"
+    }
+  },
+  {
+    "account_id": "3dd36f49-77af-4f66-a2fd-50ae7f7a3ca5",
+    "vat_number": "962106987",
+    "name": "Kristen Lewis",
+    "code": "CUST962106987-3dd36",
+    "email": "warrenaaron@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-25T00:20:18.896049",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Papua New Guinea",
+      "city": "South Stefanie",
+      "street": "18265 Tyler Summit Suite 142",
+      "postal_code": "32436"
+    }
+  },
+  {
+    "account_id": "faf9ac20-f648-443a-948e-76cb57d2c21f",
+    "vat_number": "860114040",
+    "name": "Richard Le",
+    "code": "CUST860114040-faf9a",
+    "email": "cameron41@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-05T04:57:35.570389",
+    "loyalty_points": 0,
+    "address": {
+      "country": "United Kingdom",
+      "city": "Yvonnemouth",
+      "street": "142 Sharp Curve Suite 997",
+      "postal_code": "08640"
+    }
+  },
+  {
+    "account_id": "f6b53e0d-60b5-4d01-989d-a688a08ee720",
+    "vat_number": "589196239",
+    "name": "Megan Browning",
+    "code": "CUST589196239-f6b53",
+    "email": "whitecaleb@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-10-07T17:06:55.669105",
+    "loyalty_points": 0,
+    "address": {
+      "country": "British Virgin Islands",
+      "city": "Wardtown",
+      "street": "661 Adams Court",
+      "postal_code": "03452"
+    }
+  },
+  {
+    "account_id": "0c47841b-a35f-4dc8-9ab3-ae80c8723b72",
+    "vat_number": "832679247",
+    "name": "Nicholas Stewart",
+    "code": "CUST832679247-0c478",
+    "email": "shanebrady@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-26T15:26:31.243971",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Netherlands",
+      "city": "North Jerry",
+      "street": "74174 Dylan Burg Apt. 578",
+      "postal_code": "18399"
+    }
+  },
+  {
+    "account_id": "5ef9e81d-2624-41e8-b595-ebf1db93f887",
+    "vat_number": "746958563",
+    "name": "Steven Reid",
+    "code": "CUST746958563-5ef9e",
+    "email": "michael79@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-01T22:00:16.850702",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Brazil",
+      "city": "North Timothy",
+      "street": "50469 Cheyenne Route",
+      "postal_code": "16896"
+    }
+  },
+  {
+    "account_id": "830d86a6-34c5-415a-ad4d-f6e708625b78",
+    "vat_number": "413177922",
+    "name": "David Houston",
+    "code": "CUST413177922-830d8",
+    "email": "hulltanya@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-03-30T03:42:48.678138",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Switzerland",
+      "city": "Sancheztown",
+      "street": "7938 Petersen Lights",
+      "postal_code": "18147"
+    }
+  },
+  {
+    "account_id": "78cbfd65-f76c-4b86-9b77-563b44a6098f",
+    "vat_number": "042353106",
+    "name": "Connor Day",
+    "code": "CUST042353106-78cbf",
+    "email": "nrichardson@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-25T22:52:47.710516",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Czech Republic",
+      "city": "Harrisview",
+      "street": "2697 Garner Mountain",
+      "postal_code": "97278"
+    }
+  },
+  {
+    "account_id": "debefca4-b490-4dc1-9ece-94628bc8d609",
+    "vat_number": "973259984",
+    "name": "William Nelson",
+    "code": "CUST973259984-debef",
+    "email": "bfletcher@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-16T12:27:25.050781",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Guadeloupe",
+      "city": "North Luketon",
+      "street": "88939 Grimes Square Suite 111",
+      "postal_code": "18986"
+    }
+  },
+  {
+    "account_id": "b96ad20e-cb54-4e37-9922-966267773053",
+    "vat_number": "656813513",
+    "name": "Brandon Spence",
+    "code": "CUST656813513-b96ad",
+    "email": "wquinn@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-02T14:13:18.379562",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Colombia",
+      "city": "West Willieville",
+      "street": "9407 Lori Mews Suite 887",
+      "postal_code": "38392"
+    }
+  },
+  {
+    "account_id": "cece546d-a8c9-47b1-8098-a97e2f80865a",
+    "vat_number": "665851030",
+    "name": "Christina Wright",
+    "code": "CUST665851030-cece5",
+    "email": "wsullivan@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-18T02:03:38.307550",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Jordan",
+      "city": "Robinsonport",
+      "street": "721 Jessica Spur",
+      "postal_code": "80305"
+    }
+  },
+  {
+    "account_id": "63f9222c-e5ea-4739-86ec-88c11d844b53",
+    "vat_number": "801959893",
+    "name": "Tina Gonzalez",
+    "code": "CUST801959893-63f92",
+    "email": "charlenebrown@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-10T16:16:55.618235",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Samoa",
+      "city": "East Kevinbury",
+      "street": "46149 Morrison Rapid Apt. 858",
+      "postal_code": "98719"
+    }
+  },
+  {
+    "account_id": "68104b0e-6632-4553-847d-5e03ed0f0f2a",
+    "vat_number": "157293013",
+    "name": "Dennis Miller",
+    "code": "CUST157293013-68104",
+    "email": "joannalopez@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-10-03T01:28:07.678733",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Dominica",
+      "city": "Port Elizabeth",
+      "street": "50402 Rodriguez Trail",
+      "postal_code": "35523"
+    }
+  },
+  {
+    "account_id": "cac5ca66-d8dc-4fdc-86da-3a67ce5aa7e8",
+    "vat_number": "675312346",
+    "name": "Randy Flowers",
+    "code": "CUST675312346-cac5c",
+    "email": "dwright@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-25T12:06:09.487974",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Nauru",
+      "city": "Natalieville",
+      "street": "262 Michele Drive",
+      "postal_code": "70951"
+    }
+  },
+  {
+    "account_id": "a3165932-8e28-49b9-bb0e-bd807223079d",
+    "vat_number": "558567770",
+    "name": "Cynthia Harris",
+    "code": "CUST558567770-a3165",
+    "email": "robinsonrebecca@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-01T19:55:24.154375",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Germany",
+      "city": "North Gloria",
+      "street": "40865 Downs Ramp",
+      "postal_code": "78105"
+    }
+  },
+  {
+    "account_id": "60be57cb-1d8f-4b79-81ce-019c056943f5",
+    "vat_number": "511099686",
+    "name": "Carol Torres",
+    "code": "CUST511099686-60be5",
+    "email": "dawn86@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-29T16:11:16.448790",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Congo",
+      "city": "Valenzuelatown",
+      "street": "56253 Poole Greens Suite 064",
+      "postal_code": "99124"
+    }
+  },
+  {
+    "account_id": "9ccd0898-8da9-4043-a9cc-1e77b9af5e83",
+    "vat_number": "800175918",
+    "name": "Michael Frost",
+    "code": "CUST800175918-9ccd0",
+    "email": "zimmermancorey@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-04-13T09:21:10.200477",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Liberia",
+      "city": "Amymouth",
+      "street": "6480 Christine Green Suite 884",
+      "postal_code": "08703"
+    }
+  },
+  {
+    "account_id": "702d3282-2d8e-4a14-97e3-fe9c15785a11",
+    "vat_number": "684042872",
+    "name": "Chelsea Nichols",
+    "code": "CUST684042872-702d3",
+    "email": "ubest@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-20T06:51:58.109931",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Cuba",
+      "city": "Lake Helenhaven",
+      "street": "7601 Holt Cape",
+      "postal_code": "90575"
+    }
+  },
+  {
+    "account_id": "496d5f15-2879-4aa7-b1ca-ffa5ce76c340",
+    "vat_number": "733087217",
+    "name": "Kenneth Johnston",
+    "code": "CUST733087217-496d5",
+    "email": "allennicholas@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-10-23T01:29:06.112914",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Jordan",
+      "city": "Abigailbury",
+      "street": "937 Harold Gardens Suite 093",
+      "postal_code": "60744"
+    }
+  },
+  {
+    "account_id": "cbb2b20d-b5e1-4df8-a2be-db8aeec811db",
+    "vat_number": "471315186",
+    "name": "Jennifer Allen",
+    "code": "CUST471315186-cbb2b",
+    "email": "steven89@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-10-03T18:17:41.752987",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Ghana",
+      "city": "Jasonberg",
+      "street": "758 Odom Centers",
+      "postal_code": "81594"
+    }
+  },
+  {
+    "account_id": "4dcd39af-6548-4544-bd79-172d5b2722a2",
+    "vat_number": "636274040",
+    "name": "Kristen Brown",
+    "code": "CUST636274040-4dcd3",
+    "email": "sparksmichael@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-19T22:52:26.349033",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Estonia",
+      "city": "Jasmineborough",
+      "street": "834 Garza Orchard Suite 354",
+      "postal_code": "98996"
+    }
+  },
+  {
+    "account_id": "ccd379f9-3b8a-4594-a6e9-5384d94fdaf2",
+    "vat_number": "328661430",
+    "name": "Devin Black",
+    "code": "CUST328661430-ccd37",
+    "email": "cruzmichelle@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-08T03:58:58.246945",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Mayotte",
+      "city": "Spencerborough",
+      "street": "18408 Chad Lane Apt. 611",
+      "postal_code": "87993"
+    }
+  },
+  {
+    "account_id": "e8fda798-fbba-46d4-947b-57cb0f3c23f6",
+    "vat_number": "055565830",
+    "name": "Mr. Chase Jensen",
+    "code": "CUST055565830-e8fda",
+    "email": "gnunez@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-22T22:03:19.338015",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Nauru",
+      "city": "Port Robertburgh",
+      "street": "14009 Mann Knolls",
+      "postal_code": "10532"
+    }
+  },
+  {
+    "account_id": "fb9a03dc-d001-4315-a486-6547ff783735",
+    "vat_number": "490181842",
+    "name": "Miranda Stevens",
+    "code": "CUST490181842-fb9a0",
+    "email": "racheljohnson@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-03-27T13:43:08.937191",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Jordan",
+      "city": "North Patrickshire",
+      "street": "13995 Hurley Light",
+      "postal_code": "80988"
+    }
+  },
+  {
+    "account_id": "32f4a96c-61ce-4505-9e07-cb4cdb1cfe35",
+    "vat_number": "180854421",
+    "name": "Tara Rodriguez",
+    "code": "CUST180854421-32f4a",
+    "email": "grahamandrew@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-11T17:20:31.750751",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Somalia",
+      "city": "South Jasminland",
+      "street": "6996 Davis Orchard",
+      "postal_code": "45816"
+    }
+  },
+  {
+    "account_id": "5375288a-4570-4d8c-a515-247191aac737",
+    "vat_number": "818742825",
+    "name": "Vincent Lopez",
+    "code": "CUST818742825-53752",
+    "email": "alexanderkathleen@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-11-28T04:05:41.311026",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Ukraine",
+      "city": "North Andrew",
+      "street": "8938 Mark Pines Suite 843",
+      "postal_code": "74114"
+    }
+  },
+  {
+    "account_id": "9079d4db-8cfc-4fda-a071-033b528a2d9a",
+    "vat_number": "567699032",
+    "name": "Erin Dyer",
+    "code": "CUST567699032-9079d",
+    "email": "mbowers@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-28T20:09:27.017381",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Portugal",
+      "city": "North Kathleenshire",
+      "street": "548 Evans Road Apt. 552",
+      "postal_code": "85811"
+    }
+  },
+  {
+    "account_id": "df890636-ce63-4d88-9169-740a5666438a",
+    "vat_number": "272649917",
+    "name": "Robin Rivers",
+    "code": "CUST272649917-df890",
+    "email": "gina37@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-03-06T23:20:40.621309",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Paraguay",
+      "city": "Lake Ashley",
+      "street": "43167 Colleen Unions",
+      "postal_code": "79100"
+    }
+  },
+  {
+    "account_id": "3877162c-2b52-467f-b9fe-357823c4d6ab",
+    "vat_number": "084690478",
+    "name": "Travis Mccall",
+    "code": "CUST084690478-38771",
+    "email": "smithheather@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-11-06T21:37:47.333927",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Gabon",
+      "city": "Bakerbury",
+      "street": "87247 David Forks Suite 340",
+      "postal_code": "62575"
+    }
+  },
+  {
+    "account_id": "df9b102e-af5b-4f97-875f-871e15456054",
+    "vat_number": "393639429",
+    "name": "Yesenia Rodriguez",
+    "code": "CUST393639429-df9b1",
+    "email": "hollyrodriguez@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-12T00:04:02.949243",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Liechtenstein",
+      "city": "South Ericmouth",
+      "street": "0688 Tanya Club",
+      "postal_code": "55366"
+    }
+  },
+  {
+    "account_id": "0851e817-8bce-4bbd-b59c-2282782ff5cf",
+    "vat_number": "926629920",
+    "name": "Diana Robinson",
+    "code": "CUST926629920-0851e",
+    "email": "ischwartz@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-21T03:25:08.447469",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Australia",
+      "city": "Cohenbury",
+      "street": "4690 Cabrera Ports",
+      "postal_code": "68255"
+    }
+  },
+  {
+    "account_id": "5884058d-c643-4f29-935b-1d709a1e9855",
+    "vat_number": "925118556",
+    "name": "Robert Hicks",
+    "code": "CUST925118556-58840",
+    "email": "hoganeduardo@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-31T04:52:41.804615",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Macao",
+      "city": "South Chrisland",
+      "street": "1944 Laura Viaduct",
+      "postal_code": "74043"
+    }
+  },
+  {
+    "account_id": "0e13a649-1c7e-4e50-8dee-fec9a6f6572b",
+    "vat_number": "825620460",
+    "name": "Kiara Schneider",
+    "code": "CUST825620460-0e13a",
+    "email": "cwilson@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-10-31T05:23:51.984012",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Sri Lanka",
+      "city": "South Edwardland",
+      "street": "0485 Paige Crescent",
+      "postal_code": "27681"
+    }
+  },
+  {
+    "account_id": "93868683-c6bf-43cd-9e0b-e694483f9c8d",
+    "vat_number": "008983549",
+    "name": "Mrs. Donna Francis",
+    "code": "CUST008983549-93868",
+    "email": "derekcoleman@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-18T07:44:04.175280",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Montserrat",
+      "city": "Port Crystalstad",
+      "street": "979 Mcclain Center Apt. 224",
+      "postal_code": "80321"
+    }
+  },
+  {
+    "account_id": "a927436f-7f2b-4d3b-9724-cb34278785da",
+    "vat_number": "283580349",
+    "name": "Raymond Cooper",
+    "code": "CUST283580349-a9274",
+    "email": "heatherdickson@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-03-30T09:00:41.441782",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Ethiopia",
+      "city": "New Travis",
+      "street": "66977 Rodriguez Falls",
+      "postal_code": "03070"
+    }
+  },
+  {
+    "account_id": "4e47fbda-688e-4487-ab60-9a700121b23a",
+    "vat_number": "403384503",
+    "name": "Andrew Williams",
+    "code": "CUST403384503-4e47f",
+    "email": "mckaysandra@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-28T15:17:24.043319",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Czech Republic",
+      "city": "Gouldbury",
+      "street": "437 Annette Views",
+      "postal_code": "58030"
+    }
+  },
+  {
+    "account_id": "5022fc57-56d9-4ae2-8cab-18b6b3490a9a",
+    "vat_number": "318127939",
+    "name": "Charles Freeman",
+    "code": "CUST318127939-5022f",
+    "email": "mullenhannah@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-11T15:39:04.901401",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Guadeloupe",
+      "city": "Port Kristi",
+      "street": "161 Burns Views Apt. 279",
+      "postal_code": "98923"
+    }
+  },
+  {
+    "account_id": "2eedd9ae-3235-4d4a-8f40-a9f974645d27",
+    "vat_number": "108760592",
+    "name": "Roberto Jones",
+    "code": "CUST108760592-2eedd",
+    "email": "fergusonbrandi@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-02-19T07:42:13.739567",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Chad",
+      "city": "Port Jeffrey",
+      "street": "399 Carson Mount Apt. 626",
+      "postal_code": "03060"
+    }
+  },
+  {
+    "account_id": "2b4aa7b9-6299-46b5-96e8-162dadb54ab0",
+    "vat_number": "785286097",
+    "name": "Crystal Myers",
+    "code": "CUST785286097-2b4aa",
+    "email": "davidcox@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-25T18:53:05.957363",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Montserrat",
+      "city": "Danielhaven",
+      "street": "0057 Henry Common",
+      "postal_code": "47384"
+    }
+  },
+  {
+    "account_id": "4fda677c-26a9-4050-9bff-eb7128646901",
+    "vat_number": "201364020",
+    "name": "Jessica Graham",
+    "code": "CUST201364020-4fda6",
+    "email": "cstevenson@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-12T16:10:13.410436",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Saint Barthelemy",
+      "city": "Lake Johnside",
+      "street": "53125 Thompson Highway Apt. 912",
+      "postal_code": "49484"
+    }
+  },
+  {
+    "account_id": "1eba39cd-00bf-4168-b399-009b2c2eb535",
+    "vat_number": "446546956",
+    "name": "William Martinez",
+    "code": "CUST446546956-1eba3",
+    "email": "michael12@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-19T18:02:19.515291",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Taiwan",
+      "city": "East Jasonberg",
+      "street": "2821 Brown Cove",
+      "postal_code": "36537"
+    }
+  },
+  {
+    "account_id": "e084b586-8b3d-43cb-aa70-8be80a3c87ce",
+    "vat_number": "259074766",
+    "name": "Debra Douglas",
+    "code": "CUST259074766-e084b",
+    "email": "patrick32@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-22T18:59:32.994952",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Mauritius",
+      "city": "Sarafort",
+      "street": "1180 Kevin Freeway Suite 459",
+      "postal_code": "02467"
+    }
+  },
+  {
+    "account_id": "49d58ae1-d316-4b28-82b5-5ffafcb20b47",
+    "vat_number": "473977289",
+    "name": "Whitney Paul",
+    "code": "CUST473977289-49d58",
+    "email": "ebeard@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-11-19T09:19:46.154711",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Pitcairn Islands",
+      "city": "East Stephanie",
+      "street": "571 Gonzalez Fork Suite 179",
+      "postal_code": "47745"
+    }
+  },
+  {
+    "account_id": "03b8e469-5bb7-49b4-ac1c-667e200245f3",
+    "vat_number": "835462613",
+    "name": "Brooke Anderson",
+    "code": "CUST835462613-03b8e",
+    "email": "tommarshall@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-10T14:10:34.440825",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Chile",
+      "city": "Sarahmouth",
+      "street": "75808 Maria Heights",
+      "postal_code": "73602"
+    }
+  },
+  {
+    "account_id": "5f984f48-6224-46ed-b82f-89db7b57e09e",
+    "vat_number": "776092448",
+    "name": "Alan Martin",
+    "code": "CUST776092448-5f984",
+    "email": "katrina43@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-04-23T10:47:49.937311",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Angola",
+      "city": "New Adam",
+      "street": "39760 Tony Stravenue Apt. 882",
+      "postal_code": "79072"
+    }
+  },
+  {
+    "account_id": "246a9fa5-ed8c-49e0-8ed9-41257696cace",
+    "vat_number": "796605531",
+    "name": "Jeffrey Lee",
+    "code": "CUST796605531-246a9",
+    "email": "paulhess@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-02-25T06:08:35.236627",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Kiribati",
+      "city": "Floreschester",
+      "street": "44140 Rhonda Manors",
+      "postal_code": "89233"
+    }
+  },
+  {
+    "account_id": "5861f307-3dfc-49ba-b7e3-b99538c01888",
+    "vat_number": "521477654",
+    "name": "Carla Adams",
+    "code": "CUST521477654-5861f",
+    "email": "katherine43@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-09T10:05:59.886259",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Guam",
+      "city": "Lake Garybury",
+      "street": "0493 Thompson Centers",
+      "postal_code": "92738"
+    }
+  },
+  {
+    "account_id": "57e1a7ae-cd8e-4462-8684-5caeec3f3b5b",
+    "vat_number": "320383564",
+    "name": "Maria Wade",
+    "code": "CUST320383564-57e1a",
+    "email": "wilkinsonrobert@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-10-08T22:39:35.290082",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Congo",
+      "city": "Brianstad",
+      "street": "61071 Mark Islands Suite 066",
+      "postal_code": "52142"
+    }
+  },
+  {
+    "account_id": "65e51f43-d338-4278-b8e4-9457b840f14e",
+    "vat_number": "493746335",
+    "name": "Dr. Kayla Massey",
+    "code": "CUST493746335-65e51",
+    "email": "mercedesoneal@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-11-13T06:28:01.265075",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Malaysia",
+      "city": "Edwardfurt",
+      "street": "31889 Scott Greens Apt. 756",
+      "postal_code": "16596"
+    }
+  },
+  {
+    "account_id": "4a376d8b-f2d2-41aa-b53c-bd94b8d99ed9",
+    "vat_number": "566915895",
+    "name": "Amanda Munoz",
+    "code": "CUST566915895-4a376",
+    "email": "mitchelljulie@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-28T17:16:49.046670",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Kazakhstan",
+      "city": "South Douglas",
+      "street": "056 John Overpass",
+      "postal_code": "91731"
+    }
+  },
+  {
+    "account_id": "4cf0d84d-0bdd-4dee-8915-ed168c6d5615",
+    "vat_number": "657146302",
+    "name": "Jennifer Sloan",
+    "code": "CUST657146302-4cf0d",
+    "email": "zachary43@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-06T05:43:17.458322",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Lesotho",
+      "city": "South Heathertown",
+      "street": "59867 Kristin Shores Suite 123",
+      "postal_code": "54811"
+    }
+  },
+  {
+    "account_id": "fa04fffb-af99-4f97-b4a7-07fb1baf5c4a",
+    "vat_number": "271210815",
+    "name": "Stephen Phillips",
+    "code": "CUST271210815-fa04f",
+    "email": "daniellecameron@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-02T07:20:11.965895",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Jersey",
+      "city": "Emilyville",
+      "street": "41706 Kelly Motorway Apt. 064",
+      "postal_code": "78712"
+    }
+  },
+  {
+    "account_id": "9a2b5d67-6282-4da7-b0d9-3e002464d888",
+    "vat_number": "466938202",
+    "name": "Tricia Gamble",
+    "code": "CUST466938202-9a2b5",
+    "email": "rachel95@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-11-02T19:28:25.320696",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Honduras",
+      "city": "Davidville",
+      "street": "8384 Michael Knoll Apt. 358",
+      "postal_code": "54824"
+    }
+  },
+  {
+    "account_id": "98aaadab-b3b0-4a2d-8d6f-cf6edcce3e71",
+    "vat_number": "725982735",
+    "name": "John Moyer DDS",
+    "code": "CUST725982735-98aaa",
+    "email": "seanle@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-12T02:24:44.631275",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Oman",
+      "city": "Gregoryport",
+      "street": "26646 Chambers Mountains",
+      "postal_code": "94200"
+    }
+  },
+  {
+    "account_id": "51157f93-9601-41df-802a-16f2732f04d5",
+    "vat_number": "062197253",
+    "name": "Michelle Powell",
+    "code": "CUST062197253-51157",
+    "email": "stevenleonard@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-09T06:12:22.718323",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Montenegro",
+      "city": "Vanessafurt",
+      "street": "97021 Walker Circles",
+      "postal_code": "51777"
+    }
+  },
+  {
+    "account_id": "cd20fa17-d715-46d7-a402-5a45ad64b23d",
+    "vat_number": "379983520",
+    "name": "Mr. Mark Davis",
+    "code": "CUST379983520-cd20f",
+    "email": "alexandra72@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-07T00:35:42.360375",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Aruba",
+      "city": "Nguyenmouth",
+      "street": "8408 Long Throughway Suite 736",
+      "postal_code": "22175"
+    }
+  },
+  {
+    "account_id": "0a3ec4b2-dc17-44e6-9622-63f7a17ef7b2",
+    "vat_number": "904684346",
+    "name": "Jennifer Wilson",
+    "code": "CUST904684346-0a3ec",
+    "email": "jeremiahperkins@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-10-06T20:51:35.873313",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Romania",
+      "city": "Hannahmouth",
+      "street": "395 Odom Vista Apt. 922",
+      "postal_code": "81390"
+    }
+  },
+  {
+    "account_id": "b6fd678a-6a48-49b0-8b8a-260933bab4ab",
+    "vat_number": "065748049",
+    "name": "Sarah Parsons",
+    "code": "CUST065748049-b6fd6",
+    "email": "smithwilliam@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-01T09:05:00.289230",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Saint Martin",
+      "city": "North Stephanie",
+      "street": "4633 Dominique Spring",
+      "postal_code": "34283"
+    }
+  },
+  {
+    "account_id": "dc73132c-54af-4bf6-9e5d-c578f36773a0",
+    "vat_number": "308027741",
+    "name": "Angie Guerrero",
+    "code": "CUST308027741-dc731",
+    "email": "leerobert@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-01T04:34:56.407782",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Croatia",
+      "city": "Lake Alexandriahaven",
+      "street": "9153 Robinson Island",
+      "postal_code": "30000"
+    }
+  },
+  {
+    "account_id": "5ae8aaf2-54ff-432e-8278-0e2823681abe",
+    "vat_number": "149891886",
+    "name": "Thomas Rowe",
+    "code": "CUST149891886-5ae8a",
+    "email": "hhughes@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-03-29T19:27:06.987442",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Macao",
+      "city": "Port Hannahland",
+      "street": "738 Matthew Junctions",
+      "postal_code": "98190"
+    }
+  },
+  {
+    "account_id": "93781f3b-8beb-4355-9c41-f0765980cef9",
+    "vat_number": "384562515",
+    "name": "Terry Cross",
+    "code": "CUST384562515-93781",
+    "email": "amberandrade@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-02-14T21:42:20.559439",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Taiwan",
+      "city": "Angelaville",
+      "street": "91244 Rodriguez Crest",
+      "postal_code": "66606"
+    }
+  },
+  {
+    "account_id": "8bf50b35-8892-4e71-8839-bb9fe6038a3c",
+    "vat_number": "511502114",
+    "name": "Jason Reeves",
+    "code": "CUST511502114-8bf50",
+    "email": "jeffreyrowe@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-04-28T10:49:50.045499",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Ghana",
+      "city": "Mariaton",
+      "street": "25632 Brown Forges",
+      "postal_code": "60157"
+    }
+  },
+  {
+    "account_id": "dc0f5054-77f3-4efa-adde-2c8082c6afc1",
+    "vat_number": "192472825",
+    "name": "Roy Parker",
+    "code": "CUST192472825-dc0f5",
+    "email": "josephcarr@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-15T01:44:29.287078",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Egypt",
+      "city": "West Johnathanmouth",
+      "street": "637 Avila Mall",
+      "postal_code": "57892"
+    }
+  },
+  {
+    "account_id": "255320dd-bd48-4582-8a01-9e5040b86b89",
+    "vat_number": "698746351",
+    "name": "Sarah Castillo",
+    "code": "CUST698746351-25532",
+    "email": "brittany29@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-20T15:53:08.375224",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Hungary",
+      "city": "South Jorge",
+      "street": "3781 Solis Light",
+      "postal_code": "67218"
+    }
+  },
+  {
+    "account_id": "e5f71616-69e9-4543-a518-6b95f8db0946",
+    "vat_number": "809406079",
+    "name": "Kevin Gonzalez",
+    "code": "CUST809406079-e5f71",
+    "email": "pgraham@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-28T12:02:59.135014",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Guadeloupe",
+      "city": "Danielport",
+      "street": "84946 Shannon Course Apt. 973",
+      "postal_code": "53648"
+    }
+  },
+  {
+    "account_id": "f7170ab9-c909-4c0b-933e-347b12518951",
+    "vat_number": "943902881",
+    "name": "Brandy Li",
+    "code": "CUST943902881-f7170",
+    "email": "davidblack@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-15T01:02:34.126383",
+    "loyalty_points": 0,
+    "address": {
+      "country": "New Zealand",
+      "city": "North Michaelbury",
+      "street": "42935 Samantha Lane",
+      "postal_code": "97178"
+    }
+  },
+  {
+    "account_id": "16ef7995-0aa2-4b80-ae1a-3d491341e088",
+    "vat_number": "204158821",
+    "name": "Lauren Fry",
+    "code": "CUST204158821-16ef7",
+    "email": "josephbryant@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-03-15T14:44:48.053315",
+    "loyalty_points": 0,
+    "address": {
+      "country": "British Virgin Islands",
+      "city": "North Abigail",
+      "street": "3355 Martinez Knoll Suite 378",
+      "postal_code": "98416"
+    }
+  },
+  {
+    "account_id": "91361f5e-f93d-4481-84d9-f3319818eed9",
+    "vat_number": "673048868",
+    "name": "Stanley Torres",
+    "code": "CUST673048868-91361",
+    "email": "tom94@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-02-15T18:45:25.346574",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Sweden",
+      "city": "Elliston",
+      "street": "0924 Kevin Well Apt. 175",
+      "postal_code": "70882"
+    }
+  },
+  {
+    "account_id": "493177a2-f666-4626-ba04-ca6e301a659a",
+    "vat_number": "989995851",
+    "name": "Heather Martin",
+    "code": "CUST989995851-49317",
+    "email": "stevensmith@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-03T17:06:36.995682",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Northern Mariana Islands",
+      "city": "Blairberg",
+      "street": "0860 Murphy Crossing",
+      "postal_code": "39093"
+    }
+  },
+  {
+    "account_id": "99c9b9fa-d444-4559-8fdb-61539033ef27",
+    "vat_number": "731357531",
+    "name": "Justin Jennings",
+    "code": "CUST731357531-99c9b",
+    "email": "fieldscarrie@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-26T21:31:56.014071",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Greenland",
+      "city": "New Laurenchester",
+      "street": "3324 Jennifer Greens",
+      "postal_code": "91008"
+    }
+  },
+  {
+    "account_id": "a13ca4b9-693c-4c21-a7fd-276f1925d4c1",
+    "vat_number": "082146388",
+    "name": "Daniel Torres",
+    "code": "CUST082146388-a13ca",
+    "email": "audrey16@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-16T00:54:56.839251",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Kazakhstan",
+      "city": "West Lisaport",
+      "street": "7602 Thomas Expressway Suite 259",
+      "postal_code": "32537"
+    }
+  },
+  {
+    "account_id": "33c21abe-eb7a-47c0-ac51-55576efd0940",
+    "vat_number": "669508051",
+    "name": "Brian Harrell",
+    "code": "CUST669508051-33c21",
+    "email": "james61@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-07T04:21:57.412722",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Thailand",
+      "city": "North Michele",
+      "street": "1096 Cynthia Mill Apt. 846",
+      "postal_code": "62901"
+    }
+  },
+  {
+    "account_id": "6cb88ca5-9b32-43c9-9ff3-ef18c24a297b",
+    "vat_number": "127946999",
+    "name": "Zachary Valencia",
+    "code": "CUST127946999-6cb88",
+    "email": "jeremyjohnson@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-02T16:59:59.797778",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Saint Pierre and Miquelon",
+      "city": "Michaelaview",
+      "street": "03297 Melissa Rue",
+      "postal_code": "31100"
+    }
+  },
+  {
+    "account_id": "f2bd9b51-a374-4dab-8e93-cb03c03a267f",
+    "vat_number": "377612014",
+    "name": "Mark Mccarthy",
+    "code": "CUST377612014-f2bd9",
+    "email": "dbray@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-26T09:07:36.935825",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Mexico",
+      "city": "Jonesstad",
+      "street": "943 Williams Stream Apt. 220",
+      "postal_code": "90967"
+    }
+  },
+  {
+    "account_id": "377b28ca-4644-44b6-9eae-5f6c925032d3",
+    "vat_number": "026641945",
+    "name": "Tiffany Kelley",
+    "code": "CUST026641945-377b2",
+    "email": "aaronmcmillan@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-05T03:58:11.390057",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Italy",
+      "city": "East Joycemouth",
+      "street": "2121 Mason Roads",
+      "postal_code": "19561"
+    }
+  },
+  {
+    "account_id": "6a613293-7e7c-45a3-a4f5-610a75245a4b",
+    "vat_number": "342948623",
+    "name": "Randy Carter",
+    "code": "CUST342948623-6a613",
+    "email": "howelltravis@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-29T22:12:49.609805",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Colombia",
+      "city": "Lake Michaelborough",
+      "street": "403 Cobb Valley",
+      "postal_code": "79708"
+    }
+  },
+  {
+    "account_id": "4851ac67-225d-4493-aaf8-4a0b046e2a88",
+    "vat_number": "964582621",
+    "name": "Sabrina Cole PhD",
+    "code": "CUST964582621-4851a",
+    "email": "mileserica@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-05T20:24:12.549795",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Algeria",
+      "city": "Port Lisaville",
+      "street": "531 Greene Lakes",
+      "postal_code": "67659"
+    }
+  },
+  {
+    "account_id": "be8a1142-b73f-462d-a626-8bb31e339b4c",
+    "vat_number": "243304596",
+    "name": "Larry Green",
+    "code": "CUST243304596-be8a1",
+    "email": "weavermark@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-15T13:50:54.571473",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Poland",
+      "city": "South Davidburgh",
+      "street": "0711 Erik Meadow Apt. 640",
+      "postal_code": "79572"
+    }
+  },
+  {
+    "account_id": "f9a8b839-6800-4f6e-a27e-c7d82738030e",
+    "vat_number": "807973762",
+    "name": "Amber Coleman",
+    "code": "CUST807973762-f9a8b",
+    "email": "patricia30@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-17T02:36:32.041726",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Oman",
+      "city": "North Michael",
+      "street": "6725 Rachel Skyway",
+      "postal_code": "62184"
+    }
+  },
+  {
+    "account_id": "cc09fbf5-83cf-4578-98cc-51bac3ba0512",
+    "vat_number": "376045261",
+    "name": "Michael Ramos",
+    "code": "CUST376045261-cc09f",
+    "email": "heatherblake@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-13T20:25:23.472715",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Moldova",
+      "city": "Port Betty",
+      "street": "79948 Crystal Land",
+      "postal_code": "14054"
+    }
+  },
+  {
+    "account_id": "985e168b-a81a-4f07-a8a6-8fde8e2997de",
+    "vat_number": "410739040",
+    "name": "Dana Rice",
+    "code": "CUST410739040-985e1",
+    "email": "marylee@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-14T16:30:42.552628",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Qatar",
+      "city": "Garciamouth",
+      "street": "0116 Ashley Trafficway Suite 475",
+      "postal_code": "35218"
+    }
+  },
+  {
+    "account_id": "937f5cdd-6677-4dba-8723-4cd7c19abb30",
+    "vat_number": "771614928",
+    "name": "Matthew Roberts",
+    "code": "CUST771614928-937f5",
+    "email": "dianareynolds@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-05-21T19:35:47.714479",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Solomon Islands",
+      "city": "North Ronaldton",
+      "street": "661 Ramirez Knolls Suite 570",
+      "postal_code": "89433"
+    }
+  },
+  {
+    "account_id": "57f806b5-730e-46e9-9611-54f6f3acc42e",
+    "vat_number": "933616709",
+    "name": "Catherine Brooks",
+    "code": "CUST933616709-57f80",
+    "email": "gallagherjake@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-10T00:04:40.402525",
+    "loyalty_points": 0,
+    "address": {
+      "country": "New Zealand",
+      "city": "Lake Stephen",
+      "street": "59572 Williams Loop Apt. 739",
+      "postal_code": "76977"
+    }
+  },
+  {
+    "account_id": "5889fbd8-649f-42e6-9f55-f1b195e9f2be",
+    "vat_number": "146928402",
+    "name": "Lori Wright",
+    "code": "CUST146928402-5889f",
+    "email": "kevinthompson@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-04-30T13:26:09.214152",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Saudi Arabia",
+      "city": "North Derek",
+      "street": "16410 Wade Brooks Apt. 416",
+      "postal_code": "13785"
+    }
+  },
+  {
+    "account_id": "b9c65182-3d1f-4cf9-ad89-efd42f227043",
+    "vat_number": "273414041",
+    "name": "Glenda Small",
+    "code": "CUST273414041-b9c65",
+    "email": "eringarcia@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-30T13:08:05.841180",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Papua New Guinea",
+      "city": "Cindyland",
+      "street": "297 Roberto Ranch",
+      "postal_code": "87367"
+    }
+  },
+  {
+    "account_id": "8bd6cf09-f8c7-46e6-8d10-92528ab1b7e7",
+    "vat_number": "443523072",
+    "name": "Edwin Taylor",
+    "code": "CUST443523072-8bd6c",
+    "email": "katierose@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-15T05:46:33.408891",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Gambia",
+      "city": "Jamesfurt",
+      "street": "70513 Hill Track",
+      "postal_code": "57290"
+    }
+  },
+  {
+    "account_id": "e7b64150-a434-40ef-a7da-3a879328a713",
+    "vat_number": "741402842",
+    "name": "Trevor Woods",
+    "code": "CUST741402842-e7b64",
+    "email": "jasonwaters@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-06-05T16:28:02.048424",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Togo",
+      "city": "North Paul",
+      "street": "336 Christopher Avenue",
+      "postal_code": "53087"
+    }
+  },
+  {
+    "account_id": "208140b0-0740-4c06-bb31-d21a0f662399",
+    "vat_number": "413620829",
+    "name": "Erin Lewis",
+    "code": "CUST413620829-20814",
+    "email": "rpowell@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-07-06T11:29:07.786853",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Cambodia",
+      "city": "West Angelicaton",
+      "street": "212 Little Gateway",
+      "postal_code": "30648"
+    }
+  },
+  {
+    "account_id": "a109fb29-a1c4-409e-800b-1deaf476e553",
+    "vat_number": "261622969",
+    "name": "Jessica Romero",
+    "code": "CUST261622969-a109f",
+    "email": "hamptonernest@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-08-27T11:01:22.147120",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Pakistan",
+      "city": "West Laurenhaven",
+      "street": "57321 Mendoza Springs Apt. 158",
+      "postal_code": "16504"
+    }
+  },
+  {
+    "account_id": "91d97fec-f121-49b3-b49c-9edeacd3c6e6",
+    "vat_number": "173073164",
+    "name": "Martin Price",
+    "code": "CUST173073164-91d97",
+    "email": "marcus96@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-17T09:18:27.106445",
+    "loyalty_points": 0,
+    "address": {
+      "country": "American Samoa",
+      "city": "New Juan",
+      "street": "6673 Heather Point Apt. 670",
+      "postal_code": "28840"
+    }
+  },
+  {
+    "account_id": "f1f3080b-3be4-465d-8eee-726faf01b3dc",
+    "vat_number": "679844018",
+    "name": "David Walker",
+    "code": "CUST679844018-f1f30",
+    "email": "joshuanelson@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-23T14:58:29.023672",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Qatar",
+      "city": "South Stephanie",
+      "street": "341 Wilson Keys Apt. 468",
+      "postal_code": "52178"
+    }
+  },
+  {
+    "account_id": "69046ce3-7854-4ac1-b56c-0681662f4721",
+    "vat_number": "923080029",
+    "name": "Anthony Gomez",
+    "code": "CUST923080029-69046",
+    "email": "sarahlee@example.org",
+    "password": "secretpassword",
+    "acceptance_date": "2024-09-23T15:51:12.826310",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Saint Kitts and Nevis",
+      "city": "Laurieberg",
+      "street": "36071 Karen Plains Suite 666",
+      "postal_code": "83512"
+    }
+  },
+  {
+    "account_id": "bdc83316-ae71-4755-8809-7d2b286419b9",
+    "vat_number": "639202034",
+    "name": "Valerie Crawford",
+    "code": "CUST639202034-bdc83",
+    "email": "sarah56@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-02-17T06:47:22.333052",
+    "loyalty_points": 0,
+    "address": {
+      "country": "United States Minor Outlying Islands",
+      "city": "Phillipville",
+      "street": "9712 Hall Centers Suite 075",
+      "postal_code": "90087"
+    }
+  },
+  {
+    "account_id": "078695a7-89ac-40d3-8da4-e52845b58d15",
+    "vat_number": "167951355",
+    "name": "Lisa Anthony",
+    "code": "CUST167951355-07869",
+    "email": "anthonygregory@example.com",
+    "password": "secretpassword",
+    "acceptance_date": "2024-03-14T07:54:49.930767",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Sudan",
+      "city": "Juanmouth",
+      "street": "688 Alvarado Extensions",
+      "postal_code": "15659"
+    }
+  },
+  {
+    "account_id": "cda6b7cc-0baf-4839-a2bf-6b0171cb8da4",
+    "vat_number": "450218475",
+    "name": "Rebecca Rush",
+    "code": "CUST450218475-cda6b",
+    "email": "vincent41@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-01-21T00:19:20.569438",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Sao Tome and Principe",
+      "city": "North James",
+      "street": "69360 Ritter Wells",
+      "postal_code": "86434"
+    }
+  },
+  {
+    "account_id": "c5812465-92ec-41c3-997d-6074e732c966",
+    "vat_number": "061577034",
+    "name": "Martha Allen",
+    "code": "CUST061577034-c5812",
+    "email": "burtonjeanette@example.net",
+    "password": "secretpassword",
+    "acceptance_date": "2024-11-14T08:25:40.875110",
+    "loyalty_points": 0,
+    "address": {
+      "country": "Guinea",
+      "city": "Amberberg",
+      "street": "601 Bush Turnpike Suite 249",
+      "postal_code": "99936"
+    }
+  }
+]

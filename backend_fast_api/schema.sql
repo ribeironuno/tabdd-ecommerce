@@ -58,10 +58,10 @@ alter table orders
 create table order_items
 (
     id              number(19, 0)      not null,
-    product_id      number(19, 0)      not null,
+    item_id         raw(16)            not null,
     order_id        number(19, 0)      not null,
     name            varchar2(255 char) not null,
-    quantity        number(10, 0)      not null,
+    quantity        number(10, 0),
     unit_sale_price float(24)          not null,
     primary key (id, order_id)
 );
@@ -92,6 +92,16 @@ create table backoffice_users
     id       number(19, 0)      not null,
     email    varchar2(255 char) not null unique,
     password varchar2(255 char) not null
+);
+
+CREATE TABLE warehouse_product_stock
+(
+    product_id   VARCHAR(255) NOT NULL,
+    warehouse_id VARCHAR(255) NOT NULL,
+    live_stock   INT,
+    stock        INT,
+    min_stock    INT,
+    PRIMARY KEY (product_id, warehouse_id)
 );
 
 create sequence customers_seq start with 1 increment by 1;
