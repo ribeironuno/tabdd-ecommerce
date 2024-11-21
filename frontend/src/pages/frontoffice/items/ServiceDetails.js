@@ -2,12 +2,14 @@ import React, {useState, useEffect} from 'react';
 import {useParams} from 'react-router-dom';
 import {getServiceById} from '../../../services/itemService';
 import {FaRegClock} from "react-icons/fa";
+import {addItem} from "../../../services/shoppingCart";
 
 function ServiceDetails() {
     const {id} = useParams();
     const [service, setService] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const userId = "c9654d76-d70a-49cd-be80-eb041c6b961a";
 
     useEffect(() => {
         const fetchService = async () => {
@@ -38,8 +40,20 @@ function ServiceDetails() {
         return null;
     }
 
-    const handleAddToCart = () => {
-        console.log(`Buying ${service.name}`);
+    const handleAddToCart = async () => {
+        try {
+            service.quantity = 1;
+            service.type = "service"
+            const res = await addItem(userId, service);
+            console.log(res)
+            alert('Service successfully added to cart!');
+        } catch (err) {
+            if (!err.response.data.message) {
+                alert('Failed to add service to cart. Please try again.');
+            } else {
+                alert(err.response.data.message);
+            }
+        }
     };
 
     return (

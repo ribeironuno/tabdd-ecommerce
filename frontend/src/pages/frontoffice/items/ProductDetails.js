@@ -30,7 +30,7 @@ function ProductDetails() {
         fetchProduct();
     }, [id]);
 
-    // Common function to handle API errors
+    // TODO: Common function to handle API errors
     const handleApiError = async (response) => {
         throw new Error(response.message || "An unknown error occurred.");
     };
