@@ -1,6 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import {useParams} from 'react-router-dom';
 import {getProductById} from '../../../services/itemService';
+import {addItem} from "../../../services/shoppingCart";
+import products from "./Products";
 
 function ProductDetails() {
     const {id} = useParams();
@@ -8,12 +10,14 @@ function ProductDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [showAllReviews, setShowAllReviews] = useState(false);
+    const userId = "c9654d76-d70a-49cd-be80-eb041c6b961a";
 
     useEffect(() => {
         const fetchProduct = async () => {
             try {
                 setLoading(true);
                 const fetchedProduct = await getProductById(id);
+                console.log("fetchedProduct", fetchedProduct);
                 setProduct(fetchedProduct);
             } catch (err) {
                 setError('Error fetching product details.');
@@ -25,6 +29,11 @@ function ProductDetails() {
 
         fetchProduct();
     }, [id]);
+
+    // Common function to handle API errors
+    const handleApiError = async (response) => {
+        throw new Error(response.message || "An unknown error occurred.");
+    };
 
     if (loading) {
         return <p>Loading product details...</p>;
@@ -38,8 +47,20 @@ function ProductDetails() {
         return null;
     }
 
-    const handleAddToCart = () => {
-        console.log(`Buying ${product.name}`);
+    const handleAddToCart = async () => {
+        try {
+            product.quantity = 1;
+            product.type = "product"
+            const res = await addItem(userId, product);
+            console.log(res)
+            alert('Product successfully added to cart!');
+        } catch (err) {
+            if (!err.response.data.message) {
+                alert('Failed to add product to cart. Please try again.');
+            } else {
+                alert(err.response.data.message);
+            }
+        }
     };
 
     const handleGetAllReviews = () => {

@@ -19,6 +19,9 @@ public interface ProductRepository extends MongoRepository<ProductDomain, String
     @Query("{ 'ancestorCategories': ?0 }")
     List<ProductDomain> getProductsByCategory(String category);
 
+    @Query("{ '_id' : { $in : ?0 } }")
+    List<ProductDomain> getProductByIdList(List<String> productsId);
+
     @Aggregation(pipeline = {
             "{ '$sort': { 'purchaseCounter': -1 } }",
             "{ '$project': { " +

@@ -52,3 +52,13 @@ export const getServiceById = async (serviceId) => {
         throw error;
     }
 };
+
+export const getProductsMinStock = async () => {
+    try {
+        const response = await axios.get(`${ITEMS_URL}/items/products/minStock`);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching service by ID:', error);
+        throw error;
+    }
+};

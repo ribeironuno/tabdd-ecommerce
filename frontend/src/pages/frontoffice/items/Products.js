@@ -12,6 +12,7 @@ function Products() {
         const fetchProducts = async () => {
             try {
                 const fetchedProducts = await getAllProducts();
+                fetchedProducts.map((product) => {product.type = "product"})
                 setProducts(fetchedProducts);
                 setFilteredProducts(fetchedProducts);
             } catch (err) {

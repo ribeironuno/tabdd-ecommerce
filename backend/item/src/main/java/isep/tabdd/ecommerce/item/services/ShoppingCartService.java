@@ -69,6 +69,10 @@ public class ShoppingCartService {
         Optional<ShoppingCartDomain> cartOpt = shoppingCartRepository.findCartByCustomerId(customerId);
         ShoppingCartDomain cart = cartOpt.orElseGet(() -> createNewCartForCustomer(customerId));
 
+        if (cart.getCheckout() != null) {
+            throw new IllegalArgumentException("The shopping cart already has a checkout in course.");
+        }
+
         // Check if the item exists in the cart
         Optional<ShoppingCartItemDomain> existingItemOpt = cart.getShoppingCartItems().stream()
                 .filter(item -> item.getId().equals(newItem.getId()))
@@ -135,7 +139,11 @@ public class ShoppingCartService {
                 .orElseThrow(() -> new ResourceNotFoundException("Shopping cart not found for customer id: "
                                                                  + customerId));
 
-        if (cart.getVoucherId() == null ) {
+        if (cart.getCheckout() != null) {
+            throw new IllegalArgumentException("The shopping cart already has a checkout in course.");
+        }
+
+        if (cart.getVoucherId() == null) {
             throw new IllegalArgumentException("There is no voucher associated");
         }
 
@@ -150,6 +158,10 @@ public class ShoppingCartService {
         // Get the customer's cart
         ShoppingCartDomain cart = shoppingCartRepository.findCartByCustomerId(customerId)
                 .orElseThrow(() -> new ResourceNotFoundException("Shopping cart not found for customer id: " + customerId));
+
+        if (cart.getCheckout() != null) {
+            throw new IllegalArgumentException("The shopping cart already has a checkout in course.");
+        }
 
         // Find the item to remove
         boolean removed = cart.getShoppingCartItems().removeIf(item -> item.getId().equals(itemId));
@@ -370,9 +382,7 @@ public class ShoppingCartService {
         );
         createOrderRequest.setCurrency("EUR");
         createOrderRequest.setDescription("Amazonify");
-        createOrderRequest.setMerchantOrderData(new
-
-                MerchantOrderData(shoppingCartDomain.getId()));
+        createOrderRequest.setMerchantOrderData(new MerchantOrderData(shoppingCartDomain.getId()));
         createOrderRequest.setRedirectUrl("https://www.amazon.com");
         createOrderRequest.setLineItems(
                 shoppingCartDomain.getShoppingCartItems().stream()
