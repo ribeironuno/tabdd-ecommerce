@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { getProductById } from '../../../services/itemService';
+import React, {useState, useEffect} from 'react';
+import {useParams} from 'react-router-dom';
+import {getProductById} from '../../../services/itemService';
 
 function ProductDetails() {
-    const { id } = useParams();
+    const {id} = useParams();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [showAllReviews, setShowAllReviews] = useState(false);
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -39,6 +40,10 @@ function ProductDetails() {
 
     const handleAddToCart = () => {
         console.log(`Buying ${product.name}`);
+    };
+
+    const handleGetAllReviews = () => {
+        setShowAllReviews(!showAllReviews)
     };
 
     return (
@@ -125,6 +130,14 @@ function ProductDetails() {
                         ))}
                     </div>
                 )}
+                <div className="mt-10 flex justify-center">
+                    <button
+                        onClick={() => {handleGetAllReviews()}}
+                        className="bg-gray-500 text-white py-1 px-4 rounded-lg hover:bg-gray-600 transition"
+                    >
+                        {showAllReviews ? 'Show Less' : 'Show More'}
+                    </button>
+                </div>
             </div>
         </div>
     );
