@@ -22,7 +22,6 @@ public abstract class ItemDomain {
     private BigDecimal purchasePrice;
     private int purchaseCounter;
     private List<PriceHistoryDomain> priceHistory;
-    private List<WarehouseDomain> warehousesList;
     private List<ReviewDomain> reviews;
     private double averageRating;
     // Used for Computed Pattern

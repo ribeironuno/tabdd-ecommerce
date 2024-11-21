@@ -66,6 +66,12 @@ public class ItemController {
         return new ResponseEntity<>(product, HttpStatus.OK);
     }
 
+    @GetMapping("/products/getAll/{category}")
+    public ResponseEntity<List<ProductDomain>> getProductsByCategory(@PathVariable String category) {
+        List<ProductDomain> products = itemService.getProductsByCategory(category);
+        return new ResponseEntity<>(products, HttpStatus.OK);
+    }
+
     // Services
 
     @GetMapping("/services/getAll")

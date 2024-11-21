@@ -83,6 +83,11 @@ public class ItemService {
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + productId));
     }
 
+    public List<ProductDomain> getProductsByCategory(String category) {
+        String formattedCategory = category.toLowerCase();
+        return productRepository.getProductsByCategory(formattedCategory);
+    }
+
     public List<MinStockProductDto> getProductsByMinStock() {
         List<WarehouseProductStock> warehouseProductStocks = warehouseProductStockRepository.getProductsByMinStock();
         List<String> productsId = warehouseProductStocks.stream().map(WarehouseProductStock::getProductId).toList();

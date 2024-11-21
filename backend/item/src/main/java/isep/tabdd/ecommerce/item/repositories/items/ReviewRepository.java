@@ -8,9 +8,9 @@ import java.util.List;
 
 public interface ReviewRepository extends MongoRepository<ReviewDomain, String> {
 
-    @Query("{ 'itemId': ?0, 'itemType': 'product' }")
+    @Query("{ 'itemId': ?0}")
     List<ReviewDomain> getAllReviewsByProductId(String productId);
 
-    @Query("{ 'itemId': ?0, 'itemType': 'service' }")
+    @Query("{ 'itemId': ?0}")
     List<ReviewDomain> getAllReviewsByServiceId(String serviceId);
 }

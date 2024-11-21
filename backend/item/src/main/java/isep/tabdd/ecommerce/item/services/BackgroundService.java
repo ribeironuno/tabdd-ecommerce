@@ -25,7 +25,7 @@ public class BackgroundService {
     public void checkExpiredCheckouts() {
         long currentTimeMillis = System.currentTimeMillis();
         List<ShoppingCartDomain> list = shoppingCartRepository.findExpiredShoppingCarts(currentTimeMillis);
-        log.info("Received {} shopping carts expired", list.size());
+        log.info("Received {} expired shopping carts", list.size());
         for (var shoppingCart : list) {
             shoppingCartService.handleWebhook(shoppingCart.getId(), RevolutWebhookEvent.ORDER_CANCELLED);
         }

@@ -15,6 +15,7 @@ public class ProductDomain extends ItemDomain {
     private List<AttributeDomain> physicalAttributes;
     private List<AttributeDomain> technicalAttributes;
     private String generalCategory;
+    private List<WarehouseDomain> warehousesList;
     // Used for Tree Pattern
     private List<String> ancestorCategories;
 }

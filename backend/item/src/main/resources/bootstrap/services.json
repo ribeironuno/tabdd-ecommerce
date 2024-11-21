@@ -23,22 +23,6 @@
         "price": 100.0
       }
     ],
-    "warehousesList": [
-      {
-        "id": "warehouse-1",
-        "schemaVersion": 1,
-        "code": "WH-001",
-        "name": "Central Warehouse",
-        "address": "123 Main St, Springfield",
-        "location": {
-          "country": "IL",
-          "city": "Springfield",
-          "street": "123 Main St",
-          "postalCode": "62701"
-        },
-        "capacity": 10000
-      }
-    ],
     "maxExecHours": 5,
     "duration": 3,
     "employee": "John Doe",
@@ -86,22 +70,6 @@
         "startDate": "2023-07-02T00:00:00",
         "endDate": "2023-12-31T00:00:00",
         "price": 200.0
-      }
-    ],
-    "warehousesList": [
-      {
-        "id": "warehouse-2",
-        "schemaVersion": 1,
-        "code": "WH-002",
-        "name": "East Warehouse",
-        "address": "456 Elm St, Springfield",
-        "location": {
-          "country": "IL",
-          "city": "Springfield",
-          "street": "456 Elm St",
-          "postalCode": "62702"
-        },
-        "capacity": 5000
       }
     ],
     "maxExecHours": 10,
