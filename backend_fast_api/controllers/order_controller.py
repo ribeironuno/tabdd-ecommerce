@@ -1,4 +1,4 @@
-from typing import Dict
+from typing import Dict, List
 
 from fastapi import APIRouter
 
@@ -7,6 +7,11 @@ from services import order_service
 order_router = APIRouter()
 
 
-@order_router.get("/{account_id}/{order_public_id}", response_model=Dict)
-async def get_customer_order(account_id: str, order_public_id: str):
-    return await order_service.get_customer_order(account_id, order_public_id)
+@order_router.get("/{public_id}", response_model=Dict)
+async def get_order(public_id: str):
+    return await order_service.get_order(public_id)
+
+
+@order_router.get("/user/{account_id}", response_model=List[Dict])
+async def get_user_orders(account_id: str):
+    return await order_service.get_orders(account_id)

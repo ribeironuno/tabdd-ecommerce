@@ -1,7 +1,10 @@
 import datetime
 
-from data_gen.main_gen import fake
-from utils import gen_address
+from faker import Faker
+
+from common import gen_address
+
+fake = Faker()
 
 
 def _gen_customer(time_stamp_lb: datetime, time_stamp_ub: datetime):

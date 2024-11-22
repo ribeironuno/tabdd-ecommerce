@@ -6,7 +6,7 @@ import oracledb
 from controllers.dtos.order_dtos import OrderStatus, OrderLogAuthor
 from db import fetch_all_rows, insert_data_begin, insert_data_commit
 
-query_get_order_by_customer_id_and_public_id = """
+query_get_by_public_id = """
        SELECT 
             o.PUBLIC_ID AS O_PUBLIC_ID,
             o.CREATED_AT AS O_CREATED_AT, 
@@ -20,7 +20,7 @@ query_get_order_by_customer_id_and_public_id = """
             o.CITY AS AD_CITY,
             o.STREET AS AD_STREET,
             o.POSTAL_CODE AS AD_POSTAL_CODE,
-            oi.PRODUCT_ID AS OI_PRODUCT_ID,
+            oi.ITEM_ID AS OI_ITEM_ID,
             oi.NAME AS OI_NAME,
             oi.QUANTITY AS OI_QUANTITY,
             oi.UNIT_SALE_PRICE AS OI_UNIT_SALE_PRICE,
@@ -36,13 +36,13 @@ query_get_order_by_customer_id_and_public_id = """
         FROM ORDERS o
         INNER JOIN ORDER_LOGS ol ON o.ID = ol.ORDER_ID
         INNER JOIN ORDER_ITEMS oi ON o.ID = oi.ORDER_ID
-        WHERE o.PUBLIC_ID = :public_id AND o.CUSTOMER_ID = :customer_id
+        WHERE o.PUBLIC_ID = :public_id
 """
 
 
 def _extract_log_and_item_from_row(row):
     order_item = {k[3:].lower(): v for k, v in row.items() if k.startswith("OI_")}
-    order_item["public_id"] = str(uuid.UUID(bytes=order_item["public_id"]))
+    order_item["item_id"] = str(uuid.UUID(bytes=order_item["item_id"]))
 
     order_log = {k[3:].lower(): v for k, v in row.items() if k.startswith("OL_")}
     order_log["location"] = {k[5:].lower(): v for k, v in row.items() if k.startswith("OLAD_")}
@@ -50,11 +50,10 @@ def _extract_log_and_item_from_row(row):
     return order_item, order_log
 
 
-async def get_order_by_customer_id_and_public_id(customer_id: int, public_id: str) -> dict | None:
+async def get_by_public_id(public_id: str) -> dict | None:
     public_id = uuid.UUID(public_id).bytes
-
-    query = query_get_order_by_customer_id_and_public_id
-    params = {"public_id": public_id, "customer_id": customer_id}
+    query = query_get_by_public_id
+    params = {"public_id": public_id}
     query_result = await fetch_all_rows(query, params)
 
     if not query_result:
@@ -66,8 +65,8 @@ async def get_order_by_customer_id_and_public_id(customer_id: int, public_id: st
     for row in query_result:
         order_item, order_log = _extract_log_and_item_from_row(row)
 
-        if order_item["public_id"] not in order_items_ids:
-            order_items_ids.add(order_item["public_id"])
+        if order_item["item_id"] not in order_items_ids:
+            order_items_ids.add(order_item["item_id"])
             order_items.append(order_item)
 
         if order_log["id"] not in order_logs_ids:
@@ -81,6 +80,34 @@ async def get_order_by_customer_id_and_public_id(customer_id: int, public_id: st
     order["order_logs"] = order_logs
 
     return order
+
+
+query_get_by_account_id = """
+        SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS 
+        FROM ORDERS o
+        INNER JOIN CUSTOMERS c ON c.ID = o.CUSTOMER_ID
+        WHERE c.ACCOUNT_ID = :account_id
+"""
+
+
+async def get_by_account_id(account_id: str) -> List[dict] | None:
+    account_id = uuid.UUID(account_id).bytes
+    query = query_get_by_account_id
+
+    params = {'account_id': account_id}
+    query_result = await fetch_all_rows(query, params)
+
+    if not query_result:
+        return None
+
+    results = []
+
+    for row in query_result:
+        row = {k.lower(): v for k, v in row.items()}
+        row["public_id"] = str(uuid.UUID(bytes=row["public_id"]))
+        results.append(row)
+
+    return results
 
 
 query_create_order = """
@@ -103,7 +130,6 @@ query_create_order_log = """
 """
 
 
-
 async def create(order: dict, customer_id: int, voucher_id: int):
     connection, cursor = await insert_data_begin()
 
@@ -121,7 +147,8 @@ async def create(order: dict, customer_id: int, voucher_id: int):
     for log in order['logs']:
         location = log['location']
         params = {'order_id': order_id, 'created_at': log['created_at'], 'author': OrderLogAuthor[log['author']].value,
-                  'order_status': OrderStatus[order['status']].value, 'notes': log['notes'], 'country': location['country'],
+                  'order_status': OrderStatus[order['status']].value, 'notes': log['notes'],
+                  'country': location['country'],
                   'city': location['city'], 'street': location['street'], 'postal_code': location['postal_code']}
 
         await cursor.execute(query_create_order_log, params)
