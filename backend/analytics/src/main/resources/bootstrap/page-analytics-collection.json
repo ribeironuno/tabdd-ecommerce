@@ -1,32 +1,1190 @@
 [
   {
-    "page": "product/keyboard/123",
-    "helpButtonClicks": 120,
-    "userAbandonment": 30,
-    "totalVisits": 3000
+    "page": "product/tablet/138",
+    "helpButtonClicks": 57,
+    "userAbandonment": 44,
+    "totalVisits": 1891
   },
   {
-    "page": "product/monitor/123",
-    "helpButtonClicks": 45,
+    "page": "product/scanner/837",
+    "helpButtonClicks": 153,
+    "userAbandonment": 11,
+    "totalVisits": 4592
+  },
+  {
+    "page": "product/scanner/586",
+    "helpButtonClicks": 200,
+    "userAbandonment": 42,
+    "totalVisits": 2550
+  },
+  {
+    "page": "product/headsets/353",
+    "helpButtonClicks": 24,
+    "userAbandonment": 18,
+    "totalVisits": 3557
+  },
+  {
+    "page": "product/scanner/815",
+    "helpButtonClicks": 56,
+    "userAbandonment": 31,
+    "totalVisits": 587
+  },
+  {
+    "page": "product/keyboard/167",
+    "helpButtonClicks": 155,
+    "userAbandonment": 7,
+    "totalVisits": 2354
+  },
+  {
+    "page": "product/computer/260",
+    "helpButtonClicks": 139,
     "userAbandonment": 15,
-    "totalVisits": 1500
+    "totalVisits": 4789
   },
   {
-    "page": "product/computer/123",
-    "helpButtonClicks": 60,
+    "page": "product/mouse/448",
+    "helpButtonClicks": 18,
+    "userAbandonment": 41,
+    "totalVisits": 3949
+  },
+  {
+    "page": "product/keyboard/919",
+    "helpButtonClicks": 18,
+    "userAbandonment": 27,
+    "totalVisits": 1512
+  },
+  {
+    "page": "product/printer/274",
+    "helpButtonClicks": 18,
+    "userAbandonment": 39,
+    "totalVisits": 3931
+  },
+  {
+    "page": "product/mouse/154",
+    "helpButtonClicks": 84,
+    "userAbandonment": 11,
+    "totalVisits": 705
+  },
+  {
+    "page": "product/computer/394",
+    "helpButtonClicks": 79,
+    "userAbandonment": 27,
+    "totalVisits": 1488
+  },
+  {
+    "page": "product/printer/157",
+    "helpButtonClicks": 187,
+    "userAbandonment": 22,
+    "totalVisits": 1895
+  },
+  {
+    "page": "product/tablet/846",
+    "helpButtonClicks": 49,
+    "userAbandonment": 34,
+    "totalVisits": 4274
+  },
+  {
+    "page": "product/monitor/744",
+    "helpButtonClicks": 130,
+    "userAbandonment": 21,
+    "totalVisits": 3683
+  },
+  {
+    "page": "product/smartphone/948",
+    "helpButtonClicks": 37,
+    "userAbandonment": 22,
+    "totalVisits": 1251
+  },
+  {
+    "page": "product/mouse/187",
+    "helpButtonClicks": 150,
+    "userAbandonment": 9,
+    "totalVisits": 1336
+  },
+  {
+    "page": "product/scanner/477",
+    "helpButtonClicks": 75,
+    "userAbandonment": 40,
+    "totalVisits": 2194
+  },
+  {
+    "page": "product/monitor/643",
+    "helpButtonClicks": 183,
+    "userAbandonment": 44,
+    "totalVisits": 1001
+  },
+  {
+    "page": "product/computer/370",
+    "helpButtonClicks": 140,
+    "userAbandonment": 49,
+    "totalVisits": 756
+  },
+  {
+    "page": "product/scanner/271",
+    "helpButtonClicks": 70,
+    "userAbandonment": 47,
+    "totalVisits": 2823
+  },
+  {
+    "page": "product/mouse/251",
+    "helpButtonClicks": 136,
+    "userAbandonment": 26,
+    "totalVisits": 838
+  },
+  {
+    "page": "product/smartphone/651",
+    "helpButtonClicks": 171,
+    "userAbandonment": 8,
+    "totalVisits": 3472
+  },
+  {
+    "page": "product/smartphone/627",
+    "helpButtonClicks": 106,
+    "userAbandonment": 42,
+    "totalVisits": 3702
+  },
+  {
+    "page": "product/smartphone/298",
+    "helpButtonClicks": 19,
+    "userAbandonment": 48,
+    "totalVisits": 4364
+  },
+  {
+    "page": "product/headsets/264",
+    "helpButtonClicks": 49,
+    "userAbandonment": 34,
+    "totalVisits": 1075
+  },
+  {
+    "page": "product/keyboard/443",
+    "helpButtonClicks": 58,
+    "userAbandonment": 35,
+    "totalVisits": 3886
+  },
+  {
+    "page": "product/printer/881",
+    "helpButtonClicks": 39,
+    "userAbandonment": 26,
+    "totalVisits": 4047
+  },
+  {
+    "page": "product/keyboard/782",
+    "helpButtonClicks": 42,
+    "userAbandonment": 9,
+    "totalVisits": 4959
+  },
+  {
+    "page": "product/keyboard/383",
+    "helpButtonClicks": 19,
+    "userAbandonment": 45,
+    "totalVisits": 4860
+  },
+  {
+    "page": "product/headsets/449",
+    "helpButtonClicks": 191,
+    "userAbandonment": 34,
+    "totalVisits": 1523
+  },
+  {
+    "page": "product/tablet/114",
+    "helpButtonClicks": 154,
+    "userAbandonment": 17,
+    "totalVisits": 4423
+  },
+  {
+    "page": "product/computer/699",
+    "helpButtonClicks": 51,
+    "userAbandonment": 40,
+    "totalVisits": 4298
+  },
+  {
+    "page": "product/tablet/727",
+    "helpButtonClicks": 163,
+    "userAbandonment": 48,
+    "totalVisits": 2601
+  },
+  {
+    "page": "product/printer/159",
+    "helpButtonClicks": 180,
+    "userAbandonment": 16,
+    "totalVisits": 4837
+  },
+  {
+    "page": "product/computer/491",
+    "helpButtonClicks": 189,
+    "userAbandonment": 37,
+    "totalVisits": 1537
+  },
+  {
+    "page": "product/monitor/676",
+    "helpButtonClicks": 27,
+    "userAbandonment": 13,
+    "totalVisits": 4479
+  },
+  {
+    "page": "product/computer/119",
+    "helpButtonClicks": 188,
+    "userAbandonment": 49,
+    "totalVisits": 4517
+  },
+  {
+    "page": "product/tablet/936",
+    "helpButtonClicks": 16,
+    "userAbandonment": 8,
+    "totalVisits": 4742
+  },
+  {
+    "page": "product/tablet/521",
+    "helpButtonClicks": 89,
+    "userAbandonment": 29,
+    "totalVisits": 3386
+  },
+  {
+    "page": "product/tablet/502",
+    "helpButtonClicks": 71,
+    "userAbandonment": 45,
+    "totalVisits": 4465
+  },
+  {
+    "page": "product/printer/985",
+    "helpButtonClicks": 137,
+    "userAbandonment": 41,
+    "totalVisits": 2006
+  },
+  {
+    "page": "product/tablet/969",
+    "helpButtonClicks": 187,
+    "userAbandonment": 32,
+    "totalVisits": 1117
+  },
+  {
+    "page": "product/monitor/518",
+    "helpButtonClicks": 68,
+    "userAbandonment": 11,
+    "totalVisits": 1122
+  },
+  {
+    "page": "product/computer/502",
+    "helpButtonClicks": 122,
+    "userAbandonment": 47,
+    "totalVisits": 3858
+  },
+  {
+    "page": "product/headsets/324",
+    "helpButtonClicks": 119,
+    "userAbandonment": 24,
+    "totalVisits": 754
+  },
+  {
+    "page": "product/keyboard/502",
+    "helpButtonClicks": 138,
+    "userAbandonment": 34,
+    "totalVisits": 3006
+  },
+  {
+    "page": "product/headsets/621",
+    "helpButtonClicks": 152,
+    "userAbandonment": 16,
+    "totalVisits": 1708
+  },
+  {
+    "page": "product/smartphone/173",
+    "helpButtonClicks": 58,
+    "userAbandonment": 19,
+    "totalVisits": 2950
+  },
+  {
+    "page": "product/smartphone/463",
+    "helpButtonClicks": 134,
+    "userAbandonment": 42,
+    "totalVisits": 696
+  },
+  {
+    "page": "product/printer/804",
+    "helpButtonClicks": 16,
+    "userAbandonment": 36,
+    "totalVisits": 2414
+  },
+  {
+    "page": "product/mouse/252",
+    "helpButtonClicks": 94,
+    "userAbandonment": 9,
+    "totalVisits": 1970
+  },
+  {
+    "page": "product/keyboard/266",
+    "helpButtonClicks": 164,
+    "userAbandonment": 33,
+    "totalVisits": 750
+  },
+  {
+    "page": "product/monitor/608",
+    "helpButtonClicks": 161,
+    "userAbandonment": 18,
+    "totalVisits": 2862
+  },
+  {
+    "page": "product/computer/792",
+    "helpButtonClicks": 156,
+    "userAbandonment": 8,
+    "totalVisits": 1977
+  },
+  {
+    "page": "product/headsets/987",
+    "helpButtonClicks": 33,
+    "userAbandonment": 10,
+    "totalVisits": 1271
+  },
+  {
+    "page": "product/keyboard/593",
+    "helpButtonClicks": 55,
+    "userAbandonment": 46,
+    "totalVisits": 2581
+  },
+  {
+    "page": "product/computer/594",
+    "helpButtonClicks": 118,
+    "userAbandonment": 39,
+    "totalVisits": 510
+  },
+  {
+    "page": "product/computer/883",
+    "helpButtonClicks": 110,
+    "userAbandonment": 36,
+    "totalVisits": 4926
+  },
+  {
+    "page": "product/tablet/586",
+    "helpButtonClicks": 194,
+    "userAbandonment": 33,
+    "totalVisits": 4969
+  },
+  {
+    "page": "product/tablet/821",
+    "helpButtonClicks": 19,
+    "userAbandonment": 6,
+    "totalVisits": 1311
+  },
+  {
+    "page": "product/headsets/306",
+    "helpButtonClicks": 36,
+    "userAbandonment": 25,
+    "totalVisits": 578
+  },
+  {
+    "page": "product/monitor/306",
+    "helpButtonClicks": 85,
+    "userAbandonment": 36,
+    "totalVisits": 2712
+  },
+  {
+    "page": "product/tablet/423",
+    "helpButtonClicks": 196,
     "userAbandonment": 20,
-    "totalVisits": 1000
+    "totalVisits": 3160
   },
   {
-    "page": "product/headsets/123",
+    "page": "product/headsets/336",
+    "helpButtonClicks": 57,
+    "userAbandonment": 7,
+    "totalVisits": 950
+  },
+  {
+    "page": "product/monitor/796",
+    "helpButtonClicks": 28,
+    "userAbandonment": 18,
+    "totalVisits": 987
+  },
+  {
+    "page": "product/headsets/440",
+    "helpButtonClicks": 156,
+    "userAbandonment": 12,
+    "totalVisits": 4680
+  },
+  {
+    "page": "product/mouse/438",
+    "helpButtonClicks": 101,
+    "userAbandonment": 39,
+    "totalVisits": 1520
+  },
+  {
+    "page": "product/headsets/122",
+    "helpButtonClicks": 12,
+    "userAbandonment": 19,
+    "totalVisits": 1080
+  },
+  {
+    "page": "product/mouse/250",
+    "helpButtonClicks": 115,
+    "userAbandonment": 16,
+    "totalVisits": 3859
+  },
+  {
+    "page": "product/monitor/659",
+    "helpButtonClicks": 58,
+    "userAbandonment": 38,
+    "totalVisits": 4251
+  },
+  {
+    "page": "product/mouse/736",
+    "helpButtonClicks": 11,
+    "userAbandonment": 13,
+    "totalVisits": 3162
+  },
+  {
+    "page": "product/computer/579",
+    "helpButtonClicks": 150,
+    "userAbandonment": 45,
+    "totalVisits": 3888
+  },
+  {
+    "page": "product/smartphone/794",
+    "helpButtonClicks": 72,
+    "userAbandonment": 37,
+    "totalVisits": 4676
+  },
+  {
+    "page": "product/headsets/213",
+    "helpButtonClicks": 24,
+    "userAbandonment": 33,
+    "totalVisits": 3567
+  },
+  {
+    "page": "product/smartphone/377",
+    "helpButtonClicks": 15,
+    "userAbandonment": 21,
+    "totalVisits": 4962
+  },
+  {
+    "page": "product/keyboard/237",
+    "helpButtonClicks": 66,
+    "userAbandonment": 31,
+    "totalVisits": 3969
+  },
+  {
+    "page": "product/scanner/644",
+    "helpButtonClicks": 84,
+    "userAbandonment": 32,
+    "totalVisits": 2420
+  },
+  {
+    "page": "product/mouse/239",
+    "helpButtonClicks": 186,
+    "userAbandonment": 11,
+    "totalVisits": 4408
+  },
+  {
+    "page": "product/printer/234",
+    "helpButtonClicks": 154,
+    "userAbandonment": 16,
+    "totalVisits": 2668
+  },
+  {
+    "page": "product/printer/869",
+    "helpButtonClicks": 114,
+    "userAbandonment": 8,
+    "totalVisits": 4968
+  },
+  {
+    "page": "product/monitor/807",
+    "helpButtonClicks": 92,
+    "userAbandonment": 37,
+    "totalVisits": 1277
+  },
+  {
+    "page": "product/tablet/371",
+    "helpButtonClicks": 67,
+    "userAbandonment": 31,
+    "totalVisits": 1922
+  },
+  {
+    "page": "product/tablet/705",
+    "helpButtonClicks": 42,
+    "userAbandonment": 14,
+    "totalVisits": 1265
+  },
+  {
+    "page": "product/smartphone/425",
+    "helpButtonClicks": 38,
+    "userAbandonment": 28,
+    "totalVisits": 3351
+  },
+  {
+    "page": "product/scanner/657",
+    "helpButtonClicks": 101,
+    "userAbandonment": 8,
+    "totalVisits": 3063
+  },
+  {
+    "page": "product/computer/307",
     "helpButtonClicks": 80,
     "userAbandonment": 25,
-    "totalVisits": 1800
+    "totalVisits": 4532
   },
   {
-    "page": "product/smartphone/123",
+    "page": "product/printer/891",
+    "helpButtonClicks": 12,
+    "userAbandonment": 49,
+    "totalVisits": 627
+  },
+  {
+    "page": "product/printer/582",
+    "helpButtonClicks": 16,
+    "userAbandonment": 25,
+    "totalVisits": 2058
+  },
+  {
+    "page": "product/smartphone/528",
+    "helpButtonClicks": 114,
+    "userAbandonment": 18,
+    "totalVisits": 965
+  },
+  {
+    "page": "product/monitor/174",
+    "helpButtonClicks": 151,
+    "userAbandonment": 41,
+    "totalVisits": 4569
+  },
+  {
+    "page": "product/computer/318",
+    "helpButtonClicks": 79,
+    "userAbandonment": 14,
+    "totalVisits": 524
+  },
+  {
+    "page": "product/tablet/588",
+    "helpButtonClicks": 140,
+    "userAbandonment": 30,
+    "totalVisits": 4005
+  },
+  {
+    "page": "product/tablet/614",
+    "helpButtonClicks": 87,
+    "userAbandonment": 17,
+    "totalVisits": 3244
+  },
+  {
+    "page": "product/smartphone/787",
+    "helpButtonClicks": 60,
+    "userAbandonment": 49,
+    "totalVisits": 918
+  },
+  {
+    "page": "product/smartphone/858",
+    "helpButtonClicks": 135,
+    "userAbandonment": 31,
+    "totalVisits": 4870
+  },
+  {
+    "page": "product/smartphone/269",
+    "helpButtonClicks": 135,
+    "userAbandonment": 9,
+    "totalVisits": 4119
+  },
+  {
+    "page": "product/monitor/564",
+    "helpButtonClicks": 142,
+    "userAbandonment": 42,
+    "totalVisits": 2500
+  },
+  {
+    "page": "product/tablet/734",
     "helpButtonClicks": 75,
+    "userAbandonment": 24,
+    "totalVisits": 1872
+  },
+  {
+    "page": "product/computer/961",
+    "helpButtonClicks": 194,
+    "userAbandonment": 28,
+    "totalVisits": 2999
+  },
+  {
+    "page": "product/computer/929",
+    "helpButtonClicks": 107,
+    "userAbandonment": 41,
+    "totalVisits": 1868
+  },
+  {
+    "page": "product/smartphone/144",
+    "helpButtonClicks": 64,
+    "userAbandonment": 34,
+    "totalVisits": 1104
+  },
+  {
+    "page": "product/smartphone/909",
+    "helpButtonClicks": 61,
+    "userAbandonment": 49,
+    "totalVisits": 1473
+  },
+  {
+    "page": "product/smartphone/318",
+    "helpButtonClicks": 25,
+    "userAbandonment": 24,
+    "totalVisits": 4132
+  },
+  {
+    "page": "product/smartphone/510",
+    "helpButtonClicks": 66,
+    "userAbandonment": 36,
+    "totalVisits": 1988
+  },
+  {
+    "page": "product/smartphone/555",
+    "helpButtonClicks": 60,
+    "userAbandonment": 32,
+    "totalVisits": 2261
+  },
+  {
+    "page": "product/scanner/344",
+    "helpButtonClicks": 191,
+    "userAbandonment": 41,
+    "totalVisits": 1198
+  },
+  {
+    "page": "product/printer/611",
+    "helpButtonClicks": 23,
+    "userAbandonment": 26,
+    "totalVisits": 4305
+  },
+  {
+    "page": "product/computer/852",
+    "helpButtonClicks": 170,
+    "userAbandonment": 43,
+    "totalVisits": 3944
+  },
+  {
+    "page": "product/mouse/663",
+    "helpButtonClicks": 164,
+    "userAbandonment": 25,
+    "totalVisits": 813
+  },
+  {
+    "page": "product/scanner/493",
+    "helpButtonClicks": 103,
+    "userAbandonment": 44,
+    "totalVisits": 4360
+  },
+  {
+    "page": "product/monitor/841",
+    "helpButtonClicks": 149,
+    "userAbandonment": 27,
+    "totalVisits": 3889
+  },
+  {
+    "page": "product/smartphone/549",
+    "helpButtonClicks": 95,
+    "userAbandonment": 47,
+    "totalVisits": 4397
+  },
+  {
+    "page": "product/tablet/856",
+    "helpButtonClicks": 158,
+    "userAbandonment": 39,
+    "totalVisits": 547
+  },
+  {
+    "page": "product/monitor/575",
+    "helpButtonClicks": 10,
+    "userAbandonment": 50,
+    "totalVisits": 3083
+  },
+  {
+    "page": "product/mouse/309",
+    "helpButtonClicks": 85,
+    "userAbandonment": 37,
+    "totalVisits": 1882
+  },
+  {
+    "page": "product/smartphone/498",
+    "helpButtonClicks": 12,
+    "userAbandonment": 15,
+    "totalVisits": 3653
+  },
+  {
+    "page": "product/keyboard/916",
+    "helpButtonClicks": 114,
+    "userAbandonment": 39,
+    "totalVisits": 3405
+  },
+  {
+    "page": "product/keyboard/304",
+    "helpButtonClicks": 170,
+    "userAbandonment": 12,
+    "totalVisits": 3148
+  },
+  {
+    "page": "product/monitor/108",
+    "helpButtonClicks": 149,
+    "userAbandonment": 47,
+    "totalVisits": 4964
+  },
+  {
+    "page": "product/smartphone/626",
+    "helpButtonClicks": 70,
+    "userAbandonment": 26,
+    "totalVisits": 4786
+  },
+  {
+    "page": "product/tablet/951",
+    "helpButtonClicks": 159,
+    "userAbandonment": 30,
+    "totalVisits": 3995
+  },
+  {
+    "page": "product/headsets/928",
+    "helpButtonClicks": 147,
+    "userAbandonment": 22,
+    "totalVisits": 3047
+  },
+  {
+    "page": "product/monitor/992",
+    "helpButtonClicks": 194,
+    "userAbandonment": 43,
+    "totalVisits": 3608
+  },
+  {
+    "page": "product/scanner/654",
+    "helpButtonClicks": 94,
+    "userAbandonment": 39,
+    "totalVisits": 539
+  },
+  {
+    "page": "product/computer/343",
+    "helpButtonClicks": 195,
+    "userAbandonment": 21,
+    "totalVisits": 1981
+  },
+  {
+    "page": "product/monitor/779",
+    "helpButtonClicks": 11,
+    "userAbandonment": 6,
+    "totalVisits": 3983
+  },
+  {
+    "page": "product/mouse/586",
+    "helpButtonClicks": 99,
+    "userAbandonment": 38,
+    "totalVisits": 4764
+  },
+  {
+    "page": "product/tablet/212",
+    "helpButtonClicks": 174,
+    "userAbandonment": 9,
+    "totalVisits": 677
+  },
+  {
+    "page": "product/scanner/846",
+    "helpButtonClicks": 39,
+    "userAbandonment": 39,
+    "totalVisits": 1660
+  },
+  {
+    "page": "product/printer/217",
+    "helpButtonClicks": 195,
+    "userAbandonment": 40,
+    "totalVisits": 1548
+  },
+  {
+    "page": "product/scanner/937",
+    "helpButtonClicks": 50,
+    "userAbandonment": 24,
+    "totalVisits": 1586
+  },
+  {
+    "page": "product/tablet/793",
+    "helpButtonClicks": 138,
+    "userAbandonment": 20,
+    "totalVisits": 2606
+  },
+  {
+    "page": "product/keyboard/258",
+    "helpButtonClicks": 77,
+    "userAbandonment": 7,
+    "totalVisits": 1624
+  },
+  {
+    "page": "product/headsets/660",
+    "helpButtonClicks": 167,
+    "userAbandonment": 49,
+    "totalVisits": 4404
+  },
+  {
+    "page": "product/tablet/667",
+    "helpButtonClicks": 102,
+    "userAbandonment": 17,
+    "totalVisits": 1532
+  },
+  {
+    "page": "product/headsets/201",
+    "helpButtonClicks": 54,
+    "userAbandonment": 30,
+    "totalVisits": 4804
+  },
+  {
+    "page": "product/computer/392",
+    "helpButtonClicks": 161,
+    "userAbandonment": 26,
+    "totalVisits": 1469
+  },
+  {
+    "page": "product/smartphone/962",
+    "helpButtonClicks": 78,
+    "userAbandonment": 19,
+    "totalVisits": 839
+  },
+  {
+    "page": "product/computer/831",
+    "helpButtonClicks": 188,
+    "userAbandonment": 7,
+    "totalVisits": 2223
+  },
+  {
+    "page": "product/monitor/255",
+    "helpButtonClicks": 194,
+    "userAbandonment": 44,
+    "totalVisits": 4149
+  },
+  {
+    "page": "product/printer/721",
+    "helpButtonClicks": 150,
+    "userAbandonment": 32,
+    "totalVisits": 4730
+  },
+  {
+    "page": "product/printer/453",
+    "helpButtonClicks": 198,
+    "userAbandonment": 24,
+    "totalVisits": 4856
+  },
+  {
+    "page": "product/monitor/620",
+    "helpButtonClicks": 199,
+    "userAbandonment": 43,
+    "totalVisits": 1661
+  },
+  {
+    "page": "product/mouse/412",
+    "helpButtonClicks": 71,
+    "userAbandonment": 44,
+    "totalVisits": 4648
+  },
+  {
+    "page": "product/scanner/305",
+    "helpButtonClicks": 193,
+    "userAbandonment": 9,
+    "totalVisits": 1693
+  },
+  {
+    "page": "product/tablet/245",
+    "helpButtonClicks": 152,
+    "userAbandonment": 41,
+    "totalVisits": 3851
+  },
+  {
+    "page": "product/mouse/261",
+    "helpButtonClicks": 103,
+    "userAbandonment": 38,
+    "totalVisits": 1063
+  },
+  {
+    "page": "product/mouse/385",
+    "helpButtonClicks": 164,
+    "userAbandonment": 14,
+    "totalVisits": 566
+  },
+  {
+    "page": "product/smartphone/330",
+    "helpButtonClicks": 41,
+    "userAbandonment": 39,
+    "totalVisits": 2668
+  },
+  {
+    "page": "product/tablet/597",
+    "helpButtonClicks": 41,
+    "userAbandonment": 16,
+    "totalVisits": 1069
+  },
+  {
+    "page": "product/mouse/956",
+    "helpButtonClicks": 137,
+    "userAbandonment": 30,
+    "totalVisits": 1294
+  },
+  {
+    "page": "product/smartphone/346",
+    "helpButtonClicks": 82,
+    "userAbandonment": 34,
+    "totalVisits": 896
+  },
+  {
+    "page": "product/scanner/739",
+    "helpButtonClicks": 136,
+    "userAbandonment": 33,
+    "totalVisits": 3819
+  },
+  {
+    "page": "product/scanner/939",
+    "helpButtonClicks": 127,
+    "userAbandonment": 33,
+    "totalVisits": 2275
+  },
+  {
+    "page": "product/mouse/507",
+    "helpButtonClicks": 168,
+    "userAbandonment": 8,
+    "totalVisits": 836
+  },
+  {
+    "page": "product/monitor/843",
+    "helpButtonClicks": 100,
+    "userAbandonment": 34,
+    "totalVisits": 4686
+  },
+  {
+    "page": "product/headsets/263",
+    "helpButtonClicks": 90,
+    "userAbandonment": 9,
+    "totalVisits": 2565
+  },
+  {
+    "page": "product/mouse/279",
+    "helpButtonClicks": 200,
+    "userAbandonment": 9,
+    "totalVisits": 4316
+  },
+  {
+    "page": "product/scanner/655",
+    "helpButtonClicks": 14,
+    "userAbandonment": 20,
+    "totalVisits": 1316
+  },
+  {
+    "page": "product/keyboard/380",
+    "helpButtonClicks": 99,
+    "userAbandonment": 42,
+    "totalVisits": 4816
+  },
+  {
+    "page": "product/smartphone/884",
+    "helpButtonClicks": 54,
+    "userAbandonment": 29,
+    "totalVisits": 580
+  },
+  {
+    "page": "product/mouse/829",
+    "helpButtonClicks": 139,
+    "userAbandonment": 25,
+    "totalVisits": 2095
+  },
+  {
+    "page": "product/scanner/391",
+    "helpButtonClicks": 44,
+    "userAbandonment": 45,
+    "totalVisits": 2012
+  },
+  {
+    "page": "product/keyboard/356",
+    "helpButtonClicks": 148,
+    "userAbandonment": 19,
+    "totalVisits": 3650
+  },
+  {
+    "page": "product/tablet/663",
+    "helpButtonClicks": 91,
+    "userAbandonment": 48,
+    "totalVisits": 906
+  },
+  {
+    "page": "product/printer/440",
+    "helpButtonClicks": 131,
+    "userAbandonment": 35,
+    "totalVisits": 4232
+  },
+  {
+    "page": "product/computer/786",
+    "helpButtonClicks": 27,
+    "userAbandonment": 11,
+    "totalVisits": 1435
+  },
+  {
+    "page": "product/scanner/202",
+    "helpButtonClicks": 39,
+    "userAbandonment": 32,
+    "totalVisits": 3350
+  },
+  {
+    "page": "product/headsets/395",
+    "helpButtonClicks": 165,
+    "userAbandonment": 33,
+    "totalVisits": 3726
+  },
+  {
+    "page": "product/headsets/799",
+    "helpButtonClicks": 192,
+    "userAbandonment": 44,
+    "totalVisits": 2146
+  },
+  {
+    "page": "product/headsets/245",
+    "helpButtonClicks": 94,
+    "userAbandonment": 15,
+    "totalVisits": 3455
+  },
+  {
+    "page": "product/scanner/490",
+    "helpButtonClicks": 121,
+    "userAbandonment": 19,
+    "totalVisits": 3263
+  },
+  {
+    "page": "product/monitor/334",
+    "helpButtonClicks": 137,
+    "userAbandonment": 32,
+    "totalVisits": 2982
+  },
+  {
+    "page": "product/keyboard/377",
+    "helpButtonClicks": 128,
+    "userAbandonment": 9,
+    "totalVisits": 3378
+  },
+  {
+    "page": "product/monitor/111",
+    "helpButtonClicks": 48,
     "userAbandonment": 10,
-    "totalVisits": 2100
+    "totalVisits": 2115
+  },
+  {
+    "page": "product/keyboard/750",
+    "helpButtonClicks": 153,
+    "userAbandonment": 8,
+    "totalVisits": 3953
+  },
+  {
+    "page": "product/scanner/208",
+    "helpButtonClicks": 72,
+    "userAbandonment": 37,
+    "totalVisits": 1401
+  },
+  {
+    "page": "product/computer/481",
+    "helpButtonClicks": 81,
+    "userAbandonment": 12,
+    "totalVisits": 868
+  },
+  {
+    "page": "product/scanner/401",
+    "helpButtonClicks": 53,
+    "userAbandonment": 27,
+    "totalVisits": 1781
+  },
+  {
+    "page": "product/computer/592",
+    "helpButtonClicks": 134,
+    "userAbandonment": 46,
+    "totalVisits": 3750
+  },
+  {
+    "page": "product/mouse/160",
+    "helpButtonClicks": 149,
+    "userAbandonment": 41,
+    "totalVisits": 4872
+  },
+  {
+    "page": "product/headsets/268",
+    "helpButtonClicks": 159,
+    "userAbandonment": 39,
+    "totalVisits": 2154
+  },
+  {
+    "page": "product/scanner/897",
+    "helpButtonClicks": 44,
+    "userAbandonment": 6,
+    "totalVisits": 1285
+  },
+  {
+    "page": "product/computer/345",
+    "helpButtonClicks": 41,
+    "userAbandonment": 47,
+    "totalVisits": 4269
+  },
+  {
+    "page": "product/mouse/190",
+    "helpButtonClicks": 194,
+    "userAbandonment": 46,
+    "totalVisits": 4523
+  },
+  {
+    "page": "product/computer/844",
+    "helpButtonClicks": 74,
+    "userAbandonment": 33,
+    "totalVisits": 4558
+  },
+  {
+    "page": "product/scanner/508",
+    "helpButtonClicks": 18,
+    "userAbandonment": 50,
+    "totalVisits": 505
+  },
+  {
+    "page": "product/smartphone/979",
+    "helpButtonClicks": 150,
+    "userAbandonment": 40,
+    "totalVisits": 1727
+  },
+  {
+    "page": "product/mouse/146",
+    "helpButtonClicks": 39,
+    "userAbandonment": 28,
+    "totalVisits": 2896
+  },
+  {
+    "page": "product/mouse/327",
+    "helpButtonClicks": 132,
+    "userAbandonment": 33,
+    "totalVisits": 3614
+  },
+  {
+    "page": "product/mouse/532",
+    "helpButtonClicks": 184,
+    "userAbandonment": 5,
+    "totalVisits": 2544
+  },
+  {
+    "page": "product/scanner/676",
+    "helpButtonClicks": 195,
+    "userAbandonment": 43,
+    "totalVisits": 2794
+  },
+  {
+    "page": "product/printer/396",
+    "helpButtonClicks": 126,
+    "userAbandonment": 19,
+    "totalVisits": 3817
+  },
+  {
+    "page": "product/mouse/699",
+    "helpButtonClicks": 155,
+    "userAbandonment": 15,
+    "totalVisits": 2904
+  },
+  {
+    "page": "product/printer/645",
+    "helpButtonClicks": 129,
+    "userAbandonment": 6,
+    "totalVisits": 4145
+  },
+  {
+    "page": "product/computer/513",
+    "helpButtonClicks": 173,
+    "userAbandonment": 23,
+    "totalVisits": 1594
+  },
+  {
+    "page": "product/computer/741",
+    "helpButtonClicks": 187,
+    "userAbandonment": 9,
+    "totalVisits": 869
   }
 ]

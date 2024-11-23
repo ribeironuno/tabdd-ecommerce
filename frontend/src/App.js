@@ -1,5 +1,5 @@
 import React from 'react';
-import {BrowserRouter as Router, Routes, Route, Link, useLocation} from 'react-router-dom';
+import {BrowserRouter as Router, Link, Route, Routes, useLocation} from 'react-router-dom';
 import Home from './pages/frontoffice/home/Home';
 import Products from './pages/frontoffice/items/Products';
 import Services from './pages/frontoffice/items/Services';
@@ -12,8 +12,9 @@ import {FaInfoCircle} from 'react-icons/fa';
 import HomeWarehouse from "./pages/backoffice/warehouse/HomeWarehouse";
 import HomeDeliveryOrder from "./pages/backoffice/HomeDeliveryOrder";
 import HomeManager from "./pages/backoffice/HomeManager";
-import HomeCIO from "./pages/backoffice/HomeCIO";
+import HomeCIO from "./pages/backoffice/cio/HomeCIO";
 import ServiceDetails from "./pages/frontoffice/items/ServiceDetails";
+import {registerUserAction} from "./services/analyticsService"
 
 const Navbar = () => {
     const {user, logout} = useAuth();
@@ -95,8 +96,18 @@ const BackOfficeNavbar = () => {
 };
 
 const Footer = () => {
+    const location = useLocation(); // Move useLocation to component level
+
     const handleInfoButtonClick = () => {
-        alert('Good Information. Siga!');
+        const pageName = location.pathname;
+
+        const payload = {
+            page: pageName.startsWith('/') ? pageName.slice(1) : pageName,
+            "action": "HELP_BUTTON_CLICK"
+        };
+        registerUserAction(payload)
+        alert('Ajuda!');
+        console.log('Registered action', payload);
     };
 
     return (
@@ -114,7 +125,6 @@ const Footer = () => {
         </footer>
     );
 };
-
 // Main Content Component
 const AppContent = () => {
     const location = useLocation();
