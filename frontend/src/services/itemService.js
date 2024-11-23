@@ -23,6 +23,16 @@ export const getProductById = async (productId) => {
     }
 };
 
+export const getAllProductsByCategory = async (category) => {
+    try {
+        const response = await axios.get(`${ITEMS_URL}/items/products/getAll/${category}`);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching product by category:', error);
+        throw error;
+    }
+};
+
 export const getAllServices = async () => {
     try {
         const response = await axios.get(`${ITEMS_URL}/items/services/getAll`);

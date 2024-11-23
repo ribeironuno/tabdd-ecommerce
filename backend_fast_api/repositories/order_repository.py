@@ -1,0 +1,162 @@
+import uuid
+from typing import List
+
+import oracledb
+
+from controllers.dtos.order_dtos import OrderStatus, OrderLogAuthor
+from db import fetch_all_rows, insert_data_begin, insert_data_commit
+
+query_get_by_public_id = """
+       SELECT 
+            o.PUBLIC_ID AS O_PUBLIC_ID,
+            o.CREATED_AT AS O_CREATED_AT, 
+            O.SHIPPING_CODE AS O_SHIPPING_CODE,
+            o.VOUCHER_ID AS O_VOUCHER_ID,
+            o.TOTAL AS O_TOTAL,
+            o.DISCOUNT AS O_DISCOUNT,
+            o.SHIPPING_FEE AS O_SHIPPING_FEE,
+            o.STATUS AS O_STATUS,
+            o.COUNTRY AS AD_COUNTRY,
+            o.CITY AS AD_CITY,
+            o.STREET AS AD_STREET,
+            o.POSTAL_CODE AS AD_POSTAL_CODE,
+            oi.ITEM_ID AS OI_ITEM_ID,
+            oi.NAME AS OI_NAME,
+            oi.QUANTITY AS OI_QUANTITY,
+            oi.UNIT_SALE_PRICE AS OI_UNIT_SALE_PRICE,
+            ol.ID AS OL_ID,
+            ol.AUTHOR AS OL_AUTHOR,
+            ol.ORDER_STATUS AS OL_ORDER_STATUS,
+            ol.CREATED_AT AS OL_CREATED_AT,
+            ol.NOTES AS OL_NOTES,
+            ol.COUNTRY AS OLAD_COUNTRY,
+            ol.CITY AS OLAD_CITY,
+            ol.STREET AS OLAD_STREET,
+            ol.POSTAL_CODE AS OLAD_POSTAL_CODE
+        FROM ORDERS o
+        INNER JOIN ORDER_LOGS ol ON o.ID = ol.ORDER_ID
+        INNER JOIN ORDER_ITEMS oi ON o.ID = oi.ORDER_ID
+        WHERE o.PUBLIC_ID = :public_id
+"""
+
+
+def _extract_log_and_item_from_row(row):
+    order_item = {k[3:].lower(): v for k, v in row.items() if k.startswith("OI_")}
+    order_item["item_id"] = str(uuid.UUID(bytes=order_item["item_id"]))
+
+    order_log = {k[3:].lower(): v for k, v in row.items() if k.startswith("OL_")}
+    order_log["location"] = {k[5:].lower(): v for k, v in row.items() if k.startswith("OLAD_")}
+
+    return order_item, order_log
+
+
+async def get_by_public_id(public_id: str) -> dict | None:
+    public_id = uuid.UUID(public_id).bytes
+    query = query_get_by_public_id
+    params = {"public_id": public_id}
+    query_result = await fetch_all_rows(query, params)
+
+    if not query_result:
+        return None
+
+    order_items, order_logs = [], []
+    order_logs_ids, order_items_ids = set(), set()
+
+    for row in query_result:
+        order_item, order_log = _extract_log_and_item_from_row(row)
+
+        if order_item["item_id"] not in order_items_ids:
+            order_items_ids.add(order_item["item_id"])
+            order_items.append(order_item)
+
+        if order_log["id"] not in order_logs_ids:
+            order_logs_ids.add(order_log["id"])
+            order_logs.append(order_log)
+
+    order = {k[2:].lower(): v for k, v in query_result[0].items() if k.startswith("O_")}
+    order["delivery_address"] = {k[3:].lower(): v for k, v in query_result[0].items() if k.startswith("AD_")}
+    order["public_id"] = str(uuid.UUID(bytes=order["public_id"]))
+    order["order_items"] = order_items
+    order["order_logs"] = order_logs
+
+    return order
+
+
+query_get_by_account_id = """
+        SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS 
+        FROM ORDERS o
+        INNER JOIN CUSTOMERS c ON c.ID = o.CUSTOMER_ID
+        WHERE c.ACCOUNT_ID = :account_id
+"""
+
+
+async def get_by_account_id(account_id: str) -> List[dict] | None:
+    account_id = uuid.UUID(account_id).bytes
+    query = query_get_by_account_id
+
+    params = {'account_id': account_id}
+    query_result = await fetch_all_rows(query, params)
+
+    if not query_result:
+        return None
+
+    results = []
+
+    for row in query_result:
+        row = {k.lower(): v for k, v in row.items()}
+        row["public_id"] = str(uuid.UUID(bytes=row["public_id"]))
+        results.append(row)
+
+    return results
+
+
+query_create_order = """
+        INSERT INTO ORDERS(
+            ID, PUBLIC_ID, CUSTOMER_ID, CREATED_AT, SHIPPING_CODE, VOUCHER_ID, TOTAL, DISCOUNT, SHIPPING_FEE, STATUS, 
+            COUNTRY, CITY, STREET, POSTAL_CODE
+        ) VALUES (
+            ORDERS_SEQ.nextval, :public_id, :customer_id, :created_at, :shipping_code, :voucher_id, :total, :discount, 
+            :shipping_fee, :status, :country, :city, :street, :postal_code
+        ) RETURNING ID INTO :order_id
+"""
+
+query_create_order_item = """
+    INSERT INTO ORDER_ITEMS(ID, ITEM_ID, ORDER_ID, NAME, QUANTITY, UNIT_SALE_PRICE) VALUES 
+    (ORDER_ITEMS_SEQ.nextval, :item_id, :order_id, :name, :quantity, :unit_sale_price)
+"""
+query_create_order_log = """
+    INSERT INTO ORDER_LOGS(ID, ORDER_ID, CREATED_AT, AUTHOR, ORDER_STATUS, NOTES, COUNTRY, CITY, STREET, POSTAL_CODE) 
+    VALUES (ORDER_LOGS_SEQ.nextval, :order_id, :created_at, :author, :order_status, :notes, :country, :city, :street, :postal_code)
+"""
+
+
+async def create(order: dict, customer_id: int, voucher_id: int):
+    connection, cursor = await insert_data_begin()
+
+    order_id = cursor.var(oracledb.NUMBER, outconverter=int)
+    address = order['delivery_address']
+    params = {'public_id': order['public_id'], 'customer_id': customer_id, 'created_at': order['created_at'],
+              'shipping_code': order['shipping_code'], 'voucher_id': voucher_id, 'total': order['total'],
+              'discount': order['discount'], 'shipping_fee': order['shipping_fee'],
+              'status': OrderStatus[order['status']].value, 'country': address['country'], 'city': address['city'],
+              'street': address['street'], 'postal_code': address['postal_code'], 'order_id': order_id}
+
+    await cursor.execute(query_create_order, params)
+    order_id = order_id.getvalue()[0]
+
+    for log in order['logs']:
+        location = log['location']
+        params = {'order_id': order_id, 'created_at': log['created_at'], 'author': OrderLogAuthor[log['author']].value,
+                  'order_status': OrderStatus[order['status']].value, 'notes': log['notes'],
+                  'country': location['country'],
+                  'city': location['city'], 'street': location['street'], 'postal_code': location['postal_code']}
+
+        await cursor.execute(query_create_order_log, params)
+
+    for item in order['items']:
+        params = {'item_id': item['item_id'], 'order_id': order_id, 'name': item['name'], 'quantity': item['quantity'],
+                  'unit_sale_price': item['unit_sale_price']}
+
+        await cursor.execute(query_create_order_item, params)
+
+    await insert_data_commit(connection, cursor)

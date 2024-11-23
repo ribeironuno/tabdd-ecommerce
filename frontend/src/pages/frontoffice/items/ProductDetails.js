@@ -9,6 +9,7 @@ function ProductDetails() {
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [showAllReviews, setShowAllReviews] = useState(false);
     const userId = "c9654d76-d70a-49cd-be80-eb041c6b961a";
 
     useEffect(() => {
@@ -29,7 +30,7 @@ function ProductDetails() {
         fetchProduct();
     }, [id]);
 
-    // Common function to handle API errors
+    // TODO: Common function to handle API errors
     const handleApiError = async (response) => {
         throw new Error(response.message || "An unknown error occurred.");
     };
@@ -60,6 +61,10 @@ function ProductDetails() {
                 alert(err.response.data.message);
             }
         }
+    };
+
+    const handleGetAllReviews = () => {
+        setShowAllReviews(!showAllReviews)
     };
 
     return (
@@ -146,6 +151,14 @@ function ProductDetails() {
                         ))}
                     </div>
                 )}
+                <div className="mt-10 flex justify-center">
+                    <button
+                        onClick={() => {handleGetAllReviews()}}
+                        className="bg-gray-500 text-white py-1 px-4 rounded-lg hover:bg-gray-600 transition"
+                    >
+                        {showAllReviews ? 'Show Less' : 'Show More'}
+                    </button>
+                </div>
             </div>
         </div>
     );
