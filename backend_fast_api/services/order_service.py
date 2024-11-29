@@ -1,6 +1,9 @@
 from exceptions import *
 from repositories import order_repository
 
+page_size = 10
+page_amount = 2
+
 
 async def get_order(public_id: str):
     order = await order_repository.get_by_public_id(public_id)
@@ -10,10 +13,22 @@ async def get_order(public_id: str):
 
     return order
 
-async def get_orders(account_id: str):
-    orders = await order_repository.get_by_account_id(account_id)
+
+async def get_orders(account_id: str, page: int):
+    orders = await order_repository.get_by_account_id(account_id, page, page_size, page_amount)
 
     if orders is None:
         raise ItemNotFoundException(account_id)
 
-    return orders
+    slices = []
+    index = 0
+
+    while index < len(orders):
+        if len(orders) - (index + 1) <= page_size:
+            slices.append(orders[index:])
+            break
+
+        slices.append(orders[index: index + page_size])
+        index += page_size
+
+    return slices

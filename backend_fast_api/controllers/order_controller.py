@@ -12,6 +12,6 @@ async def get_order(public_id: str):
     return await order_service.get_order(public_id)
 
 
-@order_router.get("/user/{account_id}", response_model=List[Dict])
-async def get_user_orders(account_id: str):
-    return await order_service.get_orders(account_id)
+@order_router.get("/user/{account_id}", response_model=List)
+async def get_user_orders(account_id: str, page: int):
+    return await order_service.get_orders(account_id, page)

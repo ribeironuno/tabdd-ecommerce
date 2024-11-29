@@ -1,0 +1,18 @@
+import axios from "axios";
+import config from "../config";
+
+const CUSTOMER_URL = config.CUSTOMER_URL;
+
+export const getOrders = async (token, page) => {
+  const response = await axios.get(
+    `${CUSTOMER_URL}/orders/user/b28a2653-7d4b-4d3b-928b-964da763b5d0?page=${page}`
+  );
+  return response.data;
+};
+
+export const getOrder = async (token, id) => {
+  const response = await axios.get(
+    `${CUSTOMER_URL}/orders/${id}`
+  );
+  return response.data;
+};

@@ -87,14 +87,17 @@ query_get_by_account_id = """
         FROM ORDERS o
         INNER JOIN CUSTOMERS c ON c.ID = o.CUSTOMER_ID
         WHERE c.ACCOUNT_ID = :account_id
+        ORDER BY o.CREATED_AT DESC
+        OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
 """
 
 
-async def get_by_account_id(account_id: str) -> List[dict] | None:
+async def get_by_account_id(account_id: str, page: int, page_size: int, page_amount: int) -> List[dict] | None:
     account_id = uuid.UUID(account_id).bytes
     query = query_get_by_account_id
+    offset = page_size * (page - 1)
 
-    params = {'account_id': account_id}
+    params = {'account_id': account_id, 'offset': offset, 'limit': page_size * page_amount}
     query_result = await fetch_all_rows(query, params)
 
     if not query_result:
@@ -105,6 +108,7 @@ async def get_by_account_id(account_id: str) -> List[dict] | None:
     for row in query_result:
         row = {k.lower(): v for k, v in row.items()}
         row["public_id"] = str(uuid.UUID(bytes=row["public_id"]))
+        row["status"] = str(OrderStatus.get_status_by_number(row["status"]))
         results.append(row)
 
     return results

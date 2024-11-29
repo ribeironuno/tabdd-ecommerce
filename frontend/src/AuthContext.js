@@ -1,37 +1,39 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const navigate = useNavigate();
+  const [token, setToken] = useState(null);
+  const navigate = useNavigate();
 
-    useEffect(() => {
-        const storedUser = JSON.parse(localStorage.getItem('user'));
-        if (storedUser) {
-            setUser(storedUser);
-        }
-        setLoading(false);
-    }, []);
+  useEffect(() => {
+    try {
+      const storedToken = JSON.parse(localStorage.getItem("token"));
+      if (storedToken) {
+        setToken(storedToken);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  }, []);
 
-    const login = (userData) => {
-        setUser(userData);
-        localStorage.setItem('user', JSON.stringify(userData));
-    };
+  const login = (token) => {
+    setToken(token);
+    localStorage.setItem("token", JSON.stringify(token));
+  };
 
-    const logout = () => {
-        setUser(null);
-        localStorage.removeItem('user');
-        navigate('/');
-    };
+  const logout = () => {
+    setToken(null);
+    localStorage.removeItem("token");
+    navigate("/");
+  };
 
-    return (
-        <AuthContext.Provider value={{ user, loading, login, logout }}>
-            {children}
-        </AuthContext.Provider>
-    );
+  return (
+    <AuthContext.Provider value={{ token, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export const useAuth = () => useContext(AuthContext);
