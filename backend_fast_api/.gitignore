@@ -1,3 +1,4 @@
-data_gen/out
+data_gen/out/*
+!data_gen/out/backoffice_users.json
 .idea
 __pycache__/
