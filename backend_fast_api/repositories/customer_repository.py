@@ -95,10 +95,11 @@ async def get_voucher_by_public_id(public_id: str):
 
 
 query_get_customer_most_voucher = """
-    SELECT CUSTOMER_ID AS id, COUNT(VOUCHER_ID) AS count
+    SELECT CUSTOMER_ID AS id, C2.NAME, COUNT(VOUCHER_ID) AS voucher_count
     FROM ORDERS
+    JOIN CUSTOMERS C2 ON ORDERS.CUSTOMER_ID = C2.ID
     WHERE VOUCHER_ID IS NOT NULL
-    GROUP BY CUSTOMER_ID
+    GROUP BY CUSTOMER_ID, C2.NAME
     ORDER BY COUNT(VOUCHER_ID) DESC
     FETCH FIRST 1 ROWS ONLY
 """
@@ -108,6 +109,6 @@ async def get_customer_with_most_voucher():
     query_result = await fetch_all_rows(query_get_customer_most_voucher)
 
     if not query_result:
-        return None
+        return {}
 
     return query_result[0]

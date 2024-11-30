@@ -17,7 +17,7 @@ import Login from "./pages/auth/Login";
 import { FaInfoCircle } from "react-icons/fa";
 import HomeWarehouse from "./pages/backoffice/warehouse/HomeWarehouse";
 import HomeDeliveryOrder from "./pages/backoffice/HomeDeliveryOrder";
-import HomeManager from "./pages/backoffice/HomeManager";
+import HomeManager from "./pages/backoffice/manager/HomeManager";
 import HomeCIO from "./pages/backoffice/cio/HomeCIO";
 import ServiceDetails from "./pages/frontoffice/items/ServiceDetails";
 import { registerUserAction } from "./services/analyticsService";

@@ -1,5 +1,5 @@
 import uuid
-from typing import List
+from typing import List, Optional
 
 import oracledb
 
@@ -118,28 +118,35 @@ async def get_by_account_id(account_id: str, page: int, page_size: int, page_amo
 
 
 query_products_purchased_by_most_vouchers = """
-        SELECT ot.ITEM_ID        AS item_id,
-               ot.NAME           AS item_name,
-               COUNT(ot.ITEM_ID) AS item_count
-        FROM ORDERS o
-            JOIN ORDER_ITEMS ot ON o.ID = ot.ORDER_ID
-        WHERE o.CUSTOMER_ID = :customer_id
-        GROUP BY ot.ITEM_ID, ot.NAME
-        ORDER BY COUNT(ot.ITEM_ID) DESC
-        OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
+    SELECT ot.ITEM_ID        AS item_id,
+           ot.NAME           AS item_name,
+           COUNT(ot.ITEM_ID) AS item_count
+    FROM ORDERS o
+             JOIN ORDER_ITEMS ot ON o.ID = ot.ORDER_ID
+    WHERE o.CUSTOMER_ID = :customer_id
+    GROUP BY ot.ITEM_ID, ot.NAME
+    ORDER BY item_count DESC
+    OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
 """
 
 
-async def get_items_purchased_by_customer(customer_id, offset) -> List[dict] | None:
-    params = {'customer_id': customer_id, 'offset': offset, 'limit': page_size * page_amount}
+
+async def get_items_purchased_by_customer(customer_id: str, current_page: int) -> Optional[List[dict]]:
+    # Calculate the offset based on the current page
+    offset = current_page * page_size
+
+    params = {
+        'customer_id': customer_id,
+        'offset': offset,
+        'limit': page_size,
+    }
 
     query_result = await fetch_all_rows(query_products_purchased_by_most_vouchers, params)
 
     if not query_result:
-        return None
+        return []
 
     results = []
-
     for row in query_result:
         row = {k.lower(): v for k, v in row.items()}
         row["item_id"] = str(uuid.UUID(bytes=row["item_id"]))
