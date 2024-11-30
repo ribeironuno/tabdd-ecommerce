@@ -18,9 +18,9 @@ def gen_address():
 def _gen_review(product_id: str, account_id: str):
     return {
         'id': str(fake.uuid4()),
-        'schemaVersion': 1,
-        'productId': product_id,
-        'accountId': account_id,
+        'schema_version': 1,
+        'item_id': product_id,
+        'account_id': account_id,
         'rating': random.randint(1, 5),
         'comment': fake.text(max_nb_chars=150),
     }

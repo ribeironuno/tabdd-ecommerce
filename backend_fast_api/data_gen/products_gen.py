@@ -59,7 +59,7 @@ def _gen_product(customers: list[dict], warehouses: list[dict], num_suppliers_lb
         {"type": "Dimensions", "value": str(random.randint(10, 500)) + " x " + str(random.randint(10, 500)) + "mm"}
     ]
 
-    generic_item['technicalAttributes'] = [
+    generic_item['technical_attributes'] = [
         {"type": fake.text(max_nb_chars=15), "value": fake.text(max_nb_chars=15)},
         {"type": fake.text(max_nb_chars=15), "value": fake.text(max_nb_chars=15)},
         {"type": fake.text(max_nb_chars=15), "value": fake.text(max_nb_chars=15)}

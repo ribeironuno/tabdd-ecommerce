@@ -1,15 +1,17 @@
-import React, {useState, useEffect} from 'react';
-import {useParams} from 'react-router-dom';
-import {getProductById} from '../../../services/itemService';
-import {addItem} from "../../../services/shoppingCart";
-import products from "./Products";
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import {getProductById, getProductReviews} from '../../../services/itemService';
+import { addItem } from "../../../services/shoppingCart";
+import axios from 'axios';
 
 function ProductDetails() {
-    const {id} = useParams();
+    const { id } = useParams();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [showAllReviews, setShowAllReviews] = useState(false);
+    const [reviews, setReviews] = useState([]);
+    const [allReviewsLoaded, setAllReviewsLoaded] = useState(false);
     const userId = "c9654d76-d70a-49cd-be80-eb041c6b961a";
 
     useEffect(() => {
@@ -17,8 +19,8 @@ function ProductDetails() {
             try {
                 setLoading(true);
                 const fetchedProduct = await getProductById(id);
-                console.log("fetchedProduct", fetchedProduct);
                 setProduct(fetchedProduct);
+                setReviews(fetchedProduct.reviews || []);
             } catch (err) {
                 setError('Error fetching product details.');
                 console.error(err);
@@ -30,9 +32,36 @@ function ProductDetails() {
         fetchProduct();
     }, [id]);
 
-    // TODO: Common function to handle API errors
     const handleApiError = async (response) => {
         throw new Error(response.message || "An unknown error occurred.");
+    };
+
+    const fetchAllReviews = async () => {
+        const response = await getProductReviews(id);
+        setReviews(response);
+        setAllReviewsLoaded(true);
+    };
+
+    const handleAddToCart = async () => {
+        try {
+            product.quantity = 1;
+            product.type = "product";
+            const res = await addItem(userId, product);
+            alert('Product successfully added to cart!');
+        } catch (err) {
+            if (!err.response.data.message) {
+                alert('Failed to add product to cart. Please try again.');
+            } else {
+                alert(err.response.data.message);
+            }
+        }
+    };
+
+    const handleGetAllReviews = () => {
+        if (!allReviewsLoaded) {
+            fetchAllReviews();
+        }
+        setShowAllReviews(!showAllReviews);
     };
 
     if (loading) {
@@ -46,26 +75,6 @@ function ProductDetails() {
     if (!product) {
         return null;
     }
-
-    const handleAddToCart = async () => {
-        try {
-            product.quantity = 1;
-            product.type = "product"
-            const res = await addItem(userId, product);
-            console.log(res)
-            alert('Product successfully added to cart!');
-        } catch (err) {
-            if (!err.response.data.message) {
-                alert('Failed to add product to cart. Please try again.');
-            } else {
-                alert(err.response.data.message);
-            }
-        }
-    };
-
-    const handleGetAllReviews = () => {
-        setShowAllReviews(!showAllReviews)
-    };
 
     return (
         <div className="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -135,25 +144,32 @@ function ProductDetails() {
             <div className="md:col-span-3">
                 <h2 className="text-2xl font-bold mb-4 ml-6">Reviews</h2>
                 <p className="text-sm font-bold text-yellow-500 ml-6">
-                    Average Rating: {product.averageRating}★ ({product.numReviews} reviews)
+                    Average Rating: {product.averageRating.toFixed(1)}★ ({product.numReviews} reviews)
                 </p>
-                {(product.reviews || []).length === 0 ? (
+                {(reviews || []).length === 0 ? (
                     <p className="text-sm text-gray-700 mt-2">No reviews yet.</p>
                 ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                        {product.reviews.map((review) => (
-                            <div key={review.id} className="bg-white p-4 shadow-md rounded-lg">
-                                <p className="text-sm text-gray-700">
-                                    <strong>Rating:</strong> {review.rating}★
-                                </p>
-                                <p className="text-sm text-gray-700 mt-2">{review.comment}</p>
+                    <div className="mt-4">
+                        {reviews.map((review) => (
+                            <div key={review.id} className="bg-white p-4 shadow-md rounded-lg mb-4">
+                                <div className="flex items-center">
+                                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white mr-4">
+                                        <span className="text-sm text-gray-500">User</span>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm text-gray-700">
+                                            <strong>Rating:</strong> {review.rating}★
+                                        </p>
+                                        <p className="text-sm text-gray-700 mt-2">{review.comment}</p>
+                                    </div>
+                                </div>
                             </div>
                         ))}
                     </div>
                 )}
                 <div className="mt-10 flex justify-center">
                     <button
-                        onClick={() => {handleGetAllReviews()}}
+                        onClick={handleGetAllReviews}
                         className="bg-gray-500 text-white py-1 px-4 rounded-lg hover:bg-gray-600 transition"
                     >
                         {showAllReviews ? 'Show Less' : 'Show More'}

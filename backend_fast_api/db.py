@@ -2,11 +2,11 @@ import oracledb
 from typing import List, Dict
 
 # Database connection settings
-DB_USER = "C##admin"
-DB_PASSWORD = "admin"
-DB_HOST = "localhost"
-DB_PORT = "1521"
-DB_SERVICE = "XE"
+DB_USER = "admin"
+DB_PASSWORD = "mypassword"
+DB_HOST = "vsgate-s1.dei.isep.ipp.pt"
+DB_PORT = "10769"
+DB_SERVICE = "XEPDB1"
 
 
 def get_db_connection():

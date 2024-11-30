@@ -11,6 +11,7 @@ import isep.tabdd.ecommerce.item.exceptions.ResourceNotFoundException;
 import isep.tabdd.ecommerce.item.repositories.items.ProductRepository;
 import isep.tabdd.ecommerce.item.repositories.items.ServiceRepository;
 import isep.tabdd.ecommerce.item.repositories.items.WarehouseProductStockRepository;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -38,18 +39,6 @@ public class ItemService {
         this.warehouseProductStockRepository = warehouseProductStockRepository;
     }
 
-    // Items
-
-    public List<ItemDomain> getAll() {
-        List<ProductDomain> products = productRepository.getAllProducts();
-        List<ServiceDomain> services = serviceRepository.getAllServices();
-        List<ItemDomain> items = new ArrayList<>();
-        items.addAll(products);
-        items.addAll(services);
-
-        return items;
-    }
-
     public List<BestSellingItem> getBestSellingItems() {
         List<ProductDomain> products = productRepository.getBestSellingProducts();
         List<ServiceDomain> services = serviceRepository.getBestSellingServices();
@@ -74,8 +63,8 @@ public class ItemService {
 
     // Products
 
-    public List<ProductDomain> getAllProducts() {
-        return productRepository.getAllProducts();
+    public List<ProductDomain> getPaginatedProducts(Pageable pageable) {
+        return productRepository.getPaginatedProducts(pageable);
     }
 
     public ProductDomain getProductById(String productId) {
@@ -83,9 +72,9 @@ public class ItemService {
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + productId));
     }
 
-    public List<ProductDomain> getProductsByCategory(String category) {
+    public List<ProductDomain> getProductsByCategory(String category, Pageable pageable) {
         String formattedCategory = category.toLowerCase();
-        return productRepository.getProductsByCategory(formattedCategory);
+        return productRepository.getProductsByCategory(formattedCategory, pageable);
     }
 
     public List<MinStockProductDto> getProductsByMinStock() {
@@ -117,8 +106,8 @@ public class ItemService {
 
     // Services
 
-    public List<ServiceDomain> getAllServices() {
-        return serviceRepository.getAllServices();
+    public List<ServiceDomain> getPaginatedServices(Pageable pageable) {
+        return serviceRepository.getPaginatedServices(pageable);
     }
 
     public ServiceDomain getServiceById(String serviceId) {

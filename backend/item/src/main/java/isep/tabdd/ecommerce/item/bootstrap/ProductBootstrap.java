@@ -1,9 +1,13 @@
 package isep.tabdd.ecommerce.item.bootstrap;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
+import isep.tabdd.ecommerce.item.domain.item.ReviewDomain;  // Assuming ReviewDomain is your review model
 import isep.tabdd.ecommerce.item.repositories.items.ProductRepository;
+import isep.tabdd.ecommerce.item.repositories.items.ReviewRepository;  // Assuming this is your review repository
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Component;
@@ -13,16 +17,21 @@ import org.springframework.data.domain.Sort;
 import java.util.List;
 
 @Component
+@Order(1)
 public class ProductBootstrap implements CommandLineRunner {
 
     private final ProductRepository productRepository;
+    private final ReviewRepository reviewRepository;
     private final ObjectMapper objectMapper;
     private final MongoTemplate mongoTemplate;
 
-    public ProductBootstrap(ProductRepository productRepository, ObjectMapper objectMapper, MongoTemplate mongoTemplate) {
+    public ProductBootstrap(ProductRepository productRepository, ReviewRepository reviewRepository,
+                            ObjectMapper objectMapper, MongoTemplate mongoTemplate) {
         this.productRepository = productRepository;
+        this.reviewRepository = reviewRepository;
         this.objectMapper = objectMapper;
         this.mongoTemplate = mongoTemplate;
+        this.objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
     }
 
     @Override
@@ -32,7 +41,15 @@ public class ProductBootstrap implements CommandLineRunner {
         List<ProductDomain> productsList = objectMapper.readValue(resource.getFile(),
                 objectMapper.getTypeFactory().constructCollectionType(List.class, ProductDomain.class));
 
-        productRepository.saveAll(productsList);
+        for (ProductDomain product : productsList) {
+            List<ReviewDomain> reviews = product.getReviews();
+            reviewRepository.saveAll(reviews);
+
+            List<ReviewDomain> firstTenReviews = reviews.subList(0, Math.min(reviews.size(), 10));
+            product.setReviews(firstTenReviews);
+
+            productRepository.save(product);
+        }
 
         mongoTemplate.indexOps("products").ensureIndex(new Index().on("ancestorCategories", Sort.Direction.ASC));
     }
