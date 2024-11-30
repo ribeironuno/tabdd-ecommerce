@@ -32,3 +32,9 @@ async def get_orders(account_id: str, page: int):
         index += page_size
 
     return slices
+
+
+async def get_items_purchased_by_customer(customer_id: int, page: int):
+    result = await order_repository.get_items_purchased_by_customer(customer_id, page)
+
+    return result

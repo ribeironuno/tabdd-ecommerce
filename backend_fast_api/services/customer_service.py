@@ -13,3 +13,9 @@ async def get_customer_voucher(public_id: str):
     query_result.pop("customer_id")
 
     return query_result
+
+
+async def get_customer_with_most_voucher():
+    query_result = await customer_repository.get_customer_with_most_voucher()
+
+    return query_result

@@ -6,6 +6,9 @@ import oracledb
 from controllers.dtos.order_dtos import OrderStatus, OrderLogAuthor
 from db import fetch_all_rows, insert_data_begin, insert_data_commit
 
+page_size = 10
+page_amount = 2
+
 query_get_by_public_id = """
        SELECT 
             o.PUBLIC_ID AS O_PUBLIC_ID,
@@ -109,6 +112,37 @@ async def get_by_account_id(account_id: str, page: int, page_size: int, page_amo
         row = {k.lower(): v for k, v in row.items()}
         row["public_id"] = str(uuid.UUID(bytes=row["public_id"]))
         row["status"] = str(OrderStatus.get_status_by_number(row["status"]))
+        results.append(row)
+
+    return results
+
+
+query_products_purchased_by_most_vouchers = """
+        SELECT ot.ITEM_ID        AS item_id,
+               ot.NAME           AS item_name,
+               COUNT(ot.ITEM_ID) AS item_count
+        FROM ORDERS o
+            JOIN ORDER_ITEMS ot ON o.ID = ot.ORDER_ID
+        WHERE o.CUSTOMER_ID = :customer_id
+        GROUP BY ot.ITEM_ID, ot.NAME
+        ORDER BY COUNT(ot.ITEM_ID) DESC
+        OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
+"""
+
+
+async def get_items_purchased_by_customer(customer_id, offset) -> List[dict] | None:
+    params = {'customer_id': customer_id, 'offset': offset, 'limit': page_size * page_amount}
+
+    query_result = await fetch_all_rows(query_products_purchased_by_most_vouchers, params)
+
+    if not query_result:
+        return None
+
+    results = []
+
+    for row in query_result:
+        row = {k.lower(): v for k, v in row.items()}
+        row["item_id"] = str(uuid.UUID(bytes=row["item_id"]))
         results.append(row)
 
     return results
