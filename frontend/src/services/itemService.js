@@ -3,14 +3,11 @@ import config from "../config";
 
 const ITEMS_URL = config.PRODUCTS_URL;
 
-export const getAllProducts = async () => {
-    try {
-        const response = await axios.get(`${ITEMS_URL}/items/products/getAll`);
-        return response.data;
-    } catch (error) {
-        console.error('Error during products fetch:', error);
-        throw error;
-    }
+export const getPaginatedProducts = async (page, size) => {
+    const response = await axios.get(`${ITEMS_URL}/items/products/getAll`, {
+        params: { page, size },
+    });
+    return response.data;
 };
 
 export const getProductById = async (productId) => {
@@ -23,9 +20,11 @@ export const getProductById = async (productId) => {
     }
 };
 
-export const getAllProductsByCategory = async (category) => {
+export const getAllProductsByCategory = async (category, page, size) => {
     try {
-        const response = await axios.get(`${ITEMS_URL}/items/products/getAll/${category}`);
+        const response = await axios.get(`${ITEMS_URL}/items/products/getAll/${category}`,{
+            params: { page, size },
+        });
         return response.data;
     } catch (error) {
         console.error('Error fetching product by category:', error);
@@ -33,14 +32,11 @@ export const getAllProductsByCategory = async (category) => {
     }
 };
 
-export const getAllServices = async () => {
-    try {
-        const response = await axios.get(`${ITEMS_URL}/items/services/getAll`);
-        return response.data;
-    } catch (error) {
-        console.error('Error during services fetch:', error);
-        throw error;
-    }
+export const getPaginatedServices = async (page, size) => {
+    const response = await axios.get(`${ITEMS_URL}/items/services/getAll`, {
+        params: { page, size },
+    });
+    return response.data;
 };
 
 export const getServiceById = async (serviceId) => {
@@ -61,4 +57,22 @@ export const getProductsMinStock = async () => {
         console.error('Error fetching service by ID:', error);
         throw error;
     }
+};
+
+export const getProductReviews = async (id) => {
+    try {
+        const response = await axios.get(`${ITEMS_URL}/reviews/product/${id}`);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching all reviews:', error);
+        throw error;    }
+};
+
+export const getServiceReviews = async (id) => {
+    try {
+        const response = await axios.get(`${ITEMS_URL}/reviews/service/${id}`);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching all reviews:', error);
+        throw error;    }
 };
