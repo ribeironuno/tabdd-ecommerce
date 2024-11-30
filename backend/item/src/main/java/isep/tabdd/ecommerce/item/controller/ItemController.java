@@ -7,12 +7,11 @@ import isep.tabdd.ecommerce.item.dtos.BestSellingItem;
 import isep.tabdd.ecommerce.item.dtos.MinStockProductDto;
 import isep.tabdd.ecommerce.item.dtos.MostVotedItem;
 import isep.tabdd.ecommerce.item.services.ItemService;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,12 +26,6 @@ public class ItemController {
     }
 
     // Items
-
-    @GetMapping("/getAll")
-    public ResponseEntity<List<ItemDomain>> getAll() {
-        List<ItemDomain> items = itemService.getAll();
-        return new ResponseEntity<>(items, HttpStatus.OK);
-    }
 
     @GetMapping("/getBestSelling")
     public ResponseEntity<List<BestSellingItem>> getBestSelling() {
@@ -49,8 +42,11 @@ public class ItemController {
     // Products
 
     @GetMapping("/products/getAll")
-    public ResponseEntity<List<ProductDomain>> getAllProducts() {
-        List<ProductDomain> products = itemService.getAllProducts();
+    public ResponseEntity<List<ProductDomain>> getAllProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "9") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        List<ProductDomain> products = itemService.getPaginatedProducts(pageable);
         return new ResponseEntity<>(products, HttpStatus.OK);
     }
 
@@ -67,16 +63,23 @@ public class ItemController {
     }
 
     @GetMapping("/products/getAll/{category}")
-    public ResponseEntity<List<ProductDomain>> getProductsByCategory(@PathVariable String category) {
-        List<ProductDomain> products = itemService.getProductsByCategory(category);
+    public ResponseEntity<List<ProductDomain>> getProductsByCategory(
+            @PathVariable String category,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "9") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        List<ProductDomain> products = itemService.getProductsByCategory(category, pageable);
         return new ResponseEntity<>(products, HttpStatus.OK);
     }
 
     // Services
 
     @GetMapping("/services/getAll")
-    public ResponseEntity<List<ServiceDomain>> getAllServices() {
-        List<ServiceDomain> services = itemService.getAllServices();
+    public ResponseEntity<List<ServiceDomain>> getAllServices(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "9") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        List<ServiceDomain> services = itemService.getPaginatedServices(pageable);
         return new ResponseEntity<>(services, HttpStatus.OK);
     }
 

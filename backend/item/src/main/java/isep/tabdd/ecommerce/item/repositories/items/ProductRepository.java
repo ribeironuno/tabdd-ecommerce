@@ -1,6 +1,7 @@
 package isep.tabdd.ecommerce.item.repositories.items;
 
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
@@ -10,14 +11,16 @@ import java.util.Optional;
 
 public interface ProductRepository extends MongoRepository<ProductDomain, String> {
 
-    @Query("{}")
-    List<ProductDomain> getAllProducts();
+    @Aggregation(pipeline = {
+            "{ '$match': { } }",
+    })
+    List<ProductDomain> getPaginatedProducts(Pageable pageable);
 
     @Query("{ '_id': ?0 }")
     Optional<ProductDomain> getProductById(String productId);
 
     @Query("{ 'ancestorCategories': ?0 }")
-    List<ProductDomain> getProductsByCategory(String category);
+    List<ProductDomain> getProductsByCategory(String category, Pageable pageable);
 
     @Query("{ '_id' : { $in : ?0 } }")
     List<ProductDomain> getProductByIdList(List<String> productsId);

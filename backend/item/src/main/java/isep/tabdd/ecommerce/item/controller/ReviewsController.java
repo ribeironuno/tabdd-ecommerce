@@ -24,6 +24,7 @@ public class ReviewsController {
     @GetMapping("/product/{productId}")
     public ResponseEntity<List<ReviewDomain>> getAllReviewsByProductId(@PathVariable String productId) {
         List<ReviewDomain> reviews = reviewService.getAllByProductId(productId);
+        System.out.println(reviews);
         return new ResponseEntity<>(reviews, HttpStatus.OK);
     }
 

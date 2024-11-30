@@ -6,24 +6,27 @@ import bcrypt
 from auth_utils import new_jwt
 from controllers.dtos.auth_dtos import LoginDto, RegisterCustomerDto
 from exceptions import AuthException, ConflictException
-from repositories import customer_repository
+from repositories import customer_repository, backoffice_user_repository
 
 
 async def authenticate(login_data: LoginDto):
     if login_data.role == "customer":
-        customer = await customer_repository.get_by_email(login_data.email)
-
-        if customer is None:
-            raise AuthException
-
-        pwd_bytes = login_data.password.encode('utf-8')
-
-        if not bcrypt.checkpw(pwd_bytes, customer["password"].encode('utf-8')):
-            raise AuthException
-
-        return new_jwt({"role": "ROLE_CUSTOMER", "id": customer["id"], "account_id": customer["account_id"]})
+        user = await customer_repository.get_by_email(login_data.email)
     else:
-        raise NotImplemented
+        user = await backoffice_user_repository.get_by_email(login_data.email)
+
+    if user is None:
+        raise AuthException
+
+    pwd_bytes = login_data.password.encode('utf-8')
+
+    if not bcrypt.checkpw(pwd_bytes, user["password"].encode('utf-8')):
+        raise AuthException
+
+    if login_data.role == "customer":
+        return new_jwt({"role": "ROLE_CUSTOMER", "id": user["id"]})
+
+    return new_jwt({"role": "ROLE_BACKOFFICE", "id": user["id"]})
 
 
 async def register_customer(register_data: RegisterCustomerDto):

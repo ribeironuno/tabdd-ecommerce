@@ -5,10 +5,12 @@ import { login as loginRequest } from "../../services/authService";
 
 const Login = () => {
   const { login } = useAuth();
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
+  const [isBackOffice, setIsBackOffice] = useState(false);
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -17,12 +19,19 @@ const Login = () => {
     }
 
     try {
-      const token = await loginRequest(email, password, "customer");
-      console.log(token);
-      login(token);
-      navigate("/products");
-      // navigate("/backoffice/warehouse");
+      setLoading(true);
+      const token = await loginRequest(email, password, isBackOffice ? "backoffice" : "customer");
+      setLoading(false);
+      
+      if(isBackOffice) {
+        login(token, "backoffice");
+        navigate("/backoffice/warehouse");
+      } else {
+        login(token, "customer");
+        navigate("/products");
+      }
     } catch (error) {
+      setLoading(false);
       setError("Invalid login credentials! Please try again.");
       console.error("Login failed:", error);
     }
@@ -70,6 +79,18 @@ const Login = () => {
               className="mt-1 block w-full px-4 py-2 bg-gray-50 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
           </div>
+          <div className="flex items-center">
+            <input
+              type="checkbox"
+              id="backoffice"
+              checked={isBackOffice}
+              onChange={(e) => setIsBackOffice(e.target.checked)}
+              className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-400"
+            />
+            <label htmlFor="backoffice" className="ml-2 text-sm text-gray-700">
+              I am a back-office user
+            </label>
+          </div>
           {error && (
             <p className="text-red-500 text-sm mb-4 text-center">{error}</p>
           )}
@@ -82,6 +103,15 @@ const Login = () => {
           </button>
         </form>
       </div>
+
+      {loading && (
+        <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-75">
+          <div className="flex flex-col items-center">
+            <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-blue-500 border-solid"></div>
+            <p className="text-gray-700 mt-4 text-lg">Loading...</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

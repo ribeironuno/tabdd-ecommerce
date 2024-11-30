@@ -1,2 +1,7 @@
 # Created by venv; see https://docs.python.org/3/library/venv.html
 *
+
+data_gen/out/*
+!data_gen/out/backoffice_users.json
+.idea
+__pycache__/

@@ -1,3 +1,4 @@
+/*
 package isep.tabdd.ecommerce.item.bootstrap;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -30,3 +31,4 @@ public class ShoppingCartBootstrap implements CommandLineRunner {
         shoppingCartRepository.saveAll(shoppingCartList);
     }
 }
+*/

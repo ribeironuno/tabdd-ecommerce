@@ -12,7 +12,6 @@ public class ReviewDomain {
     private String id;
     private int schemaVersion;
     private String itemId;
-    private String itemType;
     private String accountId;
     private int rating;
     private String comment;
