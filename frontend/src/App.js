@@ -23,6 +23,7 @@ import ServiceDetails from "./pages/frontoffice/items/ServiceDetails";
 import { registerUserAction } from "./services/analyticsService";
 import Orders from "./pages/frontoffice/orders/Orders";
 import Order from "./pages/frontoffice/orders/Order";
+import { getCustomerOrders } from "./services/orderService";
 
 const Navbar = () => {
   const { token, logout } = useAuth();
@@ -169,7 +170,18 @@ const AppContent = () => {
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/orders" element={<Orders />} />
+          <Route
+            path="/orders"
+            element={
+              <Orders
+                getOrders={async (token, page) =>
+                  getCustomerOrders(token, page)
+                }
+                title={"My Orders"}
+                navigatePath={"/orders/"}
+              />
+            }
+          />
           <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/services/:id" element={<ServiceDetails />} />
           <Route path="/orders/:id" element={<Order />} />
@@ -187,6 +199,7 @@ const AppContent = () => {
                       path="deliveryorder"
                       element={<HomeDeliveryOrder />}
                     />
+                    <Route path="deliveryorder/:id" element={<Order />} />
                     <Route path="manager" element={<HomeManager />} />
                     <Route path="cio" element={<HomeCIO />} />
                   </Routes>

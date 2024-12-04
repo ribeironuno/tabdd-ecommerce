@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { getOrders } from "../../../services/orderService";
 import { useNavigate } from "react-router-dom";
 
 const statusMap = {
@@ -25,7 +24,7 @@ const formatDate = (dateString) => {
   return new Intl.DateTimeFormat("en-US", options).format(new Date(dateString));
 };
 
-const Orders = () => {
+const Orders = ({ getOrders, title, navigatePath }) => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(0);
@@ -77,7 +76,7 @@ const Orders = () => {
 
   return (
     <div className="container mx-auto p-4">
-      <h1 className="text-2xl font-bold text-gray-800 mb-4">My Orders</h1>
+      <h1 className="text-2xl font-bold text-gray-800 mb-4">{title}</h1>
       <div className="overflow-x-auto">
         {orders.length > 0 ? (
           <table className="table-auto w-full border border-gray-200 shadow-lg">
@@ -95,7 +94,7 @@ const Orders = () => {
                 <tr
                   key={order.public_id}
                   className="hover:bg-gray-50 cursor-pointer"
-                  onClick={() => navigate(`/orders/${order.public_id}`)}
+                  onClick={() => navigate(`${navigatePath}${order.public_id}`)}
                 >
                   <td className="px-4 py-2 border text-center">
                     {order.public_id}

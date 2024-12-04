@@ -118,6 +118,13 @@ def _gen_order(customers: list[dict], products: list[dict], services: list[dict]
     created_at = fake.date_time_between(start_date=customer['acceptance_date'] + timedelta(days=1), end_date=date_ub)
     logs = _gen_order_logs(created_at)
     total, order_items = _gen_order_items(products, services)
+    preparation_time_h, delivery_time_h = None, None
+
+    if logs[-1]['order_status'] != "SUSPENDED":
+        preparation_time_h = (datetime.datetime.strptime(
+            logs[2]['created_at'], '%Y-%m-%dT%H:%M:%S.%f') - created_at).total_seconds() / 3600
+        delivery_time_h = (datetime.datetime.strptime(
+            logs[-1]['created_at'], '%Y-%m-%dT%H:%M:%S.%f') - created_at).total_seconds() / 3600
 
     if uses_voucher:
         voucher = gen_voucher(created_at)
@@ -145,6 +152,8 @@ def _gen_order(customers: list[dict], products: list[dict], services: list[dict]
         'delivery_address': customer['address'],
         'logs': logs,
         'items': order_items,
+        'preparation_time_h': round(preparation_time_h, 1) if preparation_time_h is not None else None,
+        'delivery_time_h': round(delivery_time_h, 1) if delivery_time_h is not None else None,
     }
 
 
