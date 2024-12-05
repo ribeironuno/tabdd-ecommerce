@@ -86,3 +86,13 @@ export const getBestSellingItems = async () => {
         throw error;
     }
 };
+
+export const getMostVotedItems = async () => {
+    try {
+        const response = await axios.get(`${ITEMS_URL}/items/getMostVoted`);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching most voted items:', error);
+        throw error;
+    }
+};

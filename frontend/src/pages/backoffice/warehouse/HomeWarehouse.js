@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import ProductsBelowMinStock from "./ProductsBelowMinStock";
 import BestSellingItems from "./BestSellingItems";
+import MostVotedItems from "./MostVotedItems";
 
 const HomeWarehouse = () => {
     const [selectedTab, setSelectedTab] = useState(0);
@@ -8,6 +9,7 @@ const HomeWarehouse = () => {
     const tabs = [
         { id: 0, title: "Products Below Minimum Stock", content: <ProductsBelowMinStock /> },
         { id: 1, title: "Best Selling Items", content: <BestSellingItems /> },
+        { id: 2, title: "Most Voted Items", content: <MostVotedItems /> },
     ];
 
     return (

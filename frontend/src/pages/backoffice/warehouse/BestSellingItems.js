@@ -44,7 +44,7 @@ const BestSellingItems = () => {
             {/* Header */}
             <header className="flex flex-col items-start bg-white shadow-md p-4 rounded-md">
                 <h1 className="text-2xl font-bold text-gray-700 flex items-center gap-2">
-                    The 5 Best-Selling Items <FaTrophy className="text-yellow-500" />
+                    <FaTrophy className="text-yellow-500" /> The 5 Best-Selling Items
                 </h1>
             </header>
 

@@ -23,6 +23,7 @@ import ServiceDetails from "./pages/frontoffice/items/ServiceDetails";
 import { registerUserAction } from "./services/analyticsService";
 import Orders from "./pages/frontoffice/orders/Orders";
 import Order from "./pages/frontoffice/orders/Order";
+import BackOffice from "./pages/backoffice/BackOffice";
 
 const Navbar = () => {
   const { token, logout } = useAuth();
@@ -147,6 +148,7 @@ const Footer = () => {
     </footer>
   );
 };
+
 // Main Content Component
 const AppContent = () => {
   const location = useLocation();
@@ -160,45 +162,46 @@ const AppContent = () => {
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {!hideNavbarAndFooterRoutes.includes(location.pathname) &&
-        (isBackOffice ? <BackOfficeNavbar /> : <Navbar />)}
+      <div className="flex flex-col min-h-screen">
+        {!hideNavbarAndFooterRoutes.includes(location.pathname) &&
+            (isBackOffice ? <BackOfficeNavbar /> : <Navbar />)}
 
-      <main className="flex-grow container mx-auto">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/orders" element={<Orders />} />
-          <Route path="/products/:id" element={<ProductDetails />} />
-          <Route path="/services/:id" element={<ServiceDetails />} />
-          <Route path="/orders/:id" element={<Order />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/login" element={<Login />} />
-          <Route
-            path="/backoffice/*"
-            element={
-              <ProtectedRoute
-                roles={["backoffice"]}
+        <main className="flex-grow container mx-auto">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/products/:id" element={<ProductDetails />} />
+            <Route path="/services/:id" element={<ServiceDetails />} />
+            <Route path="/orders/:id" element={<Order />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/login" element={<Login />} />
+            <Route
+                path="/backoffice/*"
                 element={
-                  <Routes>
-                    <Route path="warehouse" element={<HomeWarehouse />} />
-                    <Route
-                      path="deliveryorder"
-                      element={<HomeDeliveryOrder />}
-                    />
-                    <Route path="manager" element={<HomeManager />} />
-                    <Route path="cio" element={<HomeCIO />} />
-                  </Routes>
-                }
-              />
-            }
-          />
-        </Routes>
-      </main>
+                  <ProtectedRoute
+                      roles={["backoffice"]}
+                      element={
+                        <Routes>
+                          {/* Main BackOffice page */}
+                          <Route path="" element={<BackOffice />} />
 
-      {!hideNavbarAndFooterRoutes.includes(location.pathname) && <Footer />}
-    </div>
+                          {/* Nested routes */}
+                          <Route path="warehouse" element={<HomeWarehouse />} />
+                          <Route path="deliveryorder" element={<HomeDeliveryOrder />} />
+                          <Route path="manager" element={<HomeManager />} />
+                          <Route path="cio" element={<HomeCIO />} />
+                        </Routes>
+                      }
+                  />
+                }
+            />
+          </Routes>
+        </main>
+
+        {!hideNavbarAndFooterRoutes.includes(location.pathname) && <Footer />}
+      </div>
   );
 };
 
