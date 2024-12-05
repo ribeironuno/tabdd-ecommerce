@@ -106,7 +106,7 @@ function ServiceDetails() {
                     <h2 className="text-lg font-semibold">Suppliers</h2>
                     <p className="text-sm text-gray-700">Primary Supplier: {service.primarySupplier}</p>
                     <p className="text-sm text-gray-700">
-                        Suppliers List: {(service.suppliersList || []).join(', ')}
+                        Suppliers List: {(service.suppliers || []).join(', ')}
                     </p>
                 </div>
 

@@ -1,4 +1,3 @@
-/*
 package isep.tabdd.ecommerce.item.bootstrap;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -38,4 +37,3 @@ public class ProductStockBootstrap implements CommandLineRunner {
 
     }
 }
-*/

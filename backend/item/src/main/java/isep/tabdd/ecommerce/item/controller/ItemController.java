@@ -1,6 +1,5 @@
 package isep.tabdd.ecommerce.item.controller;
 
-import isep.tabdd.ecommerce.item.domain.item.ItemDomain;
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
 import isep.tabdd.ecommerce.item.domain.item.ServiceDomain;
 import isep.tabdd.ecommerce.item.dtos.BestSellingItem;

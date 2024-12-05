@@ -1,16 +1,18 @@
 import React, {useState} from 'react';
 import PurchasesHighVoucher from "./PurchasesHighVoucher";
+import MonthlyPurchasesVolume from "./MonthlyPurchasesVolume";
 
 const HomeManager = () => {
     const [selectedTab, setSelectedTab] = useState(0);
 
     const tabs = [
         {id: 0, title: "Higher Voucher Count", content: <PurchasesHighVoucher/>},
+        {id: 1, title: "Monthly Purchases Volume", content: <MonthlyPurchasesVolume/>},
     ];
 
     return (
         <div>
-            <h2 className="text-xl font-semibold text-gray-700 mt-6">Home CIO</h2>
+            <h2 className="text-xl font-semibold text-gray-700 mt-6">Home Manager</h2>
 
             {/* Horizontal Tabs */}
             <div className="flex border-b border-gray-300 mt-4">

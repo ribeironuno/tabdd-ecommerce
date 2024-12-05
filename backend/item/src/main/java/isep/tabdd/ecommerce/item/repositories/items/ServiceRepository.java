@@ -26,7 +26,7 @@ public interface ServiceRepository extends MongoRepository<ServiceDomain, String
                     "'_id': 1, " +
                     "'name': 1, " +
                     "'purchaseCounter': 1, " +
-                    "'suppliersList': 1, " +
+                    "'suppliers': 1, " +
                     "} }",
             "{ '$limit': 5 }"
     })
@@ -38,7 +38,7 @@ public interface ServiceRepository extends MongoRepository<ServiceDomain, String
                     "'_id': 1, " +
                     "'name': 1, " +
                     "'numReviews': 1, " +
-                    "'suppliersList': 1, " +
+                    "'suppliers': 1, " +
                     "} }",
             "{ '$limit': 5 }"
     })

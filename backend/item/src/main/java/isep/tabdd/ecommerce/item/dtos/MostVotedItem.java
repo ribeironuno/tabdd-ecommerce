@@ -10,5 +10,5 @@ public class MostVotedItem {
     private String id;
     private String name;
     private int numReviews;
-    private List<String> suppliersList;
+    private List<String> suppliers;
 }

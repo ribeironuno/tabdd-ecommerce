@@ -10,5 +10,5 @@ public class BestSellingItem {
     private String id;
     private String name;
     private int purchaseCounter;
-    private List<String> suppliersList;
+    private List<String> suppliers;
 }

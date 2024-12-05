@@ -19,3 +19,10 @@ export const getOrders = async (token, page) => {
   const response = await axios.get(`${CUSTOMER_URL}/orders?page=${page}`);
   return response.data;
 };
+
+export const getMonthlyPurchasesVolume = async () => {
+  const response = await axios.get(
+      `${CUSTOMER_URL}/orders/monthly-purchases-volume`
+  );
+  return response.data;
+};
