@@ -130,7 +130,6 @@ query_products_purchased_by_most_vouchers = """
 """
 
 
-
 async def get_items_purchased_by_customer(customer_id: str, current_page: int) -> Optional[List[dict]]:
     # Calculate the offset based on the current page
     offset = current_page * page_size
@@ -205,3 +204,39 @@ async def create(order: dict, customer_id: int, voucher_id: int):
         await cursor.execute(query_create_order_item, params)
 
     await insert_data_commit(connection, cursor)
+
+
+query_monthly_purchases_volume = """
+    SELECT 
+        EXTRACT(MONTH FROM o.CREATED_AT) AS purchase_month,
+        oi.ITEM_ID AS product_id,
+        oi.NAME AS product_name,
+        SUM(oi.QUANTITY) AS total_quantity
+    FROM ORDERS o
+    JOIN ORDER_ITEMS oi ON o.ID = oi.ORDER_ID
+    JOIN WAREHOUSE_PRODUCT_STOCK wps ON oi.ITEM_ID = wps.PRODUCT_ID
+    WHERE wps.live_stock >= wps.min_stock * 1.5
+      AND EXTRACT(YEAR FROM o.CREATED_AT) = 2024
+    GROUP BY EXTRACT(MONTH FROM o.CREATED_AT), oi.ITEM_ID, oi.NAME
+    ORDER BY purchase_month, total_quantity DESC
+"""
+
+
+async def get_monthly_purchases_volume() -> Optional[List[dict]]:
+    query_result = await fetch_all_rows(query_monthly_purchases_volume, {})
+
+    if not query_result:
+        return []
+
+    results = []
+
+    print(query_result)
+    for row in query_result:
+        results.append({
+            "purchase_month": row["PURCHASE_MONTH"],
+            "product_id": str(uuid.UUID(bytes=row["PRODUCT_ID"])),
+            "product_name": row["PRODUCT_NAME"],
+            "total_quantity": row["TOTAL_QUANTITY"],
+        })
+
+    return results

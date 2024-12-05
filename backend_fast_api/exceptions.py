@@ -37,6 +37,7 @@ class ConflictException(Exception):
     def __init__(self, message: str):
         self.message = message
 
+
 async def conflict_exception_handler(request: Request, exc: ConflictException):
     return JSONResponse(
         status_code=409,

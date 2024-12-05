@@ -38,3 +38,9 @@ async def get_items_purchased_by_customer(customer_id: int, page: int):
     result = await order_repository.get_items_purchased_by_customer(customer_id, page)
 
     return result
+
+
+async def get_monthly_purchases_volume():
+    result = await order_repository.get_monthly_purchases_volume()
+
+    return result
