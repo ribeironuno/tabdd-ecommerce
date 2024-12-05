@@ -19,6 +19,22 @@ async def get_order(public_id: str):
     return await order_service.get_order(public_id)
 
 
-@order_router.get("/user/{account_id}", response_model=List)
-async def get_user_orders(account_id: str, page: int):
-    return await order_service.get_orders(account_id, page)
+@order_router.get("/customer/{account_id}", response_model=List)
+async def get_customer_orders(account_id: str, page: int):
+    return await order_service.get_customer_orders(account_id, page)
+
+
+@order_router.get("", response_model=List)
+async def get_orders(
+        page: int,
+        purchase_start_date=None,
+        purchase_end_date=None,
+        prep_time_op=None,
+        prep_time_val=None,
+        prep_time_unit=None,
+        del_time_op=None,
+        del_time_val=None,
+        del_time_unit=None,
+):
+    return await order_service.get_orders(page, purchase_start_date, purchase_end_date, prep_time_op, prep_time_val,
+                                          prep_time_unit, del_time_op, del_time_val, del_time_unit)

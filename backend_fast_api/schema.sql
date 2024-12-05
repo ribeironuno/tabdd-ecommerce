@@ -32,20 +32,22 @@ alter table vouchers
 
 create table orders
 (
-    id            number(19, 0)      not null,
-    public_id     raw(16)            not null unique,
-    customer_id   number(19, 0)      not null,
-    created_at    date               not null,
-    shipping_code varchar2(255 char) unique,
-    voucher_id    number(19, 0) unique,
-    total         float(24)          not null,
-    discount      float(24)          not null,
-    shipping_fee  float(24)          not null,
-    status        number(3, 0)       not null check (status between 1 and 6),
-    country       varchar2(255 char) not null,
-    city          varchar2(255 char) not null,
-    street        varchar2(255 char) not null,
-    postal_code   varchar2(255 char) not null,
+    id                 number(19, 0)      not null,
+    public_id          raw(16)            not null unique,
+    customer_id        number(19, 0)      not null,
+    created_at         date               not null,
+    shipping_code      varchar2(255 char) unique,
+    voucher_id         number(19, 0) unique,
+    total              float(24)          not null,
+    discount           float(24)          not null,
+    shipping_fee       float(24)          not null,
+    status             number(3, 0)       not null check (status between 1 and 6),
+    country            varchar2(255 char) not null,
+    city               varchar2(255 char) not null,
+    street             varchar2(255 char) not null,
+    postal_code        varchar2(255 char) not null,
+    preparation_time_h number(19, 0),
+    delivery_time_h    number(19, 0),
     primary key (id)
 );
 

@@ -22,7 +22,6 @@ async def back_office_users():
 
     for backoffice_user in data:
         hashed_pwd = get_hashed_password(backoffice_user['password'])
-        print(backoffice_user)
         await backoffice_user_repository.create(backoffice_user['email'], hashed_pwd)
 
 

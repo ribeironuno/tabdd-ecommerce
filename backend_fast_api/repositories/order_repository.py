@@ -1,3 +1,4 @@
+import datetime
 import uuid
 from typing import List, Optional
 
@@ -101,6 +102,105 @@ async def get_by_account_id(account_id: str, page: int, page_size: int, page_amo
     offset = page_size * (page - 1)
 
     params = {'account_id': account_id, 'offset': offset, 'limit': page_size * page_amount}
+    return await _get_orders(query, params, False)
+
+
+query_get_all = """
+    SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS, ACCOUNT_ID, PREPARATION_TIME_H, DELIVERY_TIME_H
+    FROM ORDERS o
+    INNER JOIN CUSTOMERS c ON c.ID = o.CUSTOMER_ID
+    {purchase_interval_filter}
+    {prep_time_filter}
+    {del_time_filter}
+    ORDER BY o.CREATED_AT DESC
+    OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
+"""
+
+
+def build_purchase_interval_query(purchase_start_date, purchase_end_date, params):
+    if purchase_start_date is not None and purchase_end_date is not None:
+        subquery = "WHERE o.CREATED_AT >= :purchase_start_date AND o.CREATED_AT <= :purchase_end_date"
+        params['purchase_start_date'] = purchase_start_date
+        params['purchase_end_date'] = purchase_end_date
+    else:
+        subquery = ""
+
+    return subquery, params
+
+
+def build_prep_time_query(head_string, comparison_op, comparison_val, comparison_unit, params):
+    multiplier = 1
+
+    if comparison_unit == 'd':
+        multiplier = 24
+
+    if comparison_op is not None and comparison_val is not None and comparison_unit is not None:
+        subquery = head_string + "o.preparation_time_h " + comparison_op + " " + str(int(comparison_val) * multiplier)
+    else:
+        subquery = ""
+
+    return subquery, params
+
+
+def build_del_time_query(head_string, comparison_op, comparison_val, comparison_unit, params):
+    multiplier = 1
+
+    if comparison_unit == 'd':
+        multiplier = 24
+
+    if comparison_op is not None and comparison_val is not None and comparison_unit is not None:
+        subquery = head_string + "o.delivery_time_h " + comparison_op + " " + str(int(comparison_val) * multiplier)
+    else:
+        subquery = ""
+
+    return subquery, params
+
+
+async def get_all(
+        page: int,
+        page_size: int,
+        page_amount: int,
+        purchase_start_date=None,
+        purchase_end_date=None,
+        prep_time_comparison_op=None,
+        prep_time_comparison_val=None,
+        prep_time_comparison_unit=None,
+        del_time_comparison_op=None,
+        del_time_comparison_val=None,
+        del_time_comparison_unit=None,
+) -> List[dict] | None:
+    query = query_get_all
+    offset = page_size * (page - 1)
+    params = {'offset': offset, 'limit': page_size * page_amount}
+
+    # build query with filters
+    sub_query_1, params = build_purchase_interval_query(purchase_start_date, purchase_end_date, params)
+
+    if sub_query_1 == "":
+        head_string = "WHERE "
+    else:
+        head_string = "AND "
+
+    sub_query_2, params = build_prep_time_query(head_string, prep_time_comparison_op, prep_time_comparison_val,
+                                                prep_time_comparison_unit, params)
+
+    if sub_query_1 and sub_query_2 == "":
+        head_string = "WHERE "
+    else:
+        head_string = "AND "
+
+    sub_query_3, params = build_del_time_query(head_string,del_time_comparison_op, del_time_comparison_val,
+                                               del_time_comparison_unit,
+                                               params)
+
+    query = query.format(purchase_interval_filter=sub_query_1, prep_time_filter=sub_query_2,
+                         del_time_filter=sub_query_3)
+
+    print(query)
+    return await _get_orders(query, params, True)
+
+
+async def _get_orders(query, params, account_id):
     query_result = await fetch_all_rows(query, params)
 
     if not query_result:
@@ -111,6 +211,7 @@ async def get_by_account_id(account_id: str, page: int, page_size: int, page_amo
     for row in query_result:
         row = {k.lower(): v for k, v in row.items()}
         row["public_id"] = str(uuid.UUID(bytes=row["public_id"]))
+        if account_id: row["account_id"] = str(uuid.UUID(bytes=row["account_id"]))
         row["status"] = str(OrderStatus.get_status_by_number(row["status"]))
         results.append(row)
 
@@ -157,10 +258,10 @@ async def get_items_purchased_by_customer(customer_id: str, current_page: int) -
 query_create_order = """
         INSERT INTO ORDERS(
             ID, PUBLIC_ID, CUSTOMER_ID, CREATED_AT, SHIPPING_CODE, VOUCHER_ID, TOTAL, DISCOUNT, SHIPPING_FEE, STATUS, 
-            COUNTRY, CITY, STREET, POSTAL_CODE
+            COUNTRY, CITY, STREET, POSTAL_CODE, PREPARATION_TIME_H, DELIVERY_TIME_H
         ) VALUES (
             ORDERS_SEQ.nextval, :public_id, :customer_id, :created_at, :shipping_code, :voucher_id, :total, :discount, 
-            :shipping_fee, :status, :country, :city, :street, :postal_code
+            :shipping_fee, :status, :country, :city, :street, :postal_code, :preparation_time_h, :delivery_time_h
         ) RETURNING ID INTO :order_id
 """
 
@@ -183,7 +284,8 @@ async def create(order: dict, customer_id: int, voucher_id: int):
               'shipping_code': order['shipping_code'], 'voucher_id': voucher_id, 'total': order['total'],
               'discount': order['discount'], 'shipping_fee': order['shipping_fee'],
               'status': OrderStatus[order['status']].value, 'country': address['country'], 'city': address['city'],
-              'street': address['street'], 'postal_code': address['postal_code'], 'order_id': order_id}
+              'street': address['street'], 'postal_code': address['postal_code'], 'order_id': order_id,
+              'preparation_time_h': order['preparation_time_h'], 'delivery_time_h': order['delivery_time_h']}
 
     await cursor.execute(query_create_order, params)
     order_id = order_id.getvalue()[0]
@@ -191,7 +293,7 @@ async def create(order: dict, customer_id: int, voucher_id: int):
     for log in order['logs']:
         location = log['location']
         params = {'order_id': order_id, 'created_at': log['created_at'], 'author': OrderLogAuthor[log['author']].value,
-                  'order_status': OrderStatus[order['status']].value, 'notes': log['notes'],
+                  'order_status': OrderStatus[log['order_status']].value, 'notes': log['notes'],
                   'country': location['country'],
                   'city': location['city'], 'street': location['street'], 'postal_code': location['postal_code']}
 
