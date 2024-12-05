@@ -126,7 +126,7 @@ function ProductDetails() {
                     <h2 className="text-lg font-semibold">Suppliers</h2>
                     <p className="text-sm text-gray-700">Primary Supplier: {product.primarySupplier}</p>
                     <p className="text-sm text-gray-700">
-                        Suppliers List: {(product.suppliersList || []).join(', ')}
+                        Suppliers List: {(product.suppliers || []).join(', ')}
                     </p>
                 </div>
 

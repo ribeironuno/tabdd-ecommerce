@@ -76,3 +76,13 @@ export const getServiceReviews = async (id) => {
         console.error('Error fetching all reviews:', error);
         throw error;    }
 };
+
+export const getBestSellingItems = async () => {
+    try {
+        const response = await axios.get(`${ITEMS_URL}/items/getBestSelling`);
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching best-selling items:', error);
+        throw error;
+    }
+};

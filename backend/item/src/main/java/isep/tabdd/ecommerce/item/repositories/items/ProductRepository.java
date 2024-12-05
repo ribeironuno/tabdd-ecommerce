@@ -31,7 +31,7 @@ public interface ProductRepository extends MongoRepository<ProductDomain, String
                     "'_id': 1, " +
                     "'name': 1, " +
                     "'purchaseCounter': 1, " +
-                    "'suppliersList': 1, " +
+                    "'suppliers': 1, " +
                     "} }",
             "{ '$limit': 5 }"
     })
@@ -43,7 +43,7 @@ public interface ProductRepository extends MongoRepository<ProductDomain, String
                     "'_id': 1, " +
                     "'name': 1, " +
                     "'numReviews': 1, " +
-                    "'suppliersList': 1, " +
+                    "'suppliers': 1, " +
                     "} }",
             "{ '$limit': 5 }"
     })

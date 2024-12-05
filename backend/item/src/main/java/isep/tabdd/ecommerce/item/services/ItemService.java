@@ -86,7 +86,7 @@ public class ItemService {
                     MinStockProductDto minStockProductDto = new MinStockProductDto();
                     minStockProductDto.setProductId(sr.getId());
                     minStockProductDto.setProductName(sr.getName());
-                    minStockProductDto.setSuppliers(sr.getSuppliersList());
+                    minStockProductDto.setSuppliers(sr.getSuppliers());
                     var stocks = warehouseProductStocks.stream()
                             .filter(wps -> wps.getProductId().equals(sr.getId()))
                             .map(warehouseProductStock -> {
@@ -128,7 +128,7 @@ public class ItemService {
                     bestSellingItem.setId(item.getId());
                     bestSellingItem.setName(item.getName());
                     bestSellingItem.setPurchaseCounter(item.getPurchaseCounter());
-                    bestSellingItem.setSuppliersList(item.getSuppliersList());
+                    bestSellingItem.setSuppliers(item.getSuppliers());
                     return bestSellingItem;
                 })
                 .collect(Collectors.toList());
@@ -143,7 +143,7 @@ public class ItemService {
                     mostVotedItem.setId(item.getId());
                     mostVotedItem.setName(item.getName());
                     mostVotedItem.setNumReviews(item.getNumReviews());
-                    mostVotedItem.setSuppliersList(item.getSuppliersList());
+                    mostVotedItem.setSuppliers(item.getSuppliers());
                     return mostVotedItem;
                 })
                 .collect(Collectors.toList());
