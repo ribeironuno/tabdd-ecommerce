@@ -35,7 +35,7 @@ public class ShoppingCartController {
     @PostMapping("/addVoucher")
     public ResponseEntity<ShoppingCartDomain> addVoucher(
             @RequestParam String customerId,
-            @RequestParam String voucherId
+            @RequestParam Integer voucherId
     ) {
         ShoppingCartDomain updatedCart = shoppingCartService.addVoucher(customerId, voucherId);
         return new ResponseEntity<>(updatedCart, HttpStatus.OK);

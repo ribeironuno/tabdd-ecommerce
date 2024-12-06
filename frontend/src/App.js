@@ -192,22 +192,17 @@ const AppContent = () => {
                     <Route
                         path="/backoffice/*"
                         element={
-                            <ProtectedRoute
-                                roles={["backoffice"]}
-                                element={
-                                    <Routes>
-                                        <Route path="" element={<BackOffice />} />
-                                        <Route path="warehouse" element={<HomeWarehouse/>}/>
-                                        <Route
-                                            path="deliveryorder"
-                                            element={<HomeDeliveryOrder/>}
-                                        />
-                                        <Route path="deliveryorder/:id" element={<Order/>}/>
-                                        <Route path="manager" element={<HomeManager/>}/>
-                                        <Route path="cio" element={<HomeCIO/>}/>
-                                    </Routes>
-                                }
-                            />
+                            <Routes>
+                                <Route path="" element={<BackOffice/>}/>
+                                <Route path="warehouse" element={<HomeWarehouse/>}/>
+                                <Route
+                                    path="deliveryorder"
+                                    element={<HomeDeliveryOrder/>}
+                                />
+                                <Route path="deliveryorder/:id" element={<Order/>}/>
+                                <Route path="manager" element={<HomeManager/>}/>
+                                <Route path="cio" element={<HomeCIO/>}/>
+                            </Routes>
                         }
                     />
                 </Routes>

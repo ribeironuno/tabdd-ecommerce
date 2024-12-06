@@ -62,6 +62,7 @@ async def orders():
         print(order)
         await order_repository.create(order, customer['id'], voucher_id)
 
+
 async def stocks():
     with open(path + 'products.json', 'r') as file:
         data = json.load(file)
@@ -74,6 +75,7 @@ async def stocks():
 
             print(stock)
             await stock_repository.create(stock)
+
 
 async def bootstrap():
     await back_office_users()

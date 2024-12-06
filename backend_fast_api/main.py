@@ -11,7 +11,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, 
 
 app.add_exception_handler(Exception, global_exception_handler)
 app.add_exception_handler(AuthException, auth_exception_handler)
-app.add_exception_handler(ItemNotFoundException, item_not_found_exception_handler)
+app.add_exception_handler(NotFoundException, not_found_found_exception_handler)
 app.add_exception_handler(ConflictException, conflict_exception_handler)
 app.include_router(order_controller.order_router, prefix="/orders")
 app.include_router(auth_controller.auth_router, prefix="/auth")

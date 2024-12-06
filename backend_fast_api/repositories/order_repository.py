@@ -189,7 +189,7 @@ async def get_all(
     else:
         head_string = "AND "
 
-    sub_query_3, params = build_del_time_query(head_string,del_time_comparison_op, del_time_comparison_val,
+    sub_query_3, params = build_del_time_query(head_string, del_time_comparison_op, del_time_comparison_val,
                                                del_time_comparison_unit,
                                                params)
 

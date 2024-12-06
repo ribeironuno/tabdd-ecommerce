@@ -9,17 +9,16 @@ async def global_exception_handler(request: Request, exc: Exception):
     )
 
 
-class ItemNotFoundException(Exception):
+class NotFoundException(Exception):
     def __init__(self, item_id: str):
         self.item_id = item_id
 
 
-async def item_not_found_exception_handler(request: Request, exc: ItemNotFoundException):
+async def not_found_found_exception_handler(request: Request, exc: NotFoundException):
     return JSONResponse(
         status_code=404,
-        content={"message": f"Item with id {exc.item_id} not found"},
+        content={"message": f"{exc.item_id} Not found"},
     )
-
 
 class AuthException(Exception):
     def __init__(self, message="wrong credentials"):

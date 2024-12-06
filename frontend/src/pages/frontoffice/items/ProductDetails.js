@@ -1,18 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import React, {useState, useEffect} from 'react';
+import {useParams} from 'react-router-dom';
 import {getProductById, getProductReviews} from '../../../services/itemService';
-import { addItem } from "../../../services/shoppingCart";
+import {addItem} from "../../../services/shoppingCart";
 import axios from 'axios';
 
 function ProductDetails() {
-    const { id } = useParams();
+    const {id} = useParams();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [showAllReviews, setShowAllReviews] = useState(false);
     const [reviews, setReviews] = useState([]);
     const [allReviewsLoaded, setAllReviewsLoaded] = useState(false);
-    const userId = "c9654d76-d70a-49cd-be80-eb041c6b961a";
+    const userId = JSON.parse(localStorage.getItem("user_id"))
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -153,7 +153,8 @@ function ProductDetails() {
                         {reviews.map((review) => (
                             <div key={review.id} className="bg-white p-4 shadow-md rounded-lg mb-4">
                                 <div className="flex items-center">
-                                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white mr-4">
+                                    <div
+                                        className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white mr-4">
                                         <span className="text-sm text-gray-500">User</span>
                                     </div>
                                     <div>

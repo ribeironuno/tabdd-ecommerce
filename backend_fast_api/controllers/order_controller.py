@@ -1,15 +1,28 @@
+from numbers import Number
 from typing import Dict, List
 
 from fastapi import APIRouter
+from oracledb.base_impl import NUMBER
 
+from controllers.dtos.order_dtos import CreateOrderDto, ValidateVoucherDto
 from services import order_service
 
 order_router = APIRouter()
 
 
+@order_router.post("/create-order", response_model={})
+async def create_order(create_order: CreateOrderDto):
+    return await order_service.create_order(create_order)
+
+
+@order_router.post("/validate-voucher", response_model=int)
+async def is_voucher_valid(validateVoucherDto: ValidateVoucherDto):
+    return await order_service.validate_voucher(validateVoucherDto.voucher_id, validateVoucherDto.account_id)
+
+
 # US15: As Manager, I want information about the monthly purchases volume for products stored in warehouses where
 # stock is at least 50% above the minimum, for the year 2018.
-@order_router.get("/monthly-purchases-volume", response_model=List)
+@order_router.post("/monthly-purchases-volume", response_model=List)
 async def get_volume_purchases():
     return await order_service.get_monthly_purchases_volume()
 

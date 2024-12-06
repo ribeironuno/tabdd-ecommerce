@@ -3,7 +3,7 @@ package isep.taabd.ecommerce.customer.dtos;
 import lombok.Data;
 
 @Data
-public class _RegisterCustomerDto {
+public class RegisterCustomerDto {
 
     private String vatNumber;
 

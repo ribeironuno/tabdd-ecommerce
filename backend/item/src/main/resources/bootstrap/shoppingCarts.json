@@ -50,6 +50,6 @@
     "shippingCost": 30.0,
     "total": 1530.0,
     "discount": 10.0,
-    "voucherId": "ABC"
+    "voucherId": 2
   }
 ]

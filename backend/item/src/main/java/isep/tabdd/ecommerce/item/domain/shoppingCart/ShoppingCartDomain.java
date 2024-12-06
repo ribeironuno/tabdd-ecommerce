@@ -26,7 +26,7 @@ public class ShoppingCartDomain {
 
     private CheckoutInfoDomain checkout;
 
-    private String voucherId;
+    private Integer voucherId;
     private BigDecimal shippingCost;
     private BigDecimal total;
     private BigDecimal discount;

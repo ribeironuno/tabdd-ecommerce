@@ -35,8 +35,23 @@ class OrderDto(BaseModel):
     order_items: List['OrderItemDto']
 
 
+class CreateOrderDto(BaseModel):
+    voucher_id: int | None = None
+    account_id: str
+    total: float
+    discount: float
+    shipping_fee: float
+    delivery_address: Address
+    order_items: List['OrderItemDto']
+
+
 class OrderItemDto(BaseModel):
     public_id: str
     name: str
     quantity: int
     unit_sale_price: float
+
+
+class ValidateVoucherDto(BaseModel):
+    voucher_id: int
+    account_id: str

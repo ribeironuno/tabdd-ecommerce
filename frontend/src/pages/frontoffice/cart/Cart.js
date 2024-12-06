@@ -3,7 +3,8 @@ import config from "../../../config";
 import {hasSelectionSupport} from "@testing-library/user-event/dist/utils";
 
 const PRODUCT_URL = config.PRODUCTS_URL;
-const userId = "c9654d76-d70a-49cd-be80-eb041c6b961a";
+//const userId = "2e5a88da-9051-4ea0-91a8-d642b367ce9e";
+const userId = JSON.parse(localStorage.getItem("user_id"))
 
 function Cart() {
     const [cartData, setCartData] = useState(null);
@@ -172,6 +173,10 @@ function Cart() {
 
     // Handle checkout
     const handleCheckout = async () => {
+        if (!address.country || !address.city || !address.street || !address.postalCode) {
+            alert("Please fill out all delivery address fields before proceeding to checkout.");
+            return;
+        }
         try {
             const response = await fetch(`${PRODUCT_URL}/shoppingCarts/${userId}/submit`, {
                 method: "POST",
@@ -200,7 +205,11 @@ function Cart() {
         return <p>Loading...</p>;
     }
 
-    if (error) {
+    if (!cartData) {
+        return <p>Without shopping cart! Add some product to the cart!</p>;
+    }
+
+    if (error && !cartData) {
         return <p>Error: {error}</p>;
     }
 
@@ -233,7 +242,7 @@ function Cart() {
             {/* Left Section - Cart Items */}
             <div className="col-span-2 space-y-4">
                 <h2 className="text-xl font-semibold text-gray-700">Your Cart</h2>
-                {shoppingCartItems.length === 0 ? (
+                {!shoppingCartItems || shoppingCartItems.length === 0 ? (
                     <p className="text-gray-600">Your cart is empty.</p>
                 ) : (
                     shoppingCartItems.map((item) => (
@@ -266,7 +275,7 @@ function Cart() {
             </div>
 
             {/* Right Section - Summary */}
-            {shoppingCartItems.length !== 0 &&
+            {shoppingCartItems && shoppingCartItems.length !== 0 &&
                 <div className="flex flex-col gap-6">
                     <div className="bg-gray-100 p-4 rounded-lg shadow-md">
                         <h2 className="text-xl font-semibold text-gray-700">Order Summary</h2>
@@ -299,7 +308,7 @@ function Cart() {
                             <hr className="my-2"/>
                             <div className="flex justify-between font-semibold text-gray-700">
                                 <span>Total:</span>
-                                <span>{(total + shippingCost - discount).toFixed(2)}€</span>
+                                <span>{Math.max(0, total + shippingCost - discount).toFixed(2)}€</span>
                             </div>
                         </div>
                     </div>
@@ -310,7 +319,7 @@ function Cart() {
                             <h3 className="text-lg font-semibold text-gray-700">Add Voucher</h3>
                             <div className="flex justify-between text-gray-700">
                                 <input
-                                    type="text"
+                                    type="number"
                                     value={voucherId}
                                     placeholder="Voucher"
                                     onChange={(e) => setVoucher(e.target.value)}
@@ -377,7 +386,11 @@ function Cart() {
 
                     <button
                         onClick={() => handleCheckout()}
-                        className="mt-4 w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600"
+                        className={`mt-4 w-full py-2 rounded-lg ${
+                            address.country && address.city && address.street && address.postalCode
+                                ? "bg-blue-500 text-white hover:bg-blue-600"
+                                : "bg-gray-400 text-gray-700 cursor-not-allowed"
+                        }`}
                     >
                         Proceed to Checkout
                     </button>

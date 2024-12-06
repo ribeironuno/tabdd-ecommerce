@@ -6,6 +6,7 @@ import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
 import isep.tabdd.ecommerce.item.domain.item.ReviewDomain;  // Assuming ReviewDomain is your review model
 import isep.tabdd.ecommerce.item.repositories.items.ProductRepository;
 import isep.tabdd.ecommerce.item.repositories.items.ReviewRepository;  // Assuming this is your review repository
+import isep.tabdd.ecommerce.item.repositories.items.ServiceRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
@@ -24,13 +25,16 @@ public class ProductBootstrap implements CommandLineRunner {
     private final ReviewRepository reviewRepository;
     private final ObjectMapper objectMapper;
     private final MongoTemplate mongoTemplate;
+    private final ServiceRepository serviceRepository;
+
 
     public ProductBootstrap(ProductRepository productRepository, ReviewRepository reviewRepository,
-                            ObjectMapper objectMapper, MongoTemplate mongoTemplate) {
+                            ObjectMapper objectMapper, MongoTemplate mongoTemplate, ServiceRepository serviceRepository) {
         this.productRepository = productRepository;
         this.reviewRepository = reviewRepository;
         this.objectMapper = objectMapper;
         this.mongoTemplate = mongoTemplate;
+        this.serviceRepository = serviceRepository;
         this.objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
     }
 
@@ -50,7 +54,11 @@ public class ProductBootstrap implements CommandLineRunner {
 
             productRepository.save(product);
         }
+        System.out.println("product");
 
         mongoTemplate.indexOps("products").ensureIndex(new Index().on("ancestorCategories", Sort.Direction.ASC));
+
+        ServiceBootstrap serviceBootstrap = new ServiceBootstrap(serviceRepository, reviewRepository, objectMapper);
+        serviceBootstrap.run();
     }
 }

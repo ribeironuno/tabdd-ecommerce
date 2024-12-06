@@ -4,10 +4,12 @@ import isep.tabdd.ecommerce.item.clients.OrderServiceClient;
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
 import isep.tabdd.ecommerce.item.domain.item.WarehouseProductStock;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.CheckoutInfoDomain;
+import isep.tabdd.ecommerce.item.domain.shoppingCart.DeliveryAddressDomain;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.ShoppingCartDomain;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.ShoppingCartItemDomain;
 import isep.tabdd.ecommerce.item.dtos.Wrapper;
 import isep.tabdd.ecommerce.item.dtos.order.CreateOrderDto;
+import isep.tabdd.ecommerce.item.dtos.order.ValidateVoucherDto;
 import isep.tabdd.ecommerce.item.dtos.revolut.auxiliary.MerchantOrderData;
 import isep.tabdd.ecommerce.item.dtos.revolut.enums.RevolutWebhookEvent;
 import isep.tabdd.ecommerce.item.dtos.revolut.requests.CreateOrderRevolut;
@@ -105,12 +107,20 @@ public class ShoppingCartService {
             throw new BillingLimitExceededException("Cart total exceeds the maximum limit of 2000€");
         }
 
+        DeliveryAddressDomain deliveryAddressDomain = new DeliveryAddressDomain();
+        deliveryAddressDomain.setCountry("USA");
+        deliveryAddressDomain.setCity("City");
+        deliveryAddressDomain.setStreet("Street");
+        deliveryAddressDomain.setPostalCode("4800");
+
+        cart.setDeliveryAddress(deliveryAddressDomain);
+
         cart.setTotal(newTotal);
 
         return shoppingCartRepository.save(cart);
     }
 
-    public ShoppingCartDomain addVoucher(String customerId, String voucher) {
+    public ShoppingCartDomain addVoucher(String customerId, Integer voucher) {
         ShoppingCartDomain cart = shoppingCartRepository.findCartByCustomerId(customerId)
                 .orElseThrow(() -> new ResourceNotFoundException("Shopping cart not found for customer id: "
                                                                  + customerId));
@@ -119,14 +129,16 @@ public class ShoppingCartService {
             throw new IllegalArgumentException("There is already an voucher associated");
         }
 
-        // todo: Call another service to retrieve the voucher by id
-        boolean isVoucherValid = true;
+        ValidateVoucherDto validateVoucherDto = new ValidateVoucherDto();
+        validateVoucherDto.setVoucherId(voucher);
+        validateVoucherDto.setAccountId(customerId);
+        Integer voucherValueInfo = orderServiceClient.validateVoucher(validateVoucherDto);
 
-        if (!isVoucherValid) {
+        if (voucherValueInfo == -1) {
             throw new IllegalArgumentException("Voucher is not valid");
         }
 
-        BigDecimal voucherValue = new BigDecimal(10);
+        BigDecimal voucherValue = BigDecimal.valueOf(voucherValueInfo.floatValue());
 
         cart.setVoucherId(voucher);
         cart.setDiscount(voucherValue);
@@ -371,14 +383,30 @@ public class ShoppingCartService {
         newCart.setTotal(BigDecimal.ZERO);
         newCart.setShippingCost(BigDecimal.ZERO);
         newCart.setDiscount(BigDecimal.ZERO);
+
+        DeliveryAddressDomain deliveryAddressDomain = new DeliveryAddressDomain();
+        deliveryAddressDomain.setCountry("USA");
+        deliveryAddressDomain.setCity("City");
+        deliveryAddressDomain.setStreet("Street");
+        deliveryAddressDomain.setPostalCode("4800");
+
+        newCart.setDeliveryAddress(deliveryAddressDomain);
+
         return newCart;
     }
 
     private OrderInfoRevolut createCheckout(ShoppingCartDomain shoppingCartDomain) {
         // Create the request and sends it to the Provider
         CreateOrderRevolut createOrderRequest = new CreateOrderRevolut();
+
         createOrderRequest.setAmount(
-                NumericConversionUtils.bigDecimalToInt(shoppingCartDomain.getTotal(), 2)
+                NumericConversionUtils.bigDecimalToInt(
+                        shoppingCartDomain.getTotal()
+                                .subtract(shoppingCartDomain.getDiscount())
+                                .max(BigDecimal.ZERO)
+                                .add(shoppingCartDomain.getShippingCost()),
+                        2
+                )
         );
         createOrderRequest.setCurrency("EUR");
         createOrderRequest.setDescription("Amazonify");

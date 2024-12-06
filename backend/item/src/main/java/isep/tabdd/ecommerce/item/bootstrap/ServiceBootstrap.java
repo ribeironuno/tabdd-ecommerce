@@ -15,7 +15,7 @@ import java.util.List;
 
 @Component
 @Order(2)
-public class ServiceBootstrap implements CommandLineRunner {
+public class ServiceBootstrap {
 
     private final ServiceRepository serviceRepository;
     private final ReviewRepository reviewRepository;
@@ -27,8 +27,7 @@ public class ServiceBootstrap implements CommandLineRunner {
         this.objectMapper = objectMapper;
     }
 
-    @Override
-    public void run(String... args) throws Exception {
+    public void run() throws Exception {
         ClassPathResource resource = new ClassPathResource("/bootstrap/services.json");
 
         List<ServiceDomain> servicesList = objectMapper.readValue(resource.getFile(),
@@ -43,6 +42,7 @@ public class ServiceBootstrap implements CommandLineRunner {
 
             serviceRepository.save(service);
         }
+        System.out.println("service");
 
         this.objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.LOWER_CAMEL_CASE);
     }

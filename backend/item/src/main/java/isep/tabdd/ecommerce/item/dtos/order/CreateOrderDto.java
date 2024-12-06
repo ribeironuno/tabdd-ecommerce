@@ -1,5 +1,6 @@
 package isep.tabdd.ecommerce.item.dtos.order;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import isep.tabdd.ecommerce.item.domain.shoppingCart.ShoppingCartDomain;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,20 +13,26 @@ import java.util.List;
 @NoArgsConstructor
 public class CreateOrderDto {
 
+    @JsonProperty("account_id")
     private String accountId;
 
+    @JsonProperty("total")
     private float total;
 
+    @JsonProperty("discount")
     private float discount;
 
+    @JsonProperty("shipping_fee")
     private float shippingFee;
 
+    @JsonProperty("delivery_address")
     private AddressDto deliveryAddress;
 
+    @JsonProperty("order_items")
     private List<OrderItemDto> orderItems;
 
-    private String voucherId;
-
+    @JsonProperty("voucher_id")
+    private Integer voucherId;
 
     public CreateOrderDto(ShoppingCartDomain shoppingCartDomain) {
         this.accountId = shoppingCartDomain.getCustomerId();

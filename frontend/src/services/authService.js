@@ -10,5 +10,5 @@ export const login = async (email, password, role) => {
     role
   });
 
-  return response.data.access_token;
+  return response.data;
 };
