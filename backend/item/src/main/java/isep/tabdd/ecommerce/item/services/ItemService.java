@@ -81,8 +81,9 @@ public class ItemService {
         List<WarehouseProductStock> warehouseProductStocks = warehouseProductStockRepository.getProductsByMinStock();
         List<String> productsId = warehouseProductStocks.stream().map(WarehouseProductStock::getProductId).toList();
 
-        return productRepository.getProductByIdList(productsId).stream()
+        List<MinStockProductDto> result = productRepository.getProductByIdList(productsId).stream()
                 .map(sr -> {
+                    System.out.println("SR: " + sr);
                     MinStockProductDto minStockProductDto = new MinStockProductDto();
                     minStockProductDto.setProductId(sr.getId());
                     minStockProductDto.setProductName(sr.getName());
@@ -102,6 +103,8 @@ public class ItemService {
                     return minStockProductDto;
                 })
                 .toList();
+
+        return result;
     }
 
     // Services

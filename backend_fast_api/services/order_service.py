@@ -77,3 +77,12 @@ async def get_monthly_purchases_volume():
     result = await order_repository.get_monthly_purchases_volume()
 
     return result
+
+
+async def get_top_products_monthly_trends():
+    trends = await order_repository.get_top_products_monthly_trends()
+
+    if not trends:
+        raise ItemNotFoundException("No sales trends found for the past 6 months.")
+
+    return trends

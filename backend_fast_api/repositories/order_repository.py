@@ -1,4 +1,3 @@
-import datetime
 import uuid
 from typing import List, Optional
 
@@ -339,6 +338,57 @@ async def get_monthly_purchases_volume() -> Optional[List[dict]]:
             "product_id": str(uuid.UUID(bytes=row["PRODUCT_ID"])),
             "product_name": row["PRODUCT_NAME"],
             "total_quantity": row["TOTAL_QUANTITY"],
+        })
+
+    return results
+
+
+query_top_products_monthly_trends = """
+    WITH recent_orders AS (
+        SELECT oi.item_id,
+               oi.name AS product_name,
+               TO_CHAR(o.created_at, 'YYYY-MM') AS sale_month,
+               SUM(COALESCE(oi.quantity, 0)) AS total_quantity_sold,
+               SUM(COALESCE(oi.quantity, 0) * oi.unit_sale_price) AS total_sales
+        FROM orders o
+        JOIN order_items oi ON o.id = oi.order_id
+        WHERE o.created_at >= ADD_MONTHS(TRUNC(SYSDATE, 'MM'), -6) -- Past 6 months
+        GROUP BY oi.item_id, oi.name, TO_CHAR(o.created_at, 'YYYY-MM')
+    ),
+    top_products AS (
+        SELECT item_id,
+               product_name,
+               SUM(total_quantity_sold) AS overall_quantity_sold
+        FROM recent_orders
+        GROUP BY item_id, product_name
+        ORDER BY overall_quantity_sold DESC
+        FETCH FIRST 5 ROWS ONLY -- Top 5 products
+    )
+    SELECT rp.sale_month,
+           tp.product_name,
+           rp.total_quantity_sold,
+           rp.total_sales
+    FROM recent_orders rp
+    JOIN top_products tp ON rp.item_id = tp.item_id
+    ORDER BY rp.sale_month, tp.product_name
+"""
+
+
+async def get_top_products_monthly_trends():
+    query_result = await fetch_all_rows(query_top_products_monthly_trends, {})
+
+    if not query_result:
+        return []
+
+    print(query_result)
+
+    results = []
+    for row in query_result:
+        results.append({
+            "sale_month": row["SALE_MONTH"],
+            "product_name": row["PRODUCT_NAME"],
+            "total_quantity_sold": row["TOTAL_QUANTITY_SOLD"],
+            "total_sales": row["TOTAL_SALES"],
         })
 
     return results

@@ -26,3 +26,8 @@ export const getMonthlyPurchasesVolume = async () => {
   );
   return response.data;
 };
+
+export const getMonthlySalesData = async () => {
+  const response = await axios.get(`${CUSTOMER_URL}/orders/top-products-monthly-trends`);
+  return response.data;
+};

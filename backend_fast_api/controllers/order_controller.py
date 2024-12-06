@@ -14,6 +14,12 @@ async def get_volume_purchases():
     return await order_service.get_monthly_purchases_volume()
 
 
+# US17: As CIO, I want to know the monthly sales trends for the 5 best-selling products over the past 6 months.
+@order_router.get("/top-products-monthly-trends", response_model=List)
+async def get_top_products_monthly_trends():
+    return await order_service.get_top_products_monthly_trends()
+
+
 @order_router.get("/{public_id}", response_model=Dict)
 async def get_order(public_id: str):
     return await order_service.get_order(public_id)
