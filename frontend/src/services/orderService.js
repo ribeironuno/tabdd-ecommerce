@@ -12,7 +12,7 @@ export const getCustomerOrders = async (token, page) => {
 };
 
 export const getOrder = async (token, id) => {
-  const response = await axios.get(`${CUSTOMER_URL}/orders/${id}`);
+  const response = await axios.get(`${CUSTOMER_URL}/orders/order/${id}`);
   return response.data;
 };
 
