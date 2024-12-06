@@ -2,6 +2,7 @@ package isep.tabdd.ecommerce.item.controller;
 
 import isep.tabdd.ecommerce.item.domain.item.ProductDomain;
 import isep.tabdd.ecommerce.item.domain.item.ServiceDomain;
+import isep.tabdd.ecommerce.item.domain.item.WarehouseProductStock;
 import isep.tabdd.ecommerce.item.dtos.BestSellingItem;
 import isep.tabdd.ecommerce.item.dtos.MinStockProductDto;
 import isep.tabdd.ecommerce.item.dtos.MostVotedItem;
@@ -68,6 +69,12 @@ public class ItemController {
             @RequestParam(defaultValue = "9") int size) {
         Pageable pageable = PageRequest.of(page, size);
         List<ProductDomain> products = itemService.getProductsByCategory(category, pageable);
+        return new ResponseEntity<>(products, HttpStatus.OK);
+    }
+
+    @GetMapping("/products/stocks")
+    public ResponseEntity<List<WarehouseProductStock>> getProductsStocks() {
+        List<WarehouseProductStock> products = itemService.getProductsStocks();
         return new ResponseEntity<>(products, HttpStatus.OK);
     }
 

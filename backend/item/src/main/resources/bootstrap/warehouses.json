@@ -1,44 +1,162 @@
 [
   {
-    "id": "warehouse-1",
-    "schemaVersion": 1,
-    "code": "WH-001",
-    "name": "Central Warehouse",
-    "address": "123 Main St, Springfield",
+    "id": "243ad646-8db7-4390-bfa7-9e0186241393",
+    "schema_version": 1,
+    "code": "jvq",
+    "name": "Warehouse Elizabeth Buckley",
     "location": {
-      "country": "IL",
-      "city": "Springfield",
-      "street": "123 Main St",
-      "postalCode": "62701"
+      "country": "Svalbard & Jan Mayen Islands",
+      "city": "New Donald",
+      "street": "992 Arellano Pike Apt. 312",
+      "postal_code": "50622"
     },
-    "capacity": 10000
+    "capacity": 7561,
+    "stock": 54,
+    "live_stock": 54,
+    "min_stock": 58
   },
   {
-    "id": "warehouse-2",
-    "schemaVersion": 1,
-    "code": "WH-002",
-    "name": "East Warehouse",
-    "address": "456 Elm St, Springfield",
+    "id": "4897bc0a-58a5-450e-b39a-13d089650c5b",
+    "schema_version": 1,
+    "code": "oRv",
+    "name": "Warehouse Mrs. Veronica Smith",
     "location": {
-      "country": "IL",
-      "city": "Springfield",
-      "street": "456 Elm St",
-      "postalCode": "62702"
+      "country": "Wallis and Futuna",
+      "city": "Marksfort",
+      "street": "900 Jamie Parkway",
+      "postal_code": "96812"
     },
-    "capacity": 5000
+    "capacity": 6370,
+    "stock": 67,
+    "live_stock": 67,
+    "min_stock": 51
   },
   {
-    "id": "warehouse-3",
-    "schemaVersion": 1,
-    "code": "WH-003",
-    "name": "West Warehouse",
-    "address": "789 Oak St, Springfield",
+    "id": "8b0c9ec4-dd28-46cf-a4a6-92db2c6604c2",
+    "schema_version": 1,
+    "code": "XTC",
+    "name": "Warehouse Craig Brooks",
     "location": {
-      "country": "IL",
-      "city": "Springfield",
-      "street": "789 Oak St",
-      "postalCode": "62703"
+      "country": "United Kingdom",
+      "city": "New Marcus",
+      "street": "998 Harrison Plain",
+      "postal_code": "10855"
     },
-    "capacity": 7000
+    "capacity": 7574,
+    "stock": 79,
+    "live_stock": 79,
+    "min_stock": 55
+  },
+  {
+    "id": "f6101cac-5cdb-4d9c-89f8-cfd5b5ee0756",
+    "schema_version": 1,
+    "code": "jzR",
+    "name": "Warehouse Mrs. Stephanie Carpenter",
+    "location": {
+      "country": "Saudi Arabia",
+      "city": "Laraburgh",
+      "street": "036 Lopez Hollow Apt. 823",
+      "postal_code": "84855"
+    },
+    "capacity": 7555,
+    "stock": 66,
+    "live_stock": 66,
+    "min_stock": 59
+  },
+  {
+    "id": "1480d0dc-ee58-4ec0-86f9-3f0c702dc061",
+    "schema_version": 1,
+    "code": "Azv",
+    "name": "Warehouse Melissa Sandoval",
+    "location": {
+      "country": "United States Virgin Islands",
+      "city": "New Henry",
+      "street": "2958 David Plains Suite 872",
+      "postal_code": "20644"
+    },
+    "capacity": 6613,
+    "stock": 66,
+    "live_stock": 66,
+    "min_stock": 57
+  },
+  {
+    "id": "6e02689e-2c40-4719-8e69-ec3131d46f9d",
+    "schema_version": 1,
+    "code": "Lxq",
+    "name": "Warehouse Maria Tate",
+    "location": {
+      "country": "Moldova",
+      "city": "Christophershire",
+      "street": "08936 Lowe Motorway Suite 919",
+      "postal_code": "17552"
+    },
+    "capacity": 8626,
+    "stock": 89,
+    "live_stock": 89,
+    "min_stock": 52
+  },
+  {
+    "id": "d5a4f367-8839-4fb5-8842-ff760f5c8cd4",
+    "schema_version": 1,
+    "code": "Eae",
+    "name": "Warehouse Felicia Jackson",
+    "location": {
+      "country": "Falkland Islands (Malvinas)",
+      "city": "West Benjaminhaven",
+      "street": "865 Henry Place",
+      "postal_code": "34260"
+    },
+    "capacity": 8731,
+    "stock": 71,
+    "live_stock": 71,
+    "min_stock": 58
+  },
+  {
+    "id": "e87ed23e-e3fd-4224-b145-bbb4cdd5ff55",
+    "schema_version": 1,
+    "code": "xUp",
+    "name": "Warehouse Dr. Thomas Wright",
+    "location": {
+      "country": "Cambodia",
+      "city": "North Ashleychester",
+      "street": "7996 Christopher Crossroad",
+      "postal_code": "31174"
+    },
+    "capacity": 6717,
+    "stock": 61,
+    "live_stock": 61,
+    "min_stock": 54
+  },
+  {
+    "id": "cda88190-9fd4-4e7f-9281-f278c49f37f9",
+    "schema_version": 1,
+    "code": "GJo",
+    "name": "Warehouse Paige Washington",
+    "location": {
+      "country": "Greece",
+      "city": "Stephanieton",
+      "street": "263 Anthony Unions Suite 325",
+      "postal_code": "29495"
+    },
+    "capacity": 9346,
+    "stock": 59,
+    "live_stock": 59,
+    "min_stock": 54
+  },
+  {
+    "id": "3ecda9e0-ea9d-432a-9bf4-ce7008ca8293",
+    "schema_version": 1,
+    "code": "oHr",
+    "name": "Warehouse Taylor Le",
+    "location": {
+      "country": "Guam",
+      "city": "Kellyshire",
+      "street": "80017 Julie Drives",
+      "postal_code": "52219"
+    },
+    "capacity": 7796,
+    "stock": 81,
+    "live_stock": 81,
+    "min_stock": 46
   }
 ]

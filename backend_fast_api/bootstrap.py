@@ -62,18 +62,20 @@ async def orders():
         print(order)
         await order_repository.create(order, customer['id'], voucher_id)
 
+
 async def stocks():
     with open(path + 'products.json', 'r') as file:
         data = json.load(file)
 
     for product in data:
         for warehouse in product['warehouses']:
-            stock = {'product_id': uuid.UUID(product['id']).bytes, 'warehouse_id': uuid.UUID(warehouse['id']).bytes,
+            stock = {'product_id': uuid.UUID(product['id']).bytes, 'warehouse_code': uuid.UUID(warehouse['id']).bytes,
                      'live_stock': warehouse['live_stock'], 'stock': warehouse['stock'],
                      'min_stock': warehouse['min_stock']}
 
             print(stock)
             await stock_repository.create(stock)
+
 
 async def bootstrap():
     await back_office_users()
