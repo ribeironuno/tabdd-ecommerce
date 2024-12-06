@@ -14,6 +14,7 @@ import Cart from "./pages/frontoffice/cart/Cart";
 import {AuthProvider, useAuth} from "./AuthContext";
 import ProtectedRoute from "./pages/auth/ProtectedRoute";
 import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
 import {FaInfoCircle} from "react-icons/fa";
 import HomeWarehouse from "./pages/backoffice/warehouse/HomeWarehouse";
 import HomeDeliveryOrder from "./pages/backoffice/HomeDeliveryOrder";
@@ -155,7 +156,7 @@ const AppContent = () => {
   const location = useLocation();
   const { loading, token } = useAuth();
   const isBackOffice = location.pathname.startsWith("/backoffice");
-  const hideNavbarAndFooterRoutes = ["/login"];
+  const hideNavbarAndFooterRoutes = ["/login", "/register"];
 
     if (loading) {
         return <div>Loading...</div>;
@@ -189,6 +190,7 @@ const AppContent = () => {
           <Route path="/orders/:id" element={<Order />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register/>}/>
           <Route
             path="/backoffice/*"
             element={
