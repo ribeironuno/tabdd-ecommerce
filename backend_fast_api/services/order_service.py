@@ -17,11 +17,12 @@ async def get_order(public_id: str):
     return order
 
 
-async def get_customer_orders(account_id: str, page: int):
-    orders = await order_repository.get_by_account_id(account_id, page, page_size, page_amount)
+async def get_customer_orders(customer_id: int, page: int):
+    print("hello")
+    orders = await order_repository.get_by_customer_id(customer_id, page)
 
     if orders is None:
-        raise ItemNotFoundException(account_id)
+        raise ItemNotFoundException("")
 
     return _paginate(orders)
 
@@ -42,7 +43,7 @@ async def get_orders(
         purchase_end_date = datetime.datetime.strptime(purchase_end_date, "%d-%m-%Y").date()
 
 
-    orders = await order_repository.get_all(page, page_size, page_amount, purchase_start_date, purchase_end_date,
+    orders = await order_repository.get_all(page, purchase_start_date, purchase_end_date,
                                             prep_time_comparison_op, prep_time_comparison_val, prep_time_comparison_unit,
                                             del_time_comparison_op, del_time_comparison_val, del_time_comparison_unit)
 
@@ -57,7 +58,7 @@ def _paginate(orders: List):
     index = 0
 
     while index < len(orders):
-        if len(orders) - (index + 1) <= page_size:
+        if len(orders) - index <= page_size:
             slices.append(orders[index:])
             break
 

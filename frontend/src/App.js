@@ -151,8 +151,7 @@ const Footer = () => {
 // Main Content Component
 const AppContent = () => {
   const location = useLocation();
-  const { loading } = useAuth();
-
+  const { loading, token } = useAuth();
   const isBackOffice = location.pathname.startsWith("/backoffice");
   const hideNavbarAndFooterRoutes = ["/login"];
 
@@ -179,6 +178,7 @@ const AppContent = () => {
                 }
                 title={"My Orders"}
                 navigatePath={"/orders/"}
+                backoffice={false}
               />
             }
           />
@@ -190,21 +190,13 @@ const AppContent = () => {
           <Route
             path="/backoffice/*"
             element={
-              <ProtectedRoute
-                roles={["backoffice"]}
-                element={
-                  <Routes>
-                    <Route path="warehouse" element={<HomeWarehouse />} />
-                    <Route
-                      path="deliveryorder"
-                      element={<HomeDeliveryOrder />}
-                    />
-                    <Route path="deliveryorder/:id" element={<Order />} />
-                    <Route path="manager" element={<HomeManager />} />
-                    <Route path="cio" element={<HomeCIO />} />
-                  </Routes>
-                }
-              />
+              <Routes>
+                <Route path="warehouse" element={<HomeWarehouse />} />
+                <Route path="deliveryorder" element={<HomeDeliveryOrder />} />
+                <Route path="deliveryorder/:id" element={<Order />} />
+                <Route path="manager" element={<HomeManager />} />
+                <Route path="cio" element={<HomeCIO />} />
+              </Routes>
             }
           />
         </Routes>

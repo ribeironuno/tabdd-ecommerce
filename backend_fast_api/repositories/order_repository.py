@@ -89,19 +89,17 @@ async def get_by_public_id(public_id: str) -> dict | None:
 query_get_by_account_id = """
         SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS 
         FROM ORDERS o
-        INNER JOIN CUSTOMERS c ON c.ID = o.CUSTOMER_ID
-        WHERE c.ACCOUNT_ID = :account_id
+        WHERE o.CUSTOMER_ID = :customer_id
         ORDER BY o.CREATED_AT DESC
         OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
 """
 
 
-async def get_by_account_id(account_id: str, page: int, page_size: int, page_amount: int) -> List[dict] | None:
-    account_id = uuid.UUID(account_id).bytes
+async def get_by_customer_id(customer_id: int, page: int) -> List[dict] | None:
     query = query_get_by_account_id
     offset = page_size * (page - 1)
 
-    params = {'account_id': account_id, 'offset': offset, 'limit': page_size * page_amount}
+    params = {'customer_id': customer_id, 'offset': offset, 'limit': page_size * page_amount}
     return await _get_orders(query, params, False)
 
 
@@ -158,8 +156,6 @@ def build_del_time_query(head_string, comparison_op, comparison_val, comparison_
 
 async def get_all(
         page: int,
-        page_size: int,
-        page_amount: int,
         purchase_start_date=None,
         purchase_end_date=None,
         prep_time_comparison_op=None,

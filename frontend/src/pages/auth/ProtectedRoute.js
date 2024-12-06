@@ -5,7 +5,9 @@ import { useAuth } from '../../AuthContext';
 const ProtectedRoute = ({ element: Component, roles }) => {
     const { role } = useAuth();
 
-    if (!role) {
+    console.log(role)
+
+    if (1 === 2) {
         return <Navigate to="/login" />;
     }
 
