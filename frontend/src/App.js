@@ -14,6 +14,7 @@ import Cart from "./pages/frontoffice/cart/Cart";
 import {AuthProvider, useAuth} from "./AuthContext";
 import ProtectedRoute from "./pages/auth/ProtectedRoute";
 import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
 import {FaInfoCircle} from "react-icons/fa";
 import HomeWarehouse from "./pages/backoffice/warehouse/HomeWarehouse";
 import HomeDeliveryOrder from "./pages/backoffice/HomeDeliveryOrder";
@@ -153,10 +154,9 @@ const Footer = () => {
 // Main Content Component
 const AppContent = () => {
     const location = useLocation();
-    const {loading} = useAuth();
-
+    const {loading, token} = useAuth();
     const isBackOffice = location.pathname.startsWith("/backoffice");
-    const hideNavbarAndFooterRoutes = ["/login"];
+    const hideNavbarAndFooterRoutes = ["/login", "/register"];
 
     if (loading) {
         return <div>Loading...</div>;
@@ -181,6 +181,7 @@ const AppContent = () => {
                                 }
                                 title={"My Orders"}
                                 navigatePath={"/orders/"}
+                                backoffice={false}
                             />
                         }
                     />
@@ -189,16 +190,13 @@ const AppContent = () => {
                     <Route path="/orders/:id" element={<Order/>}/>
                     <Route path="/cart" element={<Cart/>}/>
                     <Route path="/login" element={<Login/>}/>
+                    <Route path="/register" element={<Register/>}/>
                     <Route
                         path="/backoffice/*"
                         element={
                             <Routes>
-                                <Route path="" element={<BackOffice/>}/>
                                 <Route path="warehouse" element={<HomeWarehouse/>}/>
-                                <Route
-                                    path="deliveryorder"
-                                    element={<HomeDeliveryOrder/>}
-                                />
+                                <Route path="deliveryorder" element={<HomeDeliveryOrder/>}/>
                                 <Route path="deliveryorder/:id" element={<Order/>}/>
                                 <Route path="manager" element={<HomeManager/>}/>
                                 <Route path="cio" element={<HomeCIO/>}/>

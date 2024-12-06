@@ -60,7 +60,7 @@ def _gen_order_logs(date_lb: datetime):
         while transit_log_counter < num_of_transit_logs:
             transit_log_counter += 1
 
-            if transit_log_counter == num_of_transit_logs - 1:
+            if transit_log_counter == num_of_transit_logs:
                 order_status = 5
             else:
                 order_status = 4

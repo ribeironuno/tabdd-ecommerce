@@ -15,10 +15,14 @@ auth_router = APIRouter()
 async def login(login_data: LoginDto):
     token = await auth_service.authenticate(login_data)
     user = await customer_repository.get_by_email(login_data.email)
+    if not user:
+        user = {"account_id": "N/A"}
     return JSONResponse(content={"access_token": token, "token_type": "bearer", "user_id": user['account_id']})
 
 
-@auth_router.post("/register")
+@auth_router.post("/register", response_model=Dict)
 async def register(register_data: RegisterCustomerDto):
     await auth_service.register_customer(register_data)
-    return JSONResponse(status_code=200, content={})
+    token = await auth_service.authenticate(
+        LoginDto(email=register_data.email, password=register_data.password, role="customer"))
+    return JSONResponse(content={"access_token": token, "token_type": "bearer"})

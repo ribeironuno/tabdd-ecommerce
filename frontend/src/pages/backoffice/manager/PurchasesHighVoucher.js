@@ -95,7 +95,7 @@ const Dashboard = () => {
             {/* Purchased Items */}
             <section className="my-6 bg-white p-4 rounded-md shadow-md">
                 <h2 className="text-lg mb-4 font-semibold text-gray-800">Products Purchased</h2>
-                {purchasedItems.length > 0 ? (
+                {purchasedItems ? (
                     <>
                         <table className="table-auto w-full text-left border-collapse border border-gray-300">
                             <thead>
@@ -107,23 +107,29 @@ const Dashboard = () => {
                             </tr>
                             </thead>
                             <tbody>
-                            {purchasedItems.map(item => (
-                                <tr key={item.item_id} className="border-b border-gray-200">
-                                    <td className="px-4 py-2">{item.item_id}</td>
-                                    <td className="px-4 py-2">{item.item_name}</td>
-                                    <td className="px-4 py-2">{item.item_count}</td>
-                                    <td className="px-4 py-2">
-                                        <a
-                                            href={`/products/${item.item_id}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-blue-500 hover:underline"
-                                        >
-                                            View Product
-                                        </a>
-                                    </td>
+                            {purchasedItems.length === 0 ? (
+                                <tr>
+                                    <td colSpan="4" className="text-center py-4">Não existem resultados</td>
                                 </tr>
-                            ))}
+                            ) : (
+                                purchasedItems.map(item => (
+                                    <tr key={item.item_id} className="border-b border-gray-200">
+                                        <td className="px-4 py-2">{item.item_id}</td>
+                                        <td className="px-4 py-2">{item.item_name}</td>
+                                        <td className="px-4 py-2">{item.item_count}</td>
+                                        <td className="px-4 py-2">
+                                            <a
+                                                href={`/products/${item.item_id}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-blue-500 hover:underline"
+                                            >
+                                                View Product
+                                            </a>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
                             </tbody>
                         </table>
 
@@ -132,13 +138,22 @@ const Dashboard = () => {
                             <button
                                 onClick={() => setCurrentPage(prev => Math.max(prev - 1, 0))}
                                 disabled={currentPage === 0}
-                                className="px-4 py-2 mx-2 bg-gray-300 rounded-md hover:bg-gray-400 disabled:opacity-50"
+                                className={`px-4 py-2 mx-2 rounded-md 
+            ${currentPage === 0
+                                    ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                                    : 'bg-blue-500 text-white hover:bg-blue-600'
+                                }`}
                             >
                                 Previous
                             </button>
                             <button
                                 onClick={() => setCurrentPage(prev => prev + 1)}
-                                className="px-4 py-2 bg-gray-300 rounded-md hover:bg-gray-400"
+                                disabled={purchasedItems.length === 0}
+                                className={`px-4 py-2 rounded-md 
+            ${purchasedItems.length === 0
+                                    ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                                    : 'bg-blue-500 text-white hover:bg-blue-600'
+                                }`}
                             >
                                 Next
                             </button>

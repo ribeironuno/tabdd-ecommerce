@@ -17,10 +17,16 @@ spring:
       password: ${MONGO_PASSWORD}
       authentication-database: admin
   datasource:
+#    url: jdbc:oracle:thin:@//localhost:1521/XEPDB1
+#    username: admin
+#    password: mypassword
+#    driver-class-name: oracle.jdbc.driver.OracleDriver
+
     url: jdbc:oracle:thin:@//vsgate-s1.dei.isep.ipp.pt:10983/XEPDB1
     username: admin
     password: admin
     driver-class-name: oracle.jdbc.driver.OracleDriver
+
   jpa:
     show-sql: true
     hibernate:

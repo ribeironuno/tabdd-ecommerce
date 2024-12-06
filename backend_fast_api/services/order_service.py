@@ -20,8 +20,8 @@ async def get_order(public_id: str):
     return order
 
 
-async def get_customer_orders(account_id: str, page: int):
-    orders = await order_repository.get_by_account_id(account_id, page, page_size, page_amount)
+async def get_customer_orders(customer_id: int, page: int):
+    orders = await order_repository.get_by_customer_id(customer_id, page)
 
     if orders is None:
         raise NotFoundException(account_id)
@@ -44,9 +44,9 @@ async def get_orders(
         purchase_start_date = datetime.datetime.strptime(purchase_start_date, "%d-%m-%Y").date()
         purchase_end_date = datetime.datetime.strptime(purchase_end_date, "%d-%m-%Y").date()
 
-    orders = await order_repository.get_all(page, page_size, page_amount, purchase_start_date, purchase_end_date,
-                                            prep_time_comparison_op, prep_time_comparison_val,
-                                            prep_time_comparison_unit,
+
+    orders = await order_repository.get_all(page, purchase_start_date, purchase_end_date,
+                                            prep_time_comparison_op, prep_time_comparison_val, prep_time_comparison_unit,
                                             del_time_comparison_op, del_time_comparison_val, del_time_comparison_unit)
 
     if orders is None:
@@ -60,7 +60,7 @@ def _paginate(orders: List):
     index = 0
 
     while index < len(orders):
-        if len(orders) - (index + 1) <= page_size:
+        if len(orders) - index <= page_size:
             slices.append(orders[index:])
             break
 
@@ -80,6 +80,15 @@ async def get_monthly_purchases_volume():
     result = await order_repository.get_monthly_purchases_volume()
 
     return result
+
+
+async def get_top_products_monthly_trends():
+    trends = await order_repository.get_top_products_monthly_trends()
+
+    if not trends:
+        raise ItemNotFoundException("No sales trends found for the past 6 months.")
+
+    return trends
 
 
 async def validate_voucher(voucher_id: int, costumer_id: str):

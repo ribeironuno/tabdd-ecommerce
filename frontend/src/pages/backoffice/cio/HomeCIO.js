@@ -2,7 +2,8 @@ import React, {useState} from 'react';
 import AnalyticsPart from "./VisitsAnalytics";
 import VisitorLocation from "./VisitorLocation";
 import TopPages from "./TopPages";
-import ProductsStocks from "./ProductsStocks";
+import MonthlySalesOverview from "./MonthlySalesOverview";
+import ProductStockOverview from "./ProductStockOverview";
 
 const HomeCIO = () => {
     const [selectedTab, setSelectedTab] = useState(0);
@@ -11,7 +12,8 @@ const HomeCIO = () => {
         {id: 0, title: "Analytics", content: <AnalyticsPart/>},
         {id: 1, title: "Location", content: <VisitorLocation/>},
         {id: 2, title: "Top Pages",  content: <TopPages/>},
-        {id: 4, title: "Product's Stocks",  content: <ProductsStocks/>},
+        {id: 3, title: "Product's Stocks",  content: <ProductStockOverview/>},
+        {id: 4, title: "Best-Selling Products Monthly Sales",  content: <MonthlySalesOverview/>},
     ];
 
     return (

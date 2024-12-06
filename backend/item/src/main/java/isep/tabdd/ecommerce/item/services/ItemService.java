@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -75,6 +76,29 @@ public class ItemService {
     public List<ProductDomain> getProductsByCategory(String category, Pageable pageable) {
         String formattedCategory = category.toLowerCase();
         return productRepository.getProductsByCategory(formattedCategory, pageable);
+    }
+
+    public List<WarehouseProductStock> getProductsStocks() {
+
+        return warehouseProductStockRepository.getProductsStock().stream().map(wps -> {
+            WarehouseProductStock stock = new WarehouseProductStock();
+            stock.setProductId(formatUuid(wps.getProductId()));
+            stock.setWarehouseCode(wps.getWarehouseCode());
+            stock.setStock(wps.getStock());
+            stock.setLiveStock(wps.getLiveStock());
+            stock.setMinStock(wps.getMinStock());
+            return stock;
+        }).toList();
+    }
+
+    private String formatUuid(String uuidWithoutDashes) {
+        uuidWithoutDashes = uuidWithoutDashes.toLowerCase();
+
+        return uuidWithoutDashes.substring(0, 8) + "-" +
+                uuidWithoutDashes.substring(8, 12) + "-" +
+                uuidWithoutDashes.substring(12, 16) + "-" +
+                uuidWithoutDashes.substring(16, 20) + "-" +
+                uuidWithoutDashes.substring(20);
     }
 
     public List<MinStockProductDto> getProductsByMinStock() {

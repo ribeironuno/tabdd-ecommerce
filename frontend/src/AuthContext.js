@@ -11,8 +11,11 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     try {
       const storedToken = JSON.parse(localStorage.getItem("token"));
-      if (storedToken) {
+      console.log(storedToken)
+      const storedRole = JSON.parse(localStorage.getItem("role"));
+      if (storedToken && storedRole) {
         setToken(storedToken);
+        setRole(storedRole);
       }
     } catch (err) {
       console.log(err);
@@ -23,6 +26,7 @@ export const AuthProvider = ({ children }) => {
     setToken(token);
     setRole(role);
     localStorage.setItem("token", JSON.stringify(token));
+    localStorage.setItem("role", JSON.stringify(role));
   };
 
   const logout = () => {

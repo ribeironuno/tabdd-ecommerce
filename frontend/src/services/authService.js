@@ -7,8 +7,13 @@ export const login = async (email, password, role) => {
   const response = await axios.post(`${CUSTOMER_URL}/auth/login`, {
     email,
     password,
-    role
+    role,
   });
 
   return response.data;
+};
+
+export const register = async (data) => {
+  const response = await axios.post(`${CUSTOMER_URL}/auth/register`, data);
+  return response.data.access_token;
 };
