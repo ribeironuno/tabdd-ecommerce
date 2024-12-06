@@ -152,11 +152,10 @@ const Footer = () => {
 
 // Main Content Component
 const AppContent = () => {
-    const location = useLocation();
-    const {loading} = useAuth();
-
-    const isBackOffice = location.pathname.startsWith("/backoffice");
-    const hideNavbarAndFooterRoutes = ["/login"];
+  const location = useLocation();
+  const { loading, token } = useAuth();
+  const isBackOffice = location.pathname.startsWith("/backoffice");
+  const hideNavbarAndFooterRoutes = ["/login"];
 
     if (loading) {
         return <div>Loading...</div>;
@@ -167,51 +166,43 @@ const AppContent = () => {
             {!hideNavbarAndFooterRoutes.includes(location.pathname) &&
                 (isBackOffice ? <BackOfficeNavbar/> : <Navbar/>)}
 
-            <main className="flex-grow container mx-auto">
-                <Routes>
-                    <Route path="/" element={<Home/>}/>
-                    <Route path="/products" element={<Products/>}/>
-                    <Route path="/services" element={<Services/>}/>
-                    <Route
-                        path="/orders"
-                        element={
-                            <Orders
-                                getOrders={async (token, page) =>
-                                    getCustomerOrders(token, page)
-                                }
-                                title={"My Orders"}
-                                navigatePath={"/orders/"}
-                            />
-                        }
-                    />
-                    <Route path="/products/:id" element={<ProductDetails/>}/>
-                    <Route path="/services/:id" element={<ServiceDetails/>}/>
-                    <Route path="/orders/:id" element={<Order/>}/>
-                    <Route path="/cart" element={<Cart/>}/>
-                    <Route path="/login" element={<Login/>}/>
-                    <Route
-                        path="/backoffice/*"
-                        element={
-                            <ProtectedRoute
-                                roles={["backoffice"]}
-                                element={
-                                    <Routes>
-                                        <Route path="" element={<BackOffice />} />
-                                        <Route path="warehouse" element={<HomeWarehouse/>}/>
-                                        <Route
-                                            path="deliveryorder"
-                                            element={<HomeDeliveryOrder/>}
-                                        />
-                                        <Route path="deliveryorder/:id" element={<Order/>}/>
-                                        <Route path="manager" element={<HomeManager/>}/>
-                                        <Route path="cio" element={<HomeCIO/>}/>
-                                    </Routes>
-                                }
-                            />
-                        }
-                    />
-                </Routes>
-            </main>
+      <main className="flex-grow container mx-auto">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/services" element={<Services />} />
+          <Route
+            path="/orders"
+            element={
+              <Orders
+                getOrders={async (token, page) =>
+                  getCustomerOrders(token, page)
+                }
+                title={"My Orders"}
+                navigatePath={"/orders/"}
+                backoffice={false}
+              />
+            }
+          />
+          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/services/:id" element={<ServiceDetails />} />
+          <Route path="/orders/:id" element={<Order />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/login" element={<Login />} />
+          <Route
+            path="/backoffice/*"
+            element={
+              <Routes>
+                <Route path="warehouse" element={<HomeWarehouse />} />
+                <Route path="deliveryorder" element={<HomeDeliveryOrder />} />
+                <Route path="deliveryorder/:id" element={<Order />} />
+                <Route path="manager" element={<HomeManager />} />
+                <Route path="cio" element={<HomeCIO />} />
+              </Routes>
+            }
+          />
+        </Routes>
+      </main>
 
             {!hideNavbarAndFooterRoutes.includes(location.pathname) && <Footer/>}
         </div>

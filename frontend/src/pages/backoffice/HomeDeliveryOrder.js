@@ -3,28 +3,19 @@ import Orders from "../frontoffice/orders/Orders";
 import { getOrders } from "../../services/orderService";
 
 const HomeDeliveryOrder = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [filterValue, setFilterValue] = useState("");
   const [purchaseStartDate, setPurchaseStartDate] = useState("");
   const [purchaseEndDate, setPurchaseEndDate] = useState("");
   const [preparationTimeFilter, setPreparationTimeFilter] = useState({
-    comparison: "less than",
+    comparison: "lower",
     value: 0,
-    unit: "hours",
+    unit: "h",
   });
   const [deliveryTimeFilter, setDeliveryTimeFilter] = useState({
-    comparison: "less than",
+    comparison: "lower",
     value: 0,
-    unit: "hours",
+    unit: "h",
   });
-
-  const handleSearchChange = (event) => {
-    setSearchQuery(event.target.value);
-  };
-
-  const handleFilterChange = (event) => {
-    setFilterValue(event.target.value);
-  };
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const handleStartDateChange = (event) => {
     setPurchaseStartDate(event.target.value);
@@ -48,30 +39,13 @@ const HomeDeliveryOrder = () => {
     }
   };
 
+  const applyFilters = () => {
+    setRefreshKey((prevKey) => prevKey + 1); // Update key to trigger Orders refresh
+  };
+
   return (
     <div className="flex flex-col items-center mt-12">
       <div className="flex flex-col space-y-2">
-        {/* Search Input */}
-        <input
-          type="text"
-          placeholder="Search orders..."
-          value={searchQuery}
-          onChange={handleSearchChange}
-          className="px-4 py-2 border border-gray-300 rounded-md w-64"
-        />
-
-        {/* Select Filter */}
-        <select
-          value={filterValue}
-          onChange={handleFilterChange}
-          className="px-4 py-2 border border-gray-300 rounded-md w-40"
-        >
-          <option value="">All</option>
-          <option value="pending">Pending</option>
-          <option value="completed">Completed</option>
-          <option value="cancelled">Cancelled</option>
-        </select>
-
         {/* Date Range Filter */}
         <div className="flex space-x-4 items-center">
           <span className="font-light">Purchased From</span>
@@ -105,8 +79,8 @@ const HomeDeliveryOrder = () => {
             }
             className="px-4 py-2 border border-gray-300 rounded-md w-40"
           >
-            <option value="less than">Less than</option>
-            <option value="more than">More than</option>
+            <option value="lower">Less than</option>
+            <option value="higher">More than</option>
           </select>
 
           <input
@@ -130,8 +104,8 @@ const HomeDeliveryOrder = () => {
             }
             className="px-4 py-2 border border-gray-300 rounded-md w-40"
           >
-            <option value="hours">Hours</option>
-            <option value="days">Days</option>
+            <option value="h">Hours</option>
+            <option value="d">Days</option>
           </select>
         </div>
 
@@ -146,8 +120,8 @@ const HomeDeliveryOrder = () => {
             }
             className="px-4 py-2 border border-gray-300 rounded-md w-40"
           >
-            <option value="less than">Less than</option>
-            <option value="more than">More than</option>
+            <option value="lower">Less than</option>
+            <option value="higher">More than</option>
           </select>
 
           <input
@@ -171,21 +145,39 @@ const HomeDeliveryOrder = () => {
             }
             className="px-4 py-2 border border-gray-300 rounded-md w-40"
           >
-            <option value="hours">Hours</option>
-            <option value="days">Days</option>
+            <option value="h">Hours</option>
+            <option value="d">Days</option>
           </select>
         </div>
 
         {/* Apply Filters Button */}
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+        <button
+          onClick={applyFilters}
+          className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+        >
           Apply Filters
         </button>
       </div>
 
       <Orders
+        key={refreshKey}
         title={"Orders"}
-        getOrders={async (token, page) => getOrders(token, page)}
+        getOrders={async (token, page) =>
+          getOrders(
+            token,
+            page,
+            purchaseStartDate.split("-").reverse().join("-"),
+            purchaseEndDate.split("-").reverse().join("-"),
+            preparationTimeFilter.comparison,
+            preparationTimeFilter.value,
+            preparationTimeFilter.unit,
+            deliveryTimeFilter.comparison,
+            deliveryTimeFilter.value,
+            deliveryTimeFilter.unit
+          )
+        }
         navigatePath={"/backoffice/deliveryorder/"}
+        backoffice={true}
       />
     </div>
   );

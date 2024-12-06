@@ -22,9 +22,10 @@ def get_auth(token: str):
     )
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        username: str = payload.get("sub")
-        if username is None:
+
+        customer_id: str = payload.get("id")
+        if customer_id is None:
             raise credentials_exception
-        return username
+        return customer_id
     except JWTError:
         raise credentials_exception
