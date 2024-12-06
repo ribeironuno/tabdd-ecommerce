@@ -1,10 +1,16 @@
 from typing import Dict, List
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Header
 
+from auth_utils import get_auth
 from services import order_service
 
 order_router = APIRouter()
+
+comparison_dict = {
+    "lower": "<",
+    "higher": ">",
+}
 
 
 # US15: As Manager, I want information about the monthly purchases volume for products stored in warehouses where
@@ -20,14 +26,14 @@ async def get_top_products_monthly_trends():
     return await order_service.get_top_products_monthly_trends()
 
 
-@order_router.get("/{public_id}", response_model=Dict)
+@order_router.get("/order/{public_id}", response_model=Dict)
 async def get_order(public_id: str):
     return await order_service.get_order(public_id)
 
 
-@order_router.get("/customer/{account_id}", response_model=List)
-async def get_customer_orders(account_id: str, page: int):
-    return await order_service.get_customer_orders(account_id, page)
+@order_router.get("/customer", response_model=List)
+async def get_customer_orders(page: int, auth: str = Header(...)):
+    return await order_service.get_customer_orders(get_auth(auth), page)
 
 
 @order_router.get("", response_model=List)
@@ -42,5 +48,11 @@ async def get_orders(
         del_time_val=None,
         del_time_unit=None,
 ):
+    if prep_time_op is not None:
+        prep_time_op = comparison_dict[prep_time_op]
+
+    if del_time_op is not None:
+        del_time_op = comparison_dict[del_time_op]
+
     return await order_service.get_orders(page, purchase_start_date, purchase_end_date, prep_time_op, prep_time_val,
                                           prep_time_unit, del_time_op, del_time_val, del_time_unit)

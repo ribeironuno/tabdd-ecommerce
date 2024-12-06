@@ -24,18 +24,18 @@ const formatDate = (dateString) => {
   return new Intl.DateTimeFormat("en-US", options).format(new Date(dateString));
 };
 
-const Orders = ({ getOrders, title, navigatePath }) => {
+const Orders = ({ getOrders, title, navigatePath, backoffice }) => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
   const [maxPage, setMaxPage] = useState(-1);
   const navigate = useNavigate();
 
   useEffect(() => {
-    getOrders("token", currentPage + 1)
+    getOrders("token", currentPage)
       .then((orders) => {
         if (orders.length === 1) {
-          setMaxPage(0);
+          setMaxPage(orders.length);
         }
 
         setOrders(orders);
@@ -49,19 +49,20 @@ const Orders = ({ getOrders, title, navigatePath }) => {
 
   useEffect(() => {
     if (
-      currentPage === 0 ||
-      currentPage + 1 < orders.length - 1 ||
+      currentPage === 1 ||
+      currentPage < orders.length - 1 ||
       maxPage !== -1
     ) {
       return;
     }
 
-    getOrders("token", currentPage + 2)
+    getOrders("token", orders.length + 1)
       .then((fetchedOrders) => {
+        console.log(orders.concat(fetchedOrders));
         setOrders(orders.concat(fetchedOrders));
       })
       .catch((err) => {
-        setMaxPage(currentPage);
+        setMaxPage(orders.length);
       });
   }, [currentPage]);
 
@@ -86,11 +87,20 @@ const Orders = ({ getOrders, title, navigatePath }) => {
                 <th className="px-4 py-2 border">Created At</th>
                 <th className="px-4 py-2 border">Shipping Code</th>
                 <th className="px-4 py-2 border">Total</th>
+                {backoffice && (
+                  <>
+                    <th className="px-4 py-2 border">
+                      {"Preparation Time (h)"}
+                    </th>
+                    <th className="px-4 py-2 border">{"Delivery Time (h)"}</th>
+                  </>
+                )}
+
                 <th className="px-4 py-2 border">Status</th>
               </tr>
             </thead>
             <tbody>
-              {orders[currentPage].map((order) => (
+              {orders[currentPage - 1].map((order) => (
                 <tr
                   key={order.public_id}
                   className="hover:bg-gray-50 cursor-pointer"
@@ -108,6 +118,20 @@ const Orders = ({ getOrders, title, navigatePath }) => {
                   <td className="px-4 py-2 border text-center">
                     ${order.total}
                   </td>
+                  {backoffice && (
+                    <>
+                      <td className="px-4 py-2 border text-center">
+                        {statusMap[order.status].label !== "Suspended"
+                          ? `${order.preparation_time_h}h`
+                          : "-"}
+                      </td>
+                      <td className="px-4 py-2 border text-center">
+                        {statusMap[order.status].label !== "Suspended"
+                          ? `${order.delivery_time_h}h`
+                          : "-"}
+                      </td>
+                    </>
+                  )}
                   <td className="px-4 py-2 border text-center">
                     {statusMap[order.status] ? (
                       <span
@@ -137,14 +161,14 @@ const Orders = ({ getOrders, title, navigatePath }) => {
           <button
             onClick={() => setCurrentPage(currentPage - 1)}
             className={`px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 ${
-              currentPage === 0 ? "opacity-50 cursor-not-allowed" : ""
+              currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
             }`}
-            disabled={currentPage === 0}
+            disabled={currentPage === 1}
           >
             Previous
           </button>
           <span className="text-gray-700">
-            Page <span className="font-semibold">{currentPage + 1}</span>
+            Page <span className="font-semibold">{currentPage}</span>
           </span>
           <button
             onClick={() => setCurrentPage(currentPage + 1)}

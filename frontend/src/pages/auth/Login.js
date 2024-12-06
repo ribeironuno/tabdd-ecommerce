@@ -20,10 +20,14 @@ const Login = () => {
 
     try {
       setLoading(true);
-      const token = await loginRequest(email, password, isBackOffice ? "backoffice" : "customer");
+      const token = await loginRequest(
+        email,
+        password,
+        isBackOffice ? "backoffice" : "customer"
+      );
       setLoading(false);
-      
-      if(isBackOffice) {
+
+      if (isBackOffice) {
         login(token, "backoffice");
         navigate("/backoffice/warehouse");
       } else {
@@ -94,6 +98,14 @@ const Login = () => {
           {error && (
             <p className="text-red-500 text-sm mb-4 text-center">{error}</p>
           )}
+          <div className="flex justify-center">
+            <span
+              className="text-blue-500 cursor-pointer hover:underline text-sm"
+              onClick={() => navigate("/register")}
+            >
+              Not registered yet?
+            </span>
+          </div>
           <button
             type="button"
             onClick={handleLogin}
