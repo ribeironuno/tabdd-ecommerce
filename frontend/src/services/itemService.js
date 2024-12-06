@@ -96,3 +96,8 @@ export const getMostVotedItems = async () => {
         throw error;
     }
 };
+
+export const getProductsStocks = async () => {
+    const response = await axios.get(`${ITEMS_URL}/items/products/stocks`);
+    return response.data;
+};

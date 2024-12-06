@@ -195,7 +195,6 @@ async def get_all(
     query = query.format(purchase_interval_filter=sub_query_1, prep_time_filter=sub_query_2,
                          del_time_filter=sub_query_3)
 
-    print(query)
     return await _get_orders(query, params, True)
 
 
@@ -331,7 +330,6 @@ async def get_monthly_purchases_volume() -> Optional[List[dict]]:
 
     results = []
 
-    print(query_result)
     for row in query_result:
         results.append({
             "purchase_month": row["PURCHASE_MONTH"],
@@ -379,8 +377,6 @@ async def get_top_products_monthly_trends():
 
     if not query_result:
         return []
-
-    print(query_result)
 
     results = []
     for row in query_result:

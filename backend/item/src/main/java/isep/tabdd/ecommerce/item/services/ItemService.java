@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -77,13 +78,35 @@ public class ItemService {
         return productRepository.getProductsByCategory(formattedCategory, pageable);
     }
 
+    public List<WarehouseProductStock> getProductsStocks() {
+
+        return warehouseProductStockRepository.getProductsStock().stream().map(wps -> {
+            WarehouseProductStock stock = new WarehouseProductStock();
+            stock.setProductId(formatUuid(wps.getProductId()));
+            stock.setWarehouseCode(wps.getWarehouseCode());
+            stock.setStock(wps.getStock());
+            stock.setLiveStock(wps.getLiveStock());
+            stock.setMinStock(wps.getMinStock());
+            return stock;
+        }).toList();
+    }
+
+    private String formatUuid(String uuidWithoutDashes) {
+        uuidWithoutDashes = uuidWithoutDashes.toLowerCase();
+
+        return uuidWithoutDashes.substring(0, 8) + "-" +
+                uuidWithoutDashes.substring(8, 12) + "-" +
+                uuidWithoutDashes.substring(12, 16) + "-" +
+                uuidWithoutDashes.substring(16, 20) + "-" +
+                uuidWithoutDashes.substring(20);
+    }
+
     public List<MinStockProductDto> getProductsByMinStock() {
         List<WarehouseProductStock> warehouseProductStocks = warehouseProductStockRepository.getProductsByMinStock();
         List<String> productsId = warehouseProductStocks.stream().map(WarehouseProductStock::getProductId).toList();
 
-        List<MinStockProductDto> result = productRepository.getProductByIdList(productsId).stream()
+        return productRepository.getProductByIdList(productsId).stream()
                 .map(sr -> {
-                    System.out.println("SR: " + sr);
                     MinStockProductDto minStockProductDto = new MinStockProductDto();
                     minStockProductDto.setProductId(sr.getId());
                     minStockProductDto.setProductName(sr.getName());
@@ -103,8 +126,6 @@ public class ItemService {
                     return minStockProductDto;
                 })
                 .toList();
-
-        return result;
     }
 
     // Services
