@@ -146,6 +146,21 @@ The interface for creating a user is presented below:
 
 <h3> &#x1F53D; US9: As Warehouse Manager, I want information about products that have reached their minimum stock level, and which suppliers supply these items. </h3>
 
+This user story revolves around stock management, which is implemented in an SQL table to leverage **ACID properties**. This ensures safety and consistency, particularly for sequential operations, preventing issues with concurrent requests.
+
+The query below retrieves products from the SQL database, where additional data from MongoDB is combined to produce the final output:
+
+```sql
+SELECT 
+    wps.product_id, wps.warehouse_code, wps.live_stock, wps.stock, wps.min_stock
+FROM WarehouseProductStock wps
+WHERE wps.live_stock < wps.min_stock
+```
+
+For visualization, the Warehouse Manager can view the following interface:
+
+![alt text](./images/us9.png)
+
 <h3> &#x1F53D; US10: As Warehouse Manager, I want information about the warehouse aisles where that currently store products with the highest number of purchase orders that received a discount greater than 20%. </h3>
 
 <h3> &#x1F53D; US11: As Delivery Order Manager, I want the system to provide the location of orders on a specific day and time. </h3>
