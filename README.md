@@ -7,17 +7,14 @@
   - [1.2. NoSQL - MongoDB](#12-nosql---mongodb)
     - [1.2.1. Patterns Used](#121-patterns-used)
 - [2. User Stories](#2-user-stories)
-    - [Document Collection](#document-collection)
-    - [MongoDB Document Size Validation](#mongodb-document-size-validation)
-    - [Visualization](#visualization)
-    - [Aggregation query](#aggregation-query)
-    - [Visualization](#visualization-1)
-    - [Collection Document](#collection-document)
-    - [Visualization and query](#visualization-and-query)
 - [3. Indexes and Optimizations Used](#3-indexes-and-optimizations-used)
   - [3.1. MongoDB](#31-mongodb)
+    - [3.1.1. Search products by category](#311-search-products-by-category)
+    - [3.1.2. Search for all reviews of a specific product](#312-search-for-all-reviews-of-a-specific-product)
+    - [3.1.3. Most voted items](#313-most-voted-items)
   - [3.2. Oracle](#32-oracle)
-    - [Get the orders of a specific customer](#get-the-orders-of-a-specific-customer)
+    - [3.2.1. Get the orders of a specific customer](#321-get-the-orders-of-a-specific-customer)
+
 
 ## 1. Domain Model
 
@@ -163,6 +160,8 @@ For visualization, the Warehouse Manager can view the following interface:
 
 <h3> &#x1F53D; US10: As Warehouse Manager, I want information about the warehouse aisles where that currently store products with the highest number of purchase orders that received a discount greater than 20%. </h3>
 
+NOT DONE
+
 <h3> &#x1F53D; US11: As Delivery Order Manager, I want the system to provide the location of orders on a specific day and time. </h3>
 
 <h3> &#x1F53D; US12: As Delivery Order Manager, I want to know the route taken by a particular order. </h3>
@@ -202,7 +201,7 @@ To fulfill this user story, an endpoint was implemented that listens to frontend
 
 The backend processes the data and stores it in MongoDB. MongoDB was chosen due to its capacity of scaling due to the distributed aspect of it where it is very suitable considering that this is an e-commerce application where users can access the application from all over the world. Also, there is the **fault tolerance** aspect that Mongo brings with the distributed aspect. A disadvantage could be the concurrency and some data could be lost, but taking into consideration this is not a sensitive information.
 
-#### Document Collection
+<h4> Document Collection </h4>
 
 The data for each visit is stored in a simple format as shown below:
 
@@ -256,7 +255,7 @@ The design aligns with the `Aggregation Model pattern`, enabling all necessary d
 }
 ```
 
-#### MongoDB Document Size Validation
+<h4> MongoDB Document Size Validation </h4> 
 
 To ensure the document remains under MongoDB’s 16MB size limit, a test script was created to generate and validate the document size. The results confirm the approach is viable by an aggregation call to see the size of document, where it was detected that will all the days filled the size is 0.9MB.
 
@@ -283,7 +282,7 @@ db[“year-visit-metrics”].aggregate([
 
 This approach balances network efficiency with computational load, prioritizing a pre-aggregated format for easy retrieval over lower throughput.
 
-#### Visualization
+<h4> Visualization </h4>
 
 On the frontend, the CIO can toggle between daily and weekly views to display visit metrics. The backend response is pre-aggregated, allowing the frontend to render the data immediately without additional processing. The following visualizations showcase the daily and weekly metrics:
 • Daily View: Displays visits per day.
@@ -319,7 +318,7 @@ For the creation of the a **Geospatial Index** the code is the following:
 db["site-visit-collection"].createIndex({ location: "2d" })
 ```
 
-#### Aggregation query
+<h4> Aggregation query </h4> 
 
 With the index created, it is quicker to aggregate the information and present it to the frontend with the. Below it is possible to verify the aggregation that it groups by the locations and it projects only the necessary information.
 
@@ -337,7 +336,7 @@ With the index created, it is quicker to aggregate the information and present i
 })
 ```
 
-#### Visualization
+<h4> Visualization </h4> 
 
 On the frontend the CIO can verify the location affluence by a bubble chart.
 
@@ -356,7 +355,7 @@ The requests received from the frontend it says what are the action of the user,
 }
 ```
 
-#### Collection Document
+<h4> Collection Document </h4>
 
 These requests are all stored in a collection in which the _id is the name of the page, so they have an index for faster retrieval. The **computed pattern** is also used, in the sense that each request increases the number of times the user performs an action.
 
@@ -369,7 +368,7 @@ These requests are all stored in a collection in which the _id is the name of th
 }
 ```
 
-#### Visualization and query
+<h4> Visualization and query </h4>
 
 The query is straightforward: it uses pagination, allowing the CIO to specify the attribute they want to sort by like pages with the highest number of tabs opened, visits, or help buttons loaded. Pagination is implemented to optimize the search process by avoiding sending all data at once. Additionally, the CIO can switch between different years, as demonstrated in the image below.
 
@@ -379,12 +378,81 @@ The query is straightforward: it uses pagination, allowing the CIO to specify th
 
 ### 3.1. MongoDB
 
-- Search all the products of a specific category.
-- Search for all reviews of a specific product.
+#### 3.1.1. Search products by category
+
+The initial query to fetch products by category was slower due to the lack of an index on the `ancestorCategories` field. MongoDB performed a full collection scan, which increased execution time. So, an index was added to the `ancestorCategories` to improve query efficiency. The index ensures that MongoDB can quickly locate documents where the specified category or its ancestors match the query criteria.
+
+The index is added in the products collection bootstrap:
+
+```java
+mongoTemplate.indexOps("products").ensureIndex(new Index().on("ancestorCategories", Sort.Direction.ASC));
+```
+
+Then, the query is done as follows:
+
+```java
+@Query("{ 'ancestorCategories': ?0 }")
+```
+
+The following image presents the execution plan **without** index optimization. The query performs a full table scan, which is inefficient for large datasets.
+
+![alt text](./images/search_product_by_category_index_01.png)
+
+The following image presents the execution plan **with** the index for optimization. 
+
+![alt text](./images/search_product_by_category_index_02.png)
+
+Before optimization, the query executed in 68 ms. After adding the index, execution time dropped to 9 ms, representing an 86.7% performance improvement.
+
+| Metric         | Without Index | With Index | Improvement |
+| -------------- | ------------- | ---------- | ----------- |
+| Execution Time | 68 ms         | 9 ms       | 86.7%       |
+
+- Without Index: MongoDB performed a `COLLSCAN` (collection scan), iterating through all documents to find matching results. This is inefficient for large collections.
+- With Index: The query used an `IXSCAN` (index scan), directly accessing relevant documents based on the indexed field, greatly reducing the number of documents scanned.
+
+#### 3.1.2. Search for all reviews of a specific product
+
+Initially, the query to fetch all reviews for a specific product was slower due to the absence of an index on the `itemId` field. MongoDB performed a full collection scan, leading to high execution times. To optimize this query, an index was added on the `itemId` field in the reviews collection, allowing MongoDB to quickly locate the relevant reviews.
+
+The index was created during the collection bootstrap as follows:
+
+```java
+mongoTemplate.indexOps("reviews").ensureIndex(new Index().on("itemId", Sort.Direction.ASC));
+```
+
+The query to fetch reviews for a product is defined as:
+
+```java
+@Query("{ 'itemId': ?0 }")
+```
+
+The following image shows the execution plan without index optimization, where a full collection scan (COLLSCAN) is performed:
+
+
+![alt text](./images/search_reviews_by_productId_index_01.png)
+
+The following image shows the execution plan with index optimization, where an index scan (IXSCAN) is utilized:
+
+![alt text](./images/search_reviews_by_productId_index_02.png)
+
+
+Before optimization, the query took 353 ms to execute. After adding the index, execution time dropped to 2 ms, representing an 89.3% performance improvement.
+
+| Metric         | Without Index | With Index | Improvement |
+| -------------- | ------------- | ---------- | ----------- |
+| Execution Time | 353 ms        | 2 ms       | 99.43%      |
+
+- Without Index: MongoDB performed a `COLLSCAN`, iterating through all documents in the collection to find matches. This is inefficient for collections with a large number of reviews.
+- With Index: MongoDB used an `IXSCAN`, directly accessing the documents corresponding to the indexed `itemId`, significantly reducing query execution time.
+
+#### 3.1.3. Most voted items 
+
+TODO
 
 ### 3.2. Oracle
 
-#### Get the orders of a specific customer
+#### 3.2.1. Get the orders of a specific customer
 
 The following query retrieves orders for a specific customer using `OFFSET` and `FETCH NEXT` for pagination purposes. The
 `ORDER BY` clause is crucial to guarantee a specific row order. Without it, the `OFFSET` clause will skip rows in an
