@@ -6,14 +6,16 @@
   - [1.1. SQL - Oracle DB](#11-sql---oracle-db)
   - [1.2. NoSQL - MongoDB](#12-nosql---mongodb)
     - [1.2.1. Patterns Used](#121-patterns-used)
-- [2. User Stories](#2-user-stories)
-- [3. Indexes and Optimizations Used](#3-indexes-and-optimizations-used)
-  - [3.1. MongoDB](#31-mongodb)
-    - [3.1.1. Search products by category](#311-search-products-by-category)
-    - [3.1.2. Search for all reviews of a specific product](#312-search-for-all-reviews-of-a-specific-product)
-    - [3.1.3. Most voted items](#313-most-voted-items)
-  - [3.2. Oracle](#32-oracle)
-    - [3.2.1. Get the orders of a specific customer](#321-get-the-orders-of-a-specific-customer)
+- [2. Architecture](#2-architecture)
+- [3. User Stories](#3-user-stories)
+- [4. Indexes and Optimizations Used](#4-indexes-and-optimizations-used)
+  - [4.1. 3.1 Data generation](#41-31-data-generation)
+  - [4.2. MongoDB](#42-mongodb)
+    - [4.2.1. Search products by category](#421-search-products-by-category)
+    - [4.2.2. Search for all reviews of a specific product](#422-search-for-all-reviews-of-a-specific-product)
+    - [4.2.3. Most voted items](#423-most-voted-items)
+  - [4.3. Oracle](#43-oracle)
+    - [4.3.1. Get the orders of a specific customer](#431-get-the-orders-of-a-specific-customer)
 
 
 ## 1. Domain Model
@@ -110,7 +112,13 @@ This design embeds product data directly within the cart document. By storing re
 The tree pattern is used in the **ancestorCategories** field of the items.  
 This pattern is employed to represent hierarchical relationships between entities, such as general categories and subcategories. The tree pattern allows efficient traversal of hierarchical data.
 
-## 2. User Stories
+## 2. Architecture
+
+The following image presents de adopted system architecture:
+
+![](./images/architecture.png)
+
+## 3. User Stories
 
 <h3> &#x1F53D; US1: As an unregistered user, I want to register in the system. </h3>
 
@@ -453,9 +461,9 @@ The query is straightforward: it uses pagination, allowing the CIO to specify th
 
 ![alt text](./images/us20.png)
 
-## 3. Indexes and Optimizations Used
+## 4. Indexes and Optimizations Used
 
-### 3.1 Data generation
+### 4.1. 3.1 Data generation
 
 
 To evaluate index performance effectively, a substantial amount of data is 
@@ -501,9 +509,9 @@ SERVICES_TO_GEN = 400
 ORDERS_TO_GEN = 40000
 ```
 
-### 3.2. MongoDB
+### 4.2. MongoDB
 
-#### 3.2.1. Search products by category
+#### 4.2.1. Search products by category
 
 The initial query to fetch products by category was slower due to the lack of an index on the `ancestorCategories` field. MongoDB performed a full collection scan, which increased execution time. So, an index was added to the `ancestorCategories` to improve query efficiency. The index ensures that MongoDB can quickly locate documents where the specified category or its ancestors match the query criteria.
 
@@ -536,7 +544,7 @@ Before optimization, the query executed in 68 ms. After adding the index, execut
 - Without Index: MongoDB performed a `COLLSCAN` (collection scan), iterating through all documents to find matching results. This is inefficient for large collections.
 - With Index: The query used an `IXSCAN` (index scan), directly accessing relevant documents based on the indexed field, greatly reducing the number of documents scanned.
 
-#### 3.2.2. Search for all reviews of a specific product
+#### 4.2.2. Search for all reviews of a specific product
 
 Initially, the query to fetch all reviews for a specific product was slower due to the absence of an index on the `itemId` field. MongoDB performed a full collection scan, leading to high execution times. To optimize this query, an index was added on the `itemId` field in the reviews collection, allowing MongoDB to quickly locate the relevant reviews.
 
@@ -571,13 +579,13 @@ Before optimization, the query took 353 ms to execute. After adding the index, e
 - Without Index: MongoDB performed a `COLLSCAN`, iterating through all documents in the collection to find matches. This is inefficient for collections with a large number of reviews.
 - With Index: MongoDB used an `IXSCAN`, directly accessing the documents corresponding to the indexed `itemId`, significantly reducing query execution time.
 
-#### 3.2.3. Most voted items 
+#### 4.2.3. Most voted items 
 
 TODO
 
-### 3.3. Oracle
+### 4.3. Oracle
 
-#### 3.3.1. Get the orders of a specific customer
+#### 4.3.1. Get the orders of a specific customer
 
 The following query retrieves orders for a specific customer using `OFFSET` and `FETCH NEXT` for pagination purposes. The
 `ORDER BY` clause is crucial to guarantee a specific row order. Without it, the `OFFSET` clause will skip rows in an
