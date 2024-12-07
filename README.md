@@ -171,3 +171,62 @@ This pattern is employed to represent hierarchical relationships between entitie
 - Search for all reviews of a specific product.
 
 ### 3.2. Oracle
+
+#### Get the orders of a specific customer
+
+The following query retrieves orders for a specific customer using `OFFSET` and `FETCH NEXT` for pagination purposes. The 
+`ORDER BY` clause is crucial to guarantee a specific row order. Without it, the `OFFSET` clause will skip rows in an 
+arbitrary order, leading to inconsistent results during pagination.
+
+````SQL
+SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS
+FROM ORDERS o
+WHERE o.CUSTOMER_ID = 30003
+ORDER BY o.CREATED_AT DESC
+OFFSET 0 ROWS FETCH NEXT 20 ROWS ONLY
+````
+
+To improve query performance, the following composite index was created:
+
+````SQL
+CREATE INDEX index_orders_costumer_id_created_at
+    ON ORDERS (CUSTOMER_ID, CREATED_AT);
+````
+
+The composite index improves performance because it:
+- _Efficiently Filters Rows_: Quickly retrieves rows where `CUSTOMER_ID = 30003`.
+- _Provides Pre-Sorted Data_: The rows are already ordered by `CREATED_AT` DESC, eliminating the need for an additional 
+sorting step.
+
+If we only created an index on the `CUSTOMER_ID` column, the database would still use the index to filter rows. However, 
+after retrieving the rows, it would need to sort them by `CREATED_AT DESC`, adding extra computational overhead.
+
+The following image presents the execution plan without index optimization. The query performs a full table scan and 
+sorts the data manually, which is inefficient for large datasets.
+
+![](images/oracle_q1_exec_plan_1.png)
+
+The following image presents the execution plan with the composite index for optimization. The composite index allows the 
+query to use an Index Range Scan, retrieving rows in the desired order directly from the index. This eliminates the need 
+for a full table scan and sorting.
+
+![](images/oracle_q1_exec_plan_2.png)
+
+The following tables present the performance results for queries executed with and without the composite index. 
+Significant performance gains are observed when using the composite index, particularly for queries that involve larger 
+datasets. The index optimizes both filtering and sorting, leading to reduced execution times. However, for `CUSTOMER_ID = 
+14000`, where the number of orders is smaller, the performance improvement is less noticeable. This could be attributed to 
+the reduced computational cost of sorting smaller result sets even without the index. Overall, the use of a composite 
+index proves essential for improving query efficiency, especially when handling large datasets.
+
+| where clause        | 1st execution | 2nd execution | 3rd execution | average execution time |
+|---------------------|---------------|---------------|---------------|------------------------|
+| CUSTOMER_ID = 30001 | 340ms         | 236ms         | 223ms         | 266.3ms                |
+| CUSTOMER_ID = 14000 | 138ms         | 108ms         | 364ms         | 203.3ms                |
+| CUSTOMER_ID = 7000  | 277ms         | 296ms         | 300ms         | 291ms                  |
+
+| where clause        | 1st execution | 2nd execution | 3rd execution | average execution time | Difference |
+|---------------------|---------------|---------------|---------------|------------------------|------------|
+| CUSTOMER_ID = 30001 | 279ms         | 156ms         | 221ms         | 218.6ms                | -47.7ms    |
+| CUSTOMER_ID = 14000 | 344ms         | 140ms         | 225ms         | 236.3ms                | +33ms      |
+| CUSTOMER_ID = 7000  | 258ms         | 94ms          | 175ms         | 175.6ms                | -115.4ms   |
