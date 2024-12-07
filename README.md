@@ -257,7 +257,7 @@ On the frontend, the CIO can toggle between daily and weekly views to display vi
 
 <h3> &#x1F53D; US19: As CIO, I want to know, the geographic location of visitors and the most popular pages on the site. </h3>
 
-For this user story, we used the collection responsible for registering a visit to the site. Since we're working with places, we used the `Geospatial index`, which specialises in this type of search and it is more fast for the query. Bellow it is possible to observe how the collection must be saved.
+For this user story, we utilized the collection responsible for logging site visits. Since the data involves geographic locations, we implemented a **Geospatial Index**, which is optimized for handling location-based queries and significantly enhances query performance. Below is the required structure for storing data in the collection:
 
 
 ```json
@@ -275,7 +275,7 @@ For this user story, we used the collection responsible for registering a visit 
 }
 ```
 
-For the creation of the a Geospatial index the code is the following:
+For the creation of the a **Geospatial Index** the code is the following:
 
 ```json
 db["site-visit-collection"].createIndex({ location: "2d" })
@@ -283,7 +283,7 @@ db["site-visit-collection"].createIndex({ location: "2d" })
 
 #### Aggregation query
 
-With the index created it is more fast to aggregate the information and present it to the frontend with the.
+With the index created, it is quicker to aggregate the information and present it to the frontend with the. Below it is possible to verify the aggregation that it groups by the locations and it projects only the necessary information.
 
 ```json
 @Aggregation(pipeline = {
@@ -301,7 +301,9 @@ With the index created it is more fast to aggregate the information and present 
 
 #### Visualization
 
+On the frontend the CIO can verify the location affluence by a bubble chart.
 
+![alt text](./images/us19.png)
 
 <h3> &#x1F53D; US20: As CIO, I want to know which pages have the highest user abandonment rates and which pages have the most users clicking the help button. </h3>
 
