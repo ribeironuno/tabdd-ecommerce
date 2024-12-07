@@ -225,6 +225,19 @@ All the reviews:
 
 <h3> &#x1F53D; US5: As Customer, I want to track the current status of a specific purchase. </h3>
 
+For this user story the following query was created. This query retrieves the orders of a customer.
+
+```SQL
+SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS 
+FROM ORDERS o
+WHERE o.CUSTOMER_ID = :customer_id
+ORDER BY o.CREATED_AT DESC
+OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
+```
+The following image displays the user interface for this user story.
+
+![](./images/us5.png)
+
 <h3> &#x1F53D; US6: As Warehouse Manager, I want to know which are the suppliers of the best-selling items. / US7: As Warehouse Manager, I want to know which suppliers provide the best-selling items. </h3>
 
 The implementation involves querying both services and products collections to identify the top 5 best-selling items.
@@ -414,6 +427,23 @@ The following image shows the user interface for the current user story:
 
 <h3> &#x1F53D; US16: AS CIO, I want the system to keep track of product stock in real-time to provide accurate product availability information to customers. </h3>
 
+This user story assumes that "real-time" updates occur whenever the CIO refreshes the page. Each refresh prompts the frontend to request updated product information from the backend. 
+
+The query retrieves stock details, including warehouse and product information, which is then displayed on the frontend:
+
+```sql
+SELECT new WarehouseProductStock(
+    wps.productId, wps.warehouseCode, wps.liveStock, wps.stock, wps.minStock
+)
+FROM WarehouseProductStock wps
+````
+
+<h4> Visualization </h4>
+
+The frontend displays the data grouped by product, with detailed warehouse information nested under each product.
+
+![alt text](./images/us16.png)
+
 <h3> &#x1F53D; US17: As CIO, I want to know the monthly sales trends for the 5 best-selling products over the past 6 months. </h3>
 
 This user story focuses on providing insights into monthly purchase trends for well-stocked items during 2018.
@@ -570,18 +600,22 @@ db["site-visit-collection"].createIndex({ location: "2d" })
 
 With the index created, it is quicker to aggregate the information and present it to the frontend with the. Below it is possible to verify the aggregation that it groups by the locations and it projects only the necessary information.
 
-```json
-@Aggregation(pipeline = {
-        "{ '$group': { " +
-        "    '_id': '$location.coordinates', " +
-        "    'visitCount': { '$sum': 1 } " +
-        "} }",  // Group by location coordinates and count visits
-        "{ '$project': { " +
-        "    'location': '$_id', " +
-        "    'visitCount': 1, " +
-        "    '_id': 0 " +
-        "} }"  // Project location and visit count, exclude _id
-})
+```java
+db["site-visit-collection"].aggregate([
+    {
+        $group: {
+            _id: '$location.coordinates',
+            visitCount: { $sum: 1 }
+        }
+    },
+    {
+        $project: {
+            location: '$_id',
+            visitCount: 1,
+            _id: 0
+        }
+    }
+])
 ```
 
 <h4> Visualization </h4> 
