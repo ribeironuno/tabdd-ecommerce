@@ -1,18 +1,127 @@
 <h1> TABDD ECOMMERCE </h1>
 
-- [Architecture](#architecture)
-- [User Stories](#user-stories)
-- [Indexes and Optimizations Used](#indexes-and-optimizations-used)
-  - [MongoDB](#mongodb)
-  - [Oracle](#oracle)
+<h2>Table of Contents</h2>
 
-## Architecture
+- [1. Domain Model](#1-domain-model)
+  - [1.1. SQL - Oracle DB](#11-sql---oracle-db)
+  - [1.2. NoSQL - MongoDB](#12-nosql---mongodb)
+    - [1.2.1. Patterns Used](#121-patterns-used)
+- [2. User Stories](#2-user-stories)
+- [3. Indexes and Optimizations Used](#3-indexes-and-optimizations-used)
+  - [3.1. MongoDB](#31-mongodb)
+    - [3.1.1. Search products by category](#311-search-products-by-category)
+    - [3.1.2. Search for all reviews of a specific product](#312-search-for-all-reviews-of-a-specific-product)
+    - [3.1.3. Most voted items](#313-most-voted-items)
+  - [3.2. Oracle](#32-oracle)
+    - [3.2.1. Get the orders of a specific customer](#321-get-the-orders-of-a-specific-customer)
 
-<h3> Domain Model
+## 1. Domain Model
 
-## User Stories
+The following image shows our domain model. Red classes represent the topics stored in Oracle and the green classes the topics stored in MongoDB.
+
+| ![](/images/domain_model.png) |
+| :---------------------------: |
+|        _Domain Model_         |
+
+### 1.1. SQL - Oracle DB
+
+SQL databases are relational, ensuring **ACID compliance** for transactions. They are ideal for structured data with
+well-defined relationships, where **consistency** and **integrity** are critical. With this in mind, we decided to keep the following classes in SQL as the schema presents:
+
+![](./images/sql_schema.png)
+
+The provided schema is highly relational, with multiple tables such as `CUSTOMERS`, `ORDERS`, `ORDER_ITEMS`, `ORDER_LOGS`, and `VOUCHERS` connected through well-defined relationships. SQL databases are the ideal choice for the following reasons:
+
+1. **Relational Data**: The schema relies on strong relationships between entities (e.g., `CUSTOMERS`, `ORDERS` and `VOUCHERS` or `ORDERS`, `ORDER_ITEMS` and `ORDER_LOGS`), which are best managed using foreign keys to enforce referential integrity.
+
+2. **Transactional Integrity**: Operations such as order creation or voucher redemption often involve updating multiple tables simultaneously, requiring atomic transactions to maintain consistency. For example, the `WAREHOUSE_PRODUCT_STOCK` table tracks the stock levels for each product, which is critical to ensure data accuracy and integrity. By using SQL, we can leverage its robust transaction handling to prevent issues like over-selling or stock mismatches, ensuring reliable and consistent inventory management.
+
+3. **Structured Data and Constraints**: The schema includes strictly defined fields (`varchar`, `date`, `float`, etc.), with constraints like primary keys, foreign keys, and not-null validations. These rules are critical for maintaining data integrity and are natively enforced in SQL.
+
+4. **Data Consistency**: SQL's strict schema ensures consistency across all tables, reducing the risk of invalid or incomplete data. MongoDB's flexible schema could lead to inconsistencies if not carefully managed.
+
+Given the relational nature, need for transactions, and structured data requirements, SQL databases are a better fit for this part of the data.
+
+### 1.2. NoSQL - MongoDB
+
+NoSQL databases are highly scalable and schema-less, making them suitable for **unstructured** or **semi-structured data**, **fast reads/writes**, and handling **diverse query patterns**.
+
+**Analytics**
+
+Analytics involves collecting large volumes of data (site visits, help button clicks) that are often queried in aggregate. NoSQL is better suited for this due to its scalability and ability to handle large datasets efficiently.
+
+**HelpButtonClick**
+
+This entity captures transient and rapidly growing data. NoSQL supports high write throughput and flexible schemas for event logging.
+
+**SiteVisit**
+
+Like HelpButtonClick, SiteVisit involves tracking large amounts of session data, requiring high availability and scalability over strict consistency.
+
+**ShoppingCart**
+
+ShoppingCart data is often short-lived, updated frequently, and specific to a session. NoSQL allows faster read/write operations and is less concerned with enforcing relational constraints.
+
+**Item**
+
+Items have diverse attributes (description, suppliersList, priceHistory) that vary widely. NoSQL’s schema flexibility accommodates this variability better than SQL.
+
+**Warehouse**
+
+Warehouse data is operational and doesn’t require the relational consistency of SQL. It benefits from NoSQL’s partitioning capabilities for scalability.
+
+**Review**
+
+Reviews are unstructured, user-generated content. NoSQL is better for storing this type of data due to its flexible schema and scalability.
+
+**GeneralCategory and Subcategory**
+
+These entities define a hierarchy of categories and products, which can be represented effectively in NoSQL’s flexible document structure.
+
+**PriceHistory**
+
+Price changes over time are time-series data. NoSQL is well-suited for time-series workloads due to its scalability and fast writes.
+
+#### 1.2.1. Patterns Used
+
+To efficiently structure the MongoDB collections and optimize performance, scalability, and flexibility, several established design patterns were utilized. These patterns address specific challenges related to data size, query efficiency, and schema evolution:
+
+**Schema Versioning**
+
+Schema versioning is applied in all collections.  
+This pattern was used because in the future we may have different schemas for the same document, either due to the evolution of our data model or the integration of external data. By adding a `schemaVersion` field to each document, we can ensure compatibility between older and newer data formats.
+
+**Subset Pattern**  
+The subset pattern is used in the **Reviews** collection.  
+In our e-commerce system, a product may have a long list of reviews. Instead of storing all reviews directly within the product document, only the most recent `10` reviews are embedded, and the rest are stored in a separate collection. This approach reduces the size of the working set when querying a product, improving read performance.
+
+**Computed Pattern**  
+The computed pattern is used for **Ratings** and when a user adds items to the shopping cart.
+
+- To optimize the average rating calculation, we introduced two fields for each item: `totalRating` and `numReviews`. With this approach, whenever a new review is submitted, we simply update these fields by adding the new values, eliminating the need to recalculate the average from scratch each time. This makes the process significantly faster and more efficient.
+- When a user adds an item to their shopping cart, the computed `total` price is stored alongside the cart data. This ensures that the total is readily available for quick retrieval without recalculating it for every query.
+
+**Aggregated Model**  
+The aggregated model is also applied to the **Shopping Cart**, as it contains the list of products.  
+This design embeds product data directly within the cart document. By storing related data together, the aggregated model reduces the need for joins or separate queries.
+
+**Tree Pattern**  
+The tree pattern is used in the **ancestorCategories** field of the items.  
+This pattern is employed to represent hierarchical relationships between entities, such as general categories and subcategories. The tree pattern allows efficient traversal of hierarchical data.
+
+## 2. User Stories
 
 <h3> &#x1F53D; US1: As an unregistered user, I want to register in the system. </h3>
+
+The following query handles the creation of a customer.
+
+```SQL
+INSERT INTO customers (ID, ACCOUNT_ID, VAT_NUMBER, NAME, CODE, EMAIL, PASSWORD, ACCEPTANCE_DATE, LOYALTY_POINTS, COUNTRY, CITY, STREET, POSTAL_CODE)
+VALUES (CUSTOMERS_SEQ.NEXTVAL, :account_id, :vat_number, :name, :code, :email, :password, :acceptance_date, :loyalty_points, :country, :city, :street, :postal_code)
+```
+The interface for creating a user is presented below: 
+
+![](./images/us1.png)
 
 <h3> &#x1F53D; US2: As a system user, I want to view all the information about a particular product. </h3>
 
@@ -33,7 +142,24 @@
 
 <h3> &#x1F53D; US9: As Warehouse Manager, I want information about products that have reached their minimum stock level, and which suppliers supply these items. </h3>
 
+This user story revolves around stock management, which is implemented in an SQL table to leverage **ACID properties**. This ensures safety and consistency, particularly for sequential operations, preventing issues with concurrent requests.
+
+The query below retrieves products from the SQL database, where additional data from MongoDB is combined to produce the final output:
+
+```sql
+SELECT 
+    wps.product_id, wps.warehouse_code, wps.live_stock, wps.stock, wps.min_stock
+FROM WarehouseProductStock wps
+WHERE wps.live_stock < wps.min_stock
+```
+
+For visualization, the Warehouse Manager can view the following interface:
+
+![alt text](./images/us9.png)
+
 <h3> &#x1F53D; US10: As Warehouse Manager, I want information about the warehouse aisles where that currently store products with the highest number of purchase orders that received a discount greater than 20%. </h3>
+
+NOT DONE
 
 <h3> &#x1F53D; US11: As Delivery Order Manager, I want the system to provide the location of orders on a specific day and time. </h3>
 
@@ -43,23 +169,348 @@
 
 <h3> &#x1F53D; US14: As Manager, I want to know which purchases were made between June and August 17, with a preparation time of less than 10 hours and a delivery date more than 10 days after the purchase date. </h3>
 
+The query below is dynamically generated on the backend based on the filters applied on the frontend.
+
+```SQL
+SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS, ACCOUNT_ID, PREPARATION_TIME_H, DELIVERY_TIME_H
+FROM ORDERS o
+INNER JOIN CUSTOMERS c ON c.ID = o.CUSTOMER_ID
+WHERE o.CREATED_AT >= :purchase_start_date AND o.CREATED_AT <= :purchase_end_date
+AND o.preparation_time_h < 100
+AND o.delivery_time_h < 400
+ORDER BY o.CREATED_AT DESC
+OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
+```
+
+The **preparation time** and **delivery time** values are computed and stored whenever the respective order log is inserted into the system. This precomputation ensures that these values do not need to be recalculated each time the query is executed, thereby improving query performance.
+
+The following image shows the user interface for the current user story:
+
+![](./images/us14.png)
+
 <h3> &#x1F53D; US15: As Manager, I want information about the monthly purchases volume for products stored in warehouses where stock is at least 50% above the minimum, for the year 2018. </h3>
 
 <h3> &#x1F53D; US16: AS CIO, I want the system to keep track of product stock in real-time to provide accurate product availability information to customers. </h3>
 
 <h3> &#x1F53D; US17: As CIO, I want to know the monthly sales trends for the 5 best-selling products over the past 6 months. </h3>
 
-<h3> &#x1F53D; US18: As CIO, I want to know the number of site visits per day and week during the current year. </h3>
+<h3> &#x1F53D;  US18: As CIO, I want to know the number of site visits per day and week during the current year. </h3>
+
+To fulfill this user story, an endpoint was implemented that listens to frontend requests and records each site visit in a MongoDB collection, every time the user enters a new page.
+
+The backend processes the data and stores it in MongoDB. MongoDB was chosen due to its capacity of scaling due to the distributed aspect of it where it is very suitable considering that this is an e-commerce application where users can access the application from all over the world. Also, there is the **fault tolerance** aspect that Mongo brings with the distributed aspect. A disadvantage could be the concurrency and some data could be lost, but taking into consideration this is not a sensitive information.
+
+<h4> Document Collection </h4>
+
+The data for each visit is stored in a simple format as shown below:
+
+```json
+{
+  "_id": "674149797176e06850b4f7ef",
+  "date": "2024-11-09T05:37:46.893Z",
+  "page": "product/tablet/138",
+  "location": {
+    "type": "point",
+    "coordinates": [
+      84.04455722688812,
+      39.6523869380743
+    ]
+  }
+}
+```
+
+The logic to respond to the user story is inspire on the computed logic pattern, where we will be calculating over the time the new daily and weekly visits, each day. Doing this we introduce a controlled redundancy in order to facilitate the retrieve process afterwards. The logic is to avoid overloading the database by constantly grouping visits, and so in a more practical way, there is an automatic action that is triggered every day at 00:00 and its function is to calculate the day's visits and update the document that covers every day and every week.
+
+The design aligns with the `Aggregation Model pattern`, enabling all necessary data to be fetched in a single request. This approach satisfies the user story requirement to provide daily and weekly metrics for the entire year. Below is an example of the aggregated document:
+
+```json
+{
+  "_id": 2023,
+  "todayVisits": 550,
+  "totalYearVisits": 198063,
+  "dayDates": [
+    {
+      "date": {
+        "$date": "2023-01-01T00:00:00.000Z"
+      },
+      "dayNumber": 1,
+      "visits": 718
+    },
+    {...}
+  ],
+  "weeklyVisits": [
+    {
+      "startDate": {
+        "$date": "2023-01-01T00:00:00.000Z"
+      },
+      "endDate": {
+        "$date": "2023-01-07T00:00:00.000Z"
+      },
+      "weekNumber": 1,
+      "visits": 3707
+    },
+    {...}
+  ]
+}
+```
+
+<h4> MongoDB Document Size Validation </h4> 
+
+To ensure the document remains under MongoDB’s 16MB size limit, a test script was created to generate and validate the document size. The results confirm the approach is viable by an aggregation call to see the size of document, where it was detected that will all the days filled the size is 0.9MB.
+
+```json
+// Query
+db[“year-visit-metrics”].aggregate([
+  {
+    “$project": {
+      “size_bytes": { ‘$bsonSize’: ‘$$ROOT’ },
+      “size_KB": { ‘$divide’: [{ ‘$bsonSize’: ‘$$ROOT’}, 1000] },
+      “size_MB“: { ‘$divide’: [{”$bsonSize": ‘$$ROOT’}, 1000000] }
+    }
+  }
+])
+
+// Result:
+{
+  _id: 2024,
+  size_bytes: 912601,
+  size_KB: 912.601,
+  size_MB: 0.912601
+}
+```
+
+This approach balances network efficiency with computational load, prioritizing a pre-aggregated format for easy retrieval over lower throughput.
+
+<h4> Visualization </h4>
+
+On the frontend, the CIO can toggle between daily and weekly views to display visit metrics. The backend response is pre-aggregated, allowing the frontend to render the data immediately without additional processing. The following visualizations showcase the daily and weekly metrics:
+• Daily View: Displays visits per day.
+• Weekly View: Summarizes visits for each week.
+
+![alt text](./images/us18_1.png)
+
+![alt text](./images/us18_2.png)
 
 <h3> &#x1F53D; US19: As CIO, I want to know, the geographic location of visitors and the most popular pages on the site. </h3>
 
+For this user story, we utilized the collection responsible for logging site visits. Since the data involves geographic locations, we implemented a **Geospatial Index**, which is optimized for handling location-based queries and significantly enhances query performance. Below is the required structure for storing data in the collection:
+
+
+```json
+{
+  "_id": "674149797176e06850b4f7ef",
+  "date": "2024-11-09T05:37:46.893Z",
+  "page": "product/tablet/138",
+  "location": {
+    "type": "point",
+    "coordinates": [
+      84.04455722688812,
+      39.6523869380743
+    ]
+  }
+}
+```
+
+For the creation of the a **Geospatial Index** the code is the following:
+
+```json
+db["site-visit-collection"].createIndex({ location: "2d" })
+```
+
+<h4> Aggregation query </h4> 
+
+With the index created, it is quicker to aggregate the information and present it to the frontend with the. Below it is possible to verify the aggregation that it groups by the locations and it projects only the necessary information.
+
+```json
+@Aggregation(pipeline = {
+        "{ '$group': { " +
+        "    '_id': '$location.coordinates', " +
+        "    'visitCount': { '$sum': 1 } " +
+        "} }",  // Group by location coordinates and count visits
+        "{ '$project': { " +
+        "    'location': '$_id', " +
+        "    'visitCount': 1, " +
+        "    '_id': 0 " +
+        "} }"  // Project location and visit count, exclude _id
+})
+```
+
+<h4> Visualization </h4> 
+
+On the frontend the CIO can verify the location affluence by a bubble chart.
+
+![alt text](./images/us19.png)
+
 <h3> &#x1F53D; US20: As CIO, I want to know which pages have the highest user abandonment rates and which pages have the most users clicking the help button. </h3>
 
-## Indexes and Optimizations Used
+Following the logic of the previous user stories about recording user actions, here a help button has been created on the frontend that can be consulted by the user. It is also has the request to register the event of abandonment.
 
-### MongoDB
+The requests received from the frontend it says what are the action of the user, like the following payload:
 
-- Search all the products of a specific category.
-- Search for all reviews of a specific product.
+```json
+{
+    "page": "product/keyboard-123",
+    "action": "HELP_BUTTON_CLICK"
+}
+```
 
-### Oracle
+<h4> Collection Document </h4> 
+
+These requests are all stored in a collection in which the _id is the name of the page, so they have an index for faster retrieval. The **computed pattern** is also used, in the sense that each request increases the number of times the user performs an action.
+
+```json
+{
+  "_id": "product/tablet/138",
+  "helpButtonClicks": 57,
+  "userAbandonment": 44,
+  "totalVisits": 1891,
+}
+```
+
+<h4> Visualization and query </h4> 
+
+The query is straightforward: it uses pagination, allowing the CIO to specify the attribute they want to sort by like pages with the highest number of tabs opened, visits, or help buttons loaded. Pagination is implemented to optimize the search process by avoiding sending all data at once. Additionally, the CIO can switch between different years, as demonstrated in the image below.
+
+![alt text](./images/us20.png)
+
+## 3. Indexes and Optimizations Used
+
+### 3.1. MongoDB
+
+#### 3.1.1. Search products by category
+
+The initial query to fetch products by category was slower due to the lack of an index on the `ancestorCategories` field. MongoDB performed a full collection scan, which increased execution time. So, an index was added to the `ancestorCategories` to improve query efficiency. The index ensures that MongoDB can quickly locate documents where the specified category or its ancestors match the query criteria.
+
+The index is added in the products collection bootstrap:
+
+```java
+mongoTemplate.indexOps("products").ensureIndex(new Index().on("ancestorCategories", Sort.Direction.ASC));
+```
+
+Then, the query is done as follows:
+
+```java
+@Query("{ 'ancestorCategories': ?0 }")
+```
+
+The following image presents the execution plan **without** index optimization. The query performs a full table scan, which is inefficient for large datasets.
+
+![alt text](./images/search_product_by_category_index_01.png)
+
+The following image presents the execution plan **with** the index for optimization. 
+
+![alt text](./images/search_product_by_category_index_02.png)
+
+Before optimization, the query executed in 68 ms. After adding the index, execution time dropped to 9 ms, representing an 86.7% performance improvement.
+
+| Metric         | Without Index | With Index | Improvement |
+| -------------- | ------------- | ---------- | ----------- |
+| Execution Time | 68 ms         | 9 ms       | 86.7%       |
+
+- Without Index: MongoDB performed a `COLLSCAN` (collection scan), iterating through all documents to find matching results. This is inefficient for large collections.
+- With Index: The query used an `IXSCAN` (index scan), directly accessing relevant documents based on the indexed field, greatly reducing the number of documents scanned.
+
+#### 3.1.2. Search for all reviews of a specific product
+
+Initially, the query to fetch all reviews for a specific product was slower due to the absence of an index on the `itemId` field. MongoDB performed a full collection scan, leading to high execution times. To optimize this query, an index was added on the `itemId` field in the reviews collection, allowing MongoDB to quickly locate the relevant reviews.
+
+The index was created during the collection bootstrap as follows:
+
+```java
+mongoTemplate.indexOps("reviews").ensureIndex(new Index().on("itemId", Sort.Direction.ASC));
+```
+
+The query to fetch reviews for a product is defined as:
+
+```java
+@Query("{ 'itemId': ?0 }")
+```
+
+The following image shows the execution plan without index optimization, where a full collection scan (COLLSCAN) is performed:
+
+
+![alt text](./images/search_reviews_by_productId_index_01.png)
+
+The following image shows the execution plan with index optimization, where an index scan (IXSCAN) is utilized:
+
+![alt text](./images/search_reviews_by_productId_index_02.png)
+
+
+Before optimization, the query took 353 ms to execute. After adding the index, execution time dropped to 2 ms, representing an 89.3% performance improvement.
+
+| Metric         | Without Index | With Index | Improvement |
+| -------------- | ------------- | ---------- | ----------- |
+| Execution Time | 353 ms        | 2 ms       | 99.43%      |
+
+- Without Index: MongoDB performed a `COLLSCAN`, iterating through all documents in the collection to find matches. This is inefficient for collections with a large number of reviews.
+- With Index: MongoDB used an `IXSCAN`, directly accessing the documents corresponding to the indexed `itemId`, significantly reducing query execution time.
+
+#### 3.1.3. Most voted items 
+
+TODO
+
+### 3.2. Oracle
+
+#### 3.2.1. Get the orders of a specific customer
+
+The following query retrieves orders for a specific customer using `OFFSET` and `FETCH NEXT` for pagination purposes. The
+`ORDER BY` clause is crucial to guarantee a specific row order. Without it, the `OFFSET` clause will skip rows in an
+arbitrary order, leading to inconsistent results during pagination.
+
+```SQL
+SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS
+FROM ORDERS o
+WHERE o.CUSTOMER_ID = 30003
+ORDER BY o.CREATED_AT DESC
+OFFSET 0 ROWS FETCH NEXT 20 ROWS ONLY
+```
+
+To improve query performance, the following composite index was created:
+
+```SQL
+CREATE INDEX index_orders_costumer_id_created_at
+    ON ORDERS (CUSTOMER_ID, CREATED_AT);
+```
+
+The composite index improves performance because it:
+
+- _Efficiently Filters Rows_: Quickly retrieves rows where `CUSTOMER_ID = 30003`.
+- _Provides Pre-Sorted Data_: The rows are already ordered by `CREATED_AT DESC`, eliminating the need for an additional
+  sorting step.
+
+If we only created an index on the `CUSTOMER_ID` column, the database would still use the index to filter rows. However,
+after retrieving the rows, it would need to sort them by `CREATED_AT DESC`, adding extra computational overhead.
+
+The following image presents the execution plan without index optimization. The query performs a full table scan and
+sorts the data manually, which is inefficient for large datasets.
+
+![](images/oracle_q1_exec_plan_1.png)
+
+The following image presents the execution plan with the composite index for optimization. The composite index allows the
+query to use an Index Range Scan, retrieving rows in the desired order directly from the index. This eliminates the need
+for a full table scan and sorting.
+
+![](images/oracle_q1_exec_plan_2.png)
+
+The following tables present the performance results for queries executed with and without the composite index.
+Significant performance gains are observed when using the composite index, particularly for queries that involve larger
+datasets. The index optimizes both filtering and sorting, leading to reduced execution times. However, for `CUSTOMER_ID = 
+14000`, where the number of orders is smaller, the performance improvement is less noticeable. This could be attributed to
+the reduced computational cost of sorting smaller result sets even without the index. Overall, the use of a composite
+index proves essential for improving query efficiency, especially when handling large datasets.
+
+_Execution results without optimization_
+
+| where clause        | 1st execution | 2nd execution | 3rd execution | average execution time |
+| ------------------- | ------------- | ------------- | ------------- | ---------------------- |
+| CUSTOMER_ID = 30001 | 340ms         | 236ms         | 223ms         | 266.3ms                |
+| CUSTOMER_ID = 14000 | 138ms         | 108ms         | 364ms         | 203.3ms                |
+| CUSTOMER_ID = 7000  | 277ms         | 296ms         | 300ms         | 291ms                  |
+
+_Execution results with composite index for optimization_
+
+| where clause        | 1st execution | 2nd execution | 3rd execution | average execution time | Difference |
+| ------------------- | ------------- | ------------- | ------------- | ---------------------- | ---------- |
+| CUSTOMER_ID = 30001 | 279ms         | 156ms         | 221ms         | 218.6ms                | -47.7ms    |
+| CUSTOMER_ID = 14000 | 344ms         | 140ms         | 225ms         | 236.3ms                | +33ms      |
+| CUSTOMER_ID = 7000  | 258ms         | 94ms          | 175ms         | 175.6ms                | -115.4ms   |

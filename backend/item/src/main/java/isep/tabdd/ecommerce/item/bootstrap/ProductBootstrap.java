@@ -58,6 +58,8 @@ public class ProductBootstrap implements CommandLineRunner {
 
         mongoTemplate.indexOps("products").ensureIndex(new Index().on("ancestorCategories", Sort.Direction.ASC));
 
+        mongoTemplate.indexOps("reviews").ensureIndex(new Index().on("itemId", Sort.Direction.ASC));
+
         ServiceBootstrap serviceBootstrap = new ServiceBootstrap(serviceRepository, reviewRepository, objectMapper);
         serviceBootstrap.run();
     }

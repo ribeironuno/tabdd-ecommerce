@@ -17,7 +17,6 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -110,7 +109,7 @@ public class ItemService {
                     MinStockProductDto minStockProductDto = new MinStockProductDto();
                     minStockProductDto.setProductId(sr.getId());
                     minStockProductDto.setProductName(sr.getName());
-                    minStockProductDto.setSuppliers(sr.getSuppliers());
+                    minStockProductDto.setSuppliers(sr.getSuppliersList());
                     var stocks = warehouseProductStocks.stream()
                             .filter(wps -> wps.getProductId().equals(sr.getId()))
                             .map(warehouseProductStock -> {
@@ -152,7 +151,7 @@ public class ItemService {
                     bestSellingItem.setId(item.getId());
                     bestSellingItem.setName(item.getName());
                     bestSellingItem.setPurchaseCounter(item.getPurchaseCounter());
-                    bestSellingItem.setSuppliers(item.getSuppliers());
+                    bestSellingItem.setSuppliers(item.getSuppliersList());
                     return bestSellingItem;
                 })
                 .collect(Collectors.toList());
@@ -167,7 +166,7 @@ public class ItemService {
                     mostVotedItem.setId(item.getId());
                     mostVotedItem.setName(item.getName());
                     mostVotedItem.setNumReviews(item.getNumReviews());
-                    mostVotedItem.setSuppliers(item.getSuppliers());
+                    mostVotedItem.setSuppliers(item.getSuppliersList());
                     return mostVotedItem;
                 })
                 .collect(Collectors.toList());
