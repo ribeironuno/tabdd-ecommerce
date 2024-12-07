@@ -195,7 +195,7 @@ CREATE INDEX index_orders_costumer_id_created_at
 
 The composite index improves performance because it:
 - _Efficiently Filters Rows_: Quickly retrieves rows where `CUSTOMER_ID = 30003`.
-- _Provides Pre-Sorted Data_: The rows are already ordered by `CREATED_AT` DESC, eliminating the need for an additional 
+- _Provides Pre-Sorted Data_: The rows are already ordered by `CREATED_AT DESC`, eliminating the need for an additional 
 sorting step.
 
 If we only created an index on the `CUSTOMER_ID` column, the database would still use the index to filter rows. However, 
