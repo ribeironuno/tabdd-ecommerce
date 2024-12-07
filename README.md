@@ -1,4 +1,9 @@
-<h1> TABDD ECOMMERCE </h1>
+<h1> TABDD ECOMMERCE 24/25</h1>
+
+> [!NOTE]
+> - 1230201 - Nuno Ribeiro 
+> - 1230211 - Rui Neto
+> - 1230212 - Simão Santos
 
 <h2>Table of Contents</h2>
 
@@ -9,18 +14,17 @@
 - [2. Architecture](#2-architecture)
 - [3. User Stories](#3-user-stories)
 - [4. Indexes and Optimizations Used](#4-indexes-and-optimizations-used)
-  - [4.1. 3.1 Data generation](#41-31-data-generation)
+  - [4.1. Data generation](#41-data-generation)
   - [4.2. MongoDB](#42-mongodb)
     - [4.2.1. Search products by category](#421-search-products-by-category)
-    - [4.2.2. Search for all reviews of a specific product](#422-search-for-all-reviews-of-a-specific-product)
-    - [4.2.3. Most voted items](#423-most-voted-items)
+    - [4.2.2. Search for all reviews of a specific item](#422-search-for-all-reviews-of-a-specific-item)
   - [4.3. Oracle](#43-oracle)
     - [4.3.1. Get the orders of a specific customer](#431-get-the-orders-of-a-specific-customer)
 
 
 ## 1. Domain Model
 
-The following image shows our domain model. Red classes represent the topics stored in Oracle and the green classes the topics stored in MongoDB.
+The following image shows our domain model. Red classes represent the entities stored in Oracle and the green classes the entities stored in MongoDB.
 
 | ![](/images/domain_model.png) |
 | :---------------------------: |
@@ -110,6 +114,26 @@ The interface for creating a user is presented below:
 
 <h3> &#x1F53D; US2: As a system user, I want to view all the information about a particular product. </h3>
 
+This user story focuses on providing users with a detailed view of a specific item. To achieve this, a dedicated page to list all the products and services (separately) was created. This view includes **pagination** to avoid large amounts of data transfers. Also, in the products page, the user can search by category, which under the hood uses the **index** talked about in the indexes application section.
+
+The list interface is shown below:
+
+![](./images/list_products.png)
+
+Then, when a user clicks an item, the backend retrieves the requested details using the following MongoDB query, which filters by the item's unique identifier:
+
+```java
+"{ '_id': "[itemId]" }"
+```
+
+The interfaces for products details is shown below:
+
+![](./images/product_details.png)
+
+The interfaces for services details is shown below:
+
+![](./images/service_details.png)
+
 <h3> &#x1F53D; US3: As Customer, I want to buy items. </h3>
 
 This user story is more complex as it requires integration between two services: the product service and the orders service.
@@ -130,7 +154,7 @@ The provided images illustrate the shopping cart summary, checkout process, and 
 
 <h4> Document Collection </h4>
 
- below there is a collection of the shopping cart document where it is possible to see that complying with the aggregate there is all embedded. With this type of collection only it is possible because of Mongo DB. 
+A collection of the shopping cart document is represented below. It's complying with the aggregate model. This type of collection is possible thanks to MongoDB. 
 
 
 ```json
@@ -175,9 +199,29 @@ The stock management logic is implemented in SQL using two columns: liveStock an
 
 This ensures consistent stock rotation, as shown below.
 
- ![alt text](./images/us3_4.png)
+![alt text](./images/us3_4.png)
 
 <h3> &#x1F53D; US4: As Customer, I want to know the ratings/comments of the products I intend to buy. </h3>
+
+This user story aims to provide customers with insight associated with products and services through ratings and comments. To implement this feature efficiently, the MongoDB **subset** pattern was utilized.
+
+Each product or service document maintains a subset of the most recent `10` reviews. This ensures quick access to the most relevant feedback without requiring an extensive query.
+
+For customers who wish to view more than the initial 10 reviews, a "Show More" button is available. This triggers an additional query to the reviews collection, filtered by the item's unique ID, which is indexed for optimized retrieval. The MongoDB query looks like this:
+
+```java
+"{ 'item_id': ?0 }"
+```
+
+Storing the last 10 reviews in the product/service document reduces the number of database calls for typical interactions, as most users primarily view recent reviews.
+
+Just the 10 most recent reviews:
+
+![alt text](./images/reviews_01.png)
+
+All the reviews:
+
+![alt text](./images/reviews_02.png)
 
 <h3> &#x1F53D; US5: As Customer, I want to track the current status of a specific purchase. </h3>
 
@@ -194,11 +238,63 @@ The following image displays the user interface for this user story.
 
 ![](./images/us5.png)
 
-<h3> &#x1F53D; US6: As Warehouse Manager, I want to know which are the suppliers of the best-selling items. </h3>
+<h3> &#x1F53D; US6: As Warehouse Manager, I want to know which are the suppliers of the best-selling items. / US7: As Warehouse Manager, I want to know which suppliers provide the best-selling items. </h3>
 
-<h3> &#x1F53D; US7: As Warehouse Manager, I want to know which suppliers provide the best-selling items. </h3>
+The implementation involves querying both services and products collections to identify the top 5 best-selling items.
+
+A MongoDB aggregation pipeline is used to sort items by their `purchaseCounter` in descending order and limit the results to the top 5 from each collection. The query for this operation is as follows:
+
+```java
+pipeline = {
+    "{ '$sort': { 'purchaseCounter': -1 } }",
+    "{ '$project': { " +
+        "'_id': 1, " +
+        "'name': 1, " +
+        "'purchaseCounter': 1, " +
+        "'suppliers': 1 " +
+    "} }",
+    "{ '$limit': 5 }"
+}
+```
+
+The results from the products and services collections are combined, sorted again by `purchaseCounter`, and the top 5 items are selected. This ensures a unified list of the best-selling items across both item types.
+
+Finally, the frontend displays:
+
+- Item Name.
+- List of Suppliers for easy access to sourcing information.
+- Purchase Counter (indicating popularity).
+
+![](./images/warehouse_best_selling.png)
 
 <h3> &#x1F53D; US8: As Warehouse Manager, I want to know the most-voted items and their suppliers. </h3>
+
+This user story focuses on providing the Warehouse Manager with visibility into the items that have received the highest number of reviews (votes), along with their respective suppliers. 
+
+A MongoDB aggregation pipeline is used to sort items by their `numReviews` field in descending order, ensuring the most-voted items are prioritized. The query for this operation is as follows:
+
+```java
+pipeline = {
+    "{ '$sort': { 'numReviews': -1 } }",
+    "{ '$project': { " +
+        "'_id': 1, " +
+        "'name': 1, " +
+        "'numReviews': 1, " +
+        "'suppliers': 1 " +
+    "} }",
+    "{ '$limit': 5 }"
+}
+```
+
+Results from the products and services collections are merged, sorted again by `numReviews`, and the top 5 items overall are selected. This ensures that the data represents the most-voted items across both item types.
+
+The Warehouse Manager interface displays:
+
+- Item Name
+- Number of Reviews (indicating customer engagement)
+- List of Suppliers for sourcing and inventory management
+
+![](./images/warehouse_most_voted.png)
 
 <h3> &#x1F53D; US9: As Warehouse Manager, I want information about products that have reached their minimum stock level, and which suppliers supply these items. </h3>
 
@@ -350,6 +446,34 @@ The frontend displays the data grouped by product, with detailed warehouse infor
 
 <h3> &#x1F53D; US17: As CIO, I want to know the monthly sales trends for the 5 best-selling products over the past 6 months. </h3>
 
+This user story focuses on providing insights into monthly purchase trends for well-stocked items during 2018.
+
+The following query retrieves the required data by:
+
+- Filtering products stored in warehouses where `live_stock` is at least 50% above the minimum stock level.
+- Restricting results to orders placed in the year 2018.
+- Aggregating the total quantity purchased per month for each product.
+
+```SQL
+SELECT 
+    EXTRACT(MONTH FROM o.CREATED_AT) AS purchase_month,
+    oi.ITEM_ID AS product_id,
+    oi.NAME AS product_name,
+    SUM(oi.QUANTITY) AS total_quantity
+FROM ORDERS o
+JOIN ORDER_ITEMS oi ON o.ID = oi.ORDER_ID
+JOIN WAREHOUSE_PRODUCT_STOCK wps ON oi.ITEM_ID = wps.PRODUCT_ID
+WHERE wps.live_stock >= wps.min_stock * 1.5
+  AND EXTRACT(YEAR FROM o.CREATED_AT) = 2018 
+GROUP BY EXTRACT(MONTH FROM o.CREATED_AT), oi.ITEM_ID, oi.NAME
+ORDER BY purchase_month, total_quantity DESC
+```
+
+The Manager interface displays a breakdown of last 6 months purchases by product:
+
+![](./images/purchase_volume_2018.png)
+
+
 <h3> &#x1F53D;  US18: As CIO, I want to know the number of site visits per day and week during the current year. </h3>
 
 To fulfill this user story, an endpoint was implemented that listens to frontend requests and records each site visit in a MongoDB collection, every time the user enters a new page.
@@ -414,7 +538,7 @@ The design aligns with the `Aggregation Model pattern`, enabling all necessary d
 
 To ensure the document remains under MongoDB’s 16MB size limit, a test script was created to generate and validate the document size. The results confirm the approach is viable by an aggregation call to see the size of document, where it was detected that will all the days filled the size is 0.9MB.
 
-```json
+```jjava
 // Query
 db[“year-visit-metrics”].aggregate([
   {
@@ -451,7 +575,6 @@ On the frontend, the CIO can toggle between daily and weekly views to display vi
 
 For this user story, we utilized the collection responsible for logging site visits. Since the data involves geographic locations, we implemented a **Geospatial Index**, which is optimized for handling location-based queries and significantly enhances query performance. Below is the required structure for storing data in the collection:
 
-
 ```json
 {
   "_id": "674149797176e06850b4f7ef",
@@ -477,7 +600,7 @@ db["site-visit-collection"].createIndex({ location: "2d" })
 
 With the index created, it is quicker to aggregate the information and present it to the frontend with the. Below it is possible to verify the aggregation that it groups by the locations and it projects only the necessary information.
 
-```json
+```java
 db["site-visit-collection"].aggregate([
     {
         $group: {
@@ -535,7 +658,7 @@ The query is straightforward: it uses pagination, allowing the CIO to specify th
 
 ## 4. Indexes and Optimizations Used
 
-### 4.1. 3.1 Data generation
+### 4.1. Data generation
 
 
 To evaluate index performance effectively, a substantial amount of data is 
@@ -587,16 +710,16 @@ ORDERS_TO_GEN = 40000
 
 The initial query to fetch products by category was slower due to the lack of an index on the `ancestorCategories` field. MongoDB performed a full collection scan, which increased execution time. So, an index was added to the `ancestorCategories` to improve query efficiency. The index ensures that MongoDB can quickly locate documents where the specified category or its ancestors match the query criteria.
 
-The index is added in the products collection bootstrap:
+The index is added as follows:
 
 ```java
-mongoTemplate.indexOps("products").ensureIndex(new Index().on("ancestorCategories", Sort.Direction.ASC));
+db.products.createIndex({ ancestorCategories: 1 })
 ```
 
 Then, the query is done as follows:
 
 ```java
-@Query("{ 'ancestorCategories': ?0 }")
+"{ 'ancestorCategories': "[itemId]" }"
 ```
 
 The following image presents the execution plan **without** index optimization. The query performs a full table scan, which is inefficient for large datasets.
@@ -616,20 +739,20 @@ Before optimization, the query executed in 68 ms. After adding the index, execut
 - Without Index: MongoDB performed a `COLLSCAN` (collection scan), iterating through all documents to find matching results. This is inefficient for large collections.
 - With Index: The query used an `IXSCAN` (index scan), directly accessing relevant documents based on the indexed field, greatly reducing the number of documents scanned.
 
-#### 4.2.2. Search for all reviews of a specific product
+#### 4.2.2. Search for all reviews of a specific item
 
-Initially, the query to fetch all reviews for a specific product was slower due to the absence of an index on the `itemId` field. MongoDB performed a full collection scan, leading to high execution times. To optimize this query, an index was added on the `itemId` field in the reviews collection, allowing MongoDB to quickly locate the relevant reviews.
+Initially, the query to fetch all reviews for a specific item was slower due to the absence of an index on the `itemId` field. MongoDB performed a full collection scan, leading to high execution times. To optimize this query, an index was added on the `itemId` field in the reviews collection, allowing MongoDB to quickly locate the relevant reviews.
 
-The index was created during the collection bootstrap as follows:
+The index was created during the products and services collection bootstrap as follows:
 
 ```java
-mongoTemplate.indexOps("reviews").ensureIndex(new Index().on("itemId", Sort.Direction.ASC));
+db.reviews.createIndex({ itemId: 1 })
 ```
 
-The query to fetch reviews for a product is defined as:
+The query to fetch reviews for an item is defined as:
 
 ```java
-@Query("{ 'itemId': ?0 }")
+"{ 'itemId': "[itemId]"] }"
 ```
 
 The following image shows the execution plan without index optimization, where a full collection scan (COLLSCAN) is performed:
@@ -650,10 +773,6 @@ Before optimization, the query took 353 ms to execute. After adding the index, e
 
 - Without Index: MongoDB performed a `COLLSCAN`, iterating through all documents in the collection to find matches. This is inefficient for collections with a large number of reviews.
 - With Index: MongoDB used an `IXSCAN`, directly accessing the documents corresponding to the indexed `itemId`, significantly reducing query execution time.
-
-#### 4.2.3. Most voted items 
-
-TODO
 
 ### 4.3. Oracle
 
