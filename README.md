@@ -25,35 +25,22 @@ The following image shows our domain model. Red classes represent the topics sto
 
 ### 1.1. SQL - Oracle DB
 
-SQL databases are relational, ensuring **ACID compliance** for transactions. They are ideal for structured data with well-defined relationships, where **consistency** and **integrity** are critical. With this in mind, we decided to keep the following classes in SQL:   
+SQL databases are relational, ensuring **ACID compliance** for transactions. They are ideal for structured data with 
+well-defined relationships, where **consistency** and **integrity** are critical. With this in mind, we decided to keep the following classes in SQL as the schema presents:   
 
-**Customer**
+![](./images/sql_schema.png)
 
-Customers have critical data like account IDs, email addresses, and statuses that must be consistent and unique. The relationships with ShoppingCart, Orders, Vouchers, and Address further make SQL a suitable choice, as relational databases excel at handling such linked data.
+The provided schema is highly relational, with multiple tables such as `CUSTOMERS`, `ORDERS`, `ORDER_ITEMS`, `ORDER_LOGS`, and `VOUCHERS` connected through well-defined relationships. SQL databases are the ideal choice for the following reasons:
 
-**Order**
+1. **Relational Data**: The schema relies on strong relationships between entities (e.g., `CUSTOMERS`, `ORDERS` and `VOUCHERS` or `ORDERS`, `ORDER_ITEMS` and `ORDER_LOGS`), which are best managed using foreign keys to enforce referential integrity.
 
-Orders involve monetary transactions that demand strict consistency. SQL ensures that data is not lost or duplicated during a transaction, a key requirement for order processing systems. Relationships with Voucher, DeliveryAddress, and OrderStatusEnum also highlight the need for relational data handling.
+2. **Transactional Integrity**: Operations such as order creation or voucher redemption often involve updating multiple tables simultaneously, requiring atomic transactions to maintain consistency. For example, the `WAREHOUSE_PRODUCT_STOCK` table tracks the stock levels for each product, which is critical to ensure data accuracy and integrity. By using SQL, we can leverage its robust transaction handling to prevent issues like over-selling or stock mismatches, ensuring reliable and consistent inventory management.
 
-**OrderItem**
+3. **Structured Data and Constraints**: The schema includes strictly defined fields (`varchar`, `date`, `float`, etc.), with constraints like primary keys, foreign keys, and not-null validations. These rules are critical for maintaining data integrity and are natively enforced in SQL.
 
-This is linked to both Orders and Products, requiring normalized relationships. SQL is ideal for handling the structured nature of product quantities and order details.
+4. **Data Consistency**: SQL's strict schema ensures consistency across all tables, reducing the risk of invalid or incomplete data. MongoDB's flexible schema could lead to inconsistencies if not carefully managed.
 
-**DeliveryAddress**
-
-Delivery addresses need to be accurate and linked directly to orders and customers. Storing this in SQL ensures consistency and reliable joins for querying delivery-related information.
-
-**Voucher**
-
-Vouchers often have expiration dates and values that need validation during transactions. SQL’s consistency ensures vouchers are applied correctly.
-
-**ProductWarehouseStock**
-
-This entity tracks stock levels and minimum stock requirements for warehouses, requiring real-time consistency to prevent overbooking or understocking.
-
-**OrderStatusEnum**
-
-The various stages of order processing require precise tracking to maintain operational consistency, making SQL the preferred choice.
+Given the relational nature, need for transactions, and structured data requirements, SQL databases are a better fit for this part of the data.
 
 ### 1.2. NoSQL - MongoDB
 
