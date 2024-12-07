@@ -7,17 +7,13 @@
   - [1.2. NoSQL - MongoDB](#12-nosql---mongodb)
     - [1.2.1. Patterns Used](#121-patterns-used)
 - [2. User Stories](#2-user-stories)
-    - [2.0.1. Collection Document](#201-collection-document)
-    - [2.0.2. Visualization and query](#202-visualization-and-query)
 - [3. Indexes and Optimizations Used](#3-indexes-and-optimizations-used)
   - [3.1. MongoDB](#31-mongodb)
-- [4. Indexes and Optimizations Used](#4-indexes-and-optimizations-used)
-  - [4.1. MongoDB](#41-mongodb)
-    - [4.1.1. Search products by category](#411-search-products-by-category)
-    - [4.1.2. Search for all reviews of a specific product](#412-search-for-all-reviews-of-a-specific-product)
-    - [4.1.3. Most voted items](#413-most-voted-items)
-  - [4.2. Oracle](#42-oracle)
-    - [4.2.1. Get the orders of a specific customer](#421-get-the-orders-of-a-specific-customer)
+    - [3.1.1. Search products by category](#311-search-products-by-category)
+    - [3.1.2. Search for all reviews of a specific product](#312-search-for-all-reviews-of-a-specific-product)
+    - [3.1.3. Most voted items](#313-most-voted-items)
+  - [3.2. Oracle](#32-oracle)
+    - [3.2.1. Get the orders of a specific customer](#321-get-the-orders-of-a-specific-customer)
 
 
 ## 1. Domain Model
@@ -359,7 +355,7 @@ The requests received from the frontend it says what are the action of the user,
 }
 ```
 
-#### 2.0.1. Collection Document
+<h4> Collection Document </h4>
 
 These requests are all stored in a collection in which the _id is the name of the page, so they have an index for faster retrieval. The **computed pattern** is also used, in the sense that each request increases the number of times the user performs an action.
 
@@ -372,7 +368,7 @@ These requests are all stored in a collection in which the _id is the name of th
 }
 ```
 
-#### 2.0.2. Visualization and query
+<h4> Visualization and query </h4>
 
 The query is straightforward: it uses pagination, allowing the CIO to specify the attribute they want to sort by like pages with the highest number of tabs opened, visits, or help buttons loaded. Pagination is implemented to optimize the search process by avoiding sending all data at once. Additionally, the CIO can switch between different years, as demonstrated in the image below.
 
@@ -382,37 +378,7 @@ The query is straightforward: it uses pagination, allowing the CIO to specify th
 
 ### 3.1. MongoDB
 
-```json
-{
-    "page": "product/keyboard-123",
-    "action": "HELP_BUTTON_CLICK"
-}
-```
-
-<h4> Collection Document </h4> 
-
-These requests are all stored in a collection in which the _id is the name of the page, so they have an index for faster retrieval. The **computed pattern** is also used, in the sense that each request increases the number of times the user performs an action.
-
-```json
-{
-  "_id": "product/tablet/138",
-  "helpButtonClicks": 57,
-  "userAbandonment": 44,
-  "totalVisits": 1891,
-}
-```
-
-<h4> Visualization and query </h4> 
-
-The query is straightforward: it uses pagination, allowing the CIO to specify the attribute they want to sort by like pages with the highest number of tabs opened, visits, or help buttons loaded. Pagination is implemented to optimize the search process by avoiding sending all data at once. Additionally, the CIO can switch between different years, as demonstrated in the image below.
-
-![alt text](./images/us20.png)
-
-## 4. Indexes and Optimizations Used
-
-### 4.1. MongoDB
-
-#### 4.1.1. Search products by category
+#### 3.1.1. Search products by category
 
 The initial query to fetch products by category was slower due to the lack of an index on the `ancestorCategories` field. MongoDB performed a full collection scan, which increased execution time. So, an index was added to the `ancestorCategories` to improve query efficiency. The index ensures that MongoDB can quickly locate documents where the specified category or its ancestors match the query criteria.
 
@@ -445,7 +411,7 @@ Before optimization, the query executed in 68 ms. After adding the index, execut
 - Without Index: MongoDB performed a `COLLSCAN` (collection scan), iterating through all documents to find matching results. This is inefficient for large collections.
 - With Index: The query used an `IXSCAN` (index scan), directly accessing relevant documents based on the indexed field, greatly reducing the number of documents scanned.
 
-#### 4.1.2. Search for all reviews of a specific product
+#### 3.1.2. Search for all reviews of a specific product
 
 Initially, the query to fetch all reviews for a specific product was slower due to the absence of an index on the `itemId` field. MongoDB performed a full collection scan, leading to high execution times. To optimize this query, an index was added on the `itemId` field in the reviews collection, allowing MongoDB to quickly locate the relevant reviews.
 
@@ -480,13 +446,13 @@ Before optimization, the query took 353 ms to execute. After adding the index, e
 - Without Index: MongoDB performed a `COLLSCAN`, iterating through all documents in the collection to find matches. This is inefficient for collections with a large number of reviews.
 - With Index: MongoDB used an `IXSCAN`, directly accessing the documents corresponding to the indexed `itemId`, significantly reducing query execution time.
 
-#### 4.1.3. Most voted items 
+#### 3.1.3. Most voted items 
 
 TODO
 
-### 4.2. Oracle
+### 3.2. Oracle
 
-#### 4.2.1. Get the orders of a specific customer
+#### 3.2.1. Get the orders of a specific customer
 
 The following query retrieves orders for a specific customer using `OFFSET` and `FETCH NEXT` for pagination purposes. The
 `ORDER BY` clause is crucial to guarantee a specific row order. Without it, the `OFFSET` clause will skip rows in an
