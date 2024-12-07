@@ -160,11 +160,44 @@ For visualization, the Warehouse Manager can view the following interface:
 
 <h3> &#x1F53D; US10: As Warehouse Manager, I want information about the warehouse aisles where that currently store products with the highest number of purchase orders that received a discount greater than 20%. </h3>
 
-NOT DONE
-
 <h3> &#x1F53D; US11: As Delivery Order Manager, I want the system to provide the location of orders on a specific day and time. </h3>
 
-<h3> &#x1F53D; US12: As Delivery Order Manager, I want to know the route taken by a particular order. </h3>
+```SQL
+SELECT 
+    o.PUBLIC_ID AS O_PUBLIC_ID,
+    o.CREATED_AT AS O_CREATED_AT, 
+    O.SHIPPING_CODE AS O_SHIPPING_CODE,
+    o.VOUCHER_ID AS O_VOUCHER_ID,
+    o.TOTAL AS O_TOTAL,
+    o.DISCOUNT AS O_DISCOUNT,
+    o.SHIPPING_FEE AS O_SHIPPING_FEE,
+    o.STATUS AS O_STATUS,
+    o.COUNTRY AS AD_COUNTRY,
+    o.CITY AS AD_CITY,
+    o.STREET AS AD_STREET,
+    o.POSTAL_CODE AS AD_POSTAL_CODE,
+    oi.ITEM_ID AS OI_ITEM_ID,
+    oi.NAME AS OI_NAME,
+    oi.QUANTITY AS OI_QUANTITY,
+    oi.UNIT_SALE_PRICE AS OI_UNIT_SALE_PRICE,
+    ol.ID AS OL_ID,
+    ol.AUTHOR AS OL_AUTHOR,
+    ol.ORDER_STATUS AS OL_ORDER_STATUS,
+    ol.CREATED_AT AS OL_CREATED_AT,
+    ol.NOTES AS OL_NOTES,
+    ol.COUNTRY AS OLAD_COUNTRY,
+    ol.CITY AS OLAD_CITY,
+    ol.STREET AS OLAD_STREET,
+    ol.POSTAL_CODE AS OLAD_POSTAL_CODE
+FROM ORDERS o
+INNER JOIN ORDER_LOGS ol ON o.ID = ol.ORDER_ID
+INNER JOIN ORDER_ITEMS oi ON o.ID = oi.ORDER_ID
+WHERE o.PUBLIC_ID = :public_id
+```
+
+As the user interface displays, the delivery order manager can view the location of orders trough the order log history.
+
+![](images/us11_and_12.png)
 
 <h3> &#x1F53D; US13: As Manager, I want to know all the products purchased by the customer who used the highest number of vouchers purchased. </h3>
 
