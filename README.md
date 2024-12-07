@@ -1,16 +1,124 @@
 <h1> TABDD ECOMMERCE </h1>
 
-- [Architecture](#architecture)
-- [User Stories](#user-stories)
-- [Indexes and Optimizations Used](#indexes-and-optimizations-used)
-  - [MongoDB](#mongodb)
-  - [Oracle](#oracle)
+<h2>Table of Contents</h2>
 
-## Architecture
+- [1. Domain Model](#1-domain-model)
+  - [1.1. SQL - Oracle DB](#11-sql---oracle-db)
+  - [1.2. NoSQL - MongoDB](#12-nosql---mongodb)
+    - [1.2.1. Patterns Used](#121-patterns-used)
+- [2. User Stories](#2-user-stories)
+- [3. Indexes and Optimizations Used](#3-indexes-and-optimizations-used)
+  - [3.1. MongoDB](#31-mongodb)
+  - [3.2. Oracle](#32-oracle)
 
-<h3> Domain Model
+## 1. Domain Model
 
-## User Stories
+The following image shows our domain model. Red classes represent the topics stored in Oracle and the green classes the topics stored in MongoDB. 
+
+| ![](/images/domain_model.png) |
+| :---------------------------: |
+|        *Domain Model*         |
+
+### 1.1. SQL - Oracle DB
+
+SQL databases are relational, ensuring **ACID compliance** for transactions. They are ideal for structured data with well-defined relationships, where **consistency** and **integrity** are critical. With this in mind, we decided to keep the following classes in SQL:   
+
+**Customer**
+
+Customers have critical data like account IDs, email addresses, and statuses that must be consistent and unique. The relationships with ShoppingCart, Orders, Vouchers, and Address further make SQL a suitable choice, as relational databases excel at handling such linked data.
+
+**Order**
+
+Orders involve monetary transactions that demand strict consistency. SQL ensures that data is not lost or duplicated during a transaction, a key requirement for order processing systems. Relationships with Voucher, DeliveryAddress, and OrderStatusEnum also highlight the need for relational data handling.
+
+**OrderItem**
+
+This is linked to both Orders and Products, requiring normalized relationships. SQL is ideal for handling the structured nature of product quantities and order details.
+
+**DeliveryAddress**
+
+Delivery addresses need to be accurate and linked directly to orders and customers. Storing this in SQL ensures consistency and reliable joins for querying delivery-related information.
+
+**Voucher**
+
+Vouchers often have expiration dates and values that need validation during transactions. SQL’s consistency ensures vouchers are applied correctly.
+
+**ProductWarehouseStock**
+
+This entity tracks stock levels and minimum stock requirements for warehouses, requiring real-time consistency to prevent overbooking or understocking.
+
+**OrderStatusEnum**
+
+The various stages of order processing require precise tracking to maintain operational consistency, making SQL the preferred choice.
+
+### 1.2. NoSQL - MongoDB
+
+NoSQL databases are highly scalable and schema-less, making them suitable for **unstructured** or **semi-structured data**, **fast reads/writes**, and handling **diverse query patterns**.
+
+**Analytics**
+
+Analytics involves collecting large volumes of data (site visits, help button clicks) that are often queried in aggregate. NoSQL is better suited for this due to its scalability and ability to handle large datasets efficiently.
+
+**HelpButtonClick**
+
+This entity captures transient and rapidly growing data. NoSQL supports high write throughput and flexible schemas for event logging.
+
+**SiteVisit**
+
+Like HelpButtonClick, SiteVisit involves tracking large amounts of session data, requiring high availability and scalability over strict consistency.
+
+**ShoppingCart**
+
+ShoppingCart data is often short-lived, updated frequently, and specific to a session. NoSQL allows faster read/write operations and is less concerned with enforcing relational constraints.
+
+**Item**
+
+Items have diverse attributes (description, suppliersList, priceHistory) that vary widely. NoSQL’s schema flexibility accommodates this variability better than SQL.
+
+**Warehouse**
+
+Warehouse data is operational and doesn’t require the relational consistency of SQL. It benefits from NoSQL’s partitioning capabilities for scalability.
+
+**Review**
+
+Reviews are unstructured, user-generated content. NoSQL is better for storing this type of data due to its flexible schema and scalability.
+
+**GeneralCategory and Subcategory**
+
+These entities define a hierarchy of categories and products, which can be represented effectively in NoSQL’s flexible document structure.
+
+**PriceHistory**
+
+Price changes over time are time-series data. NoSQL is well-suited for time-series workloads due to its scalability and fast writes.
+
+#### 1.2.1. Patterns Used
+
+To efficiently structure the MongoDB collections and optimize performance, scalability, and flexibility, several established design patterns were utilized. These patterns address specific challenges related to data size, query efficiency, and schema evolution:
+
+**Schema Versioning**
+
+Schema versioning is applied in all collections.  
+This pattern was used because in the future we may have different schemas for the same document, either due to the evolution of our data model or the integration of external data. By adding a `schemaVersion` field to each document, we can ensure compatibility between older and newer data formats.
+
+**Subset Pattern**  
+The subset pattern is used in the **Reviews** collection.  
+In our e-commerce system, a product may have a long list of reviews. Instead of storing all reviews directly within the product document, only the most recent `10` reviews are embedded, and the rest are stored in a separate collection. This approach reduces the size of the working set when querying a product, improving read performance.
+
+**Computed Pattern**  
+The computed pattern is used for **Ratings** and when a user adds items to the shopping cart.  
+- To optimize the average rating calculation, we introduced two fields for each item: `totalRating` and `numReviews`. With this approach, whenever a new review is submitted, we simply update these fields by adding the new values, eliminating the need to recalculate the average from scratch each time. This makes the process significantly faster and more efficient.
+- When a user adds an item to their shopping cart, the computed `total` price is stored alongside the cart data. This ensures that the total is readily available for quick retrieval without recalculating it for every query. 
+
+**Aggregated Model**  
+The aggregated model is also applied to the **Shopping Cart**, as it contains the list of products.  
+This design embeds product data directly within the cart document. By storing related data together, the aggregated model reduces the need for joins or separate queries.
+
+**Tree Pattern**  
+The tree pattern is used in the **ancestorCategories** field of the items.  
+This pattern is employed to represent hierarchical relationships between entities, such as general categories and subcategories. The tree pattern allows efficient traversal of hierarchical data.
+
+## 2. User Stories
+
 
 <h3> &#x1F53D; US1: As an unregistered user, I want to register in the system. </h3>
 
@@ -55,11 +163,11 @@
 
 <h3> &#x1F53D; US20: As CIO, I want to know which pages have the highest user abandonment rates and which pages have the most users clicking the help button. </h3>
 
-## Indexes and Optimizations Used
+## 3. Indexes and Optimizations Used
 
-### MongoDB
+### 3.1. MongoDB
 
 - Search all the products of a specific category.
 - Search for all reviews of a specific product.
 
-### Oracle
+### 3.2. Oracle
