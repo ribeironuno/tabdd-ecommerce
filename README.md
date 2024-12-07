@@ -116,10 +116,13 @@ This pattern is employed to represent hierarchical relationships between entitie
 
 <h3> &#x1F53D; US1: As an unregistered user, I want to register in the system. </h3>
 
+The following query handles the creation of a customer.
+
 ```SQL
 INSERT INTO customers (ID, ACCOUNT_ID, VAT_NUMBER, NAME, CODE, EMAIL, PASSWORD, ACCEPTANCE_DATE, LOYALTY_POINTS, COUNTRY, CITY, STREET, POSTAL_CODE)
 VALUES (CUSTOMERS_SEQ.NEXTVAL, :account_id, :vat_number, :name, :code, :email, :password, :acceptance_date, :loyalty_points, :country, :city, :street, :postal_code)
 ```
+The interface for creating a user is presented below: 
 
 ![](./images/us1.png)
 
