@@ -425,27 +425,6 @@ The following image shows the user interface for the current user story:
 
 <h3> &#x1F53D; US15: As Manager, I want information about the monthly purchases volume for products stored in warehouses where stock is at least 50% above the minimum, for the year 2018. </h3>
 
-<h3> &#x1F53D; US16: AS CIO, I want the system to keep track of product stock in real-time to provide accurate product availability information to customers. </h3>
-
-This user story assumes that "real-time" updates occur whenever the CIO refreshes the page. Each refresh prompts the frontend to request updated product information from the backend. 
-
-The query retrieves stock details, including warehouse and product information, which is then displayed on the frontend:
-
-```sql
-SELECT new WarehouseProductStock(
-    wps.productId, wps.warehouseCode, wps.liveStock, wps.stock, wps.minStock
-)
-FROM WarehouseProductStock wps
-````
-
-<h4> Visualization </h4>
-
-The frontend displays the data grouped by product, with detailed warehouse information nested under each product.
-
-![alt text](./images/us16.png)
-
-<h3> &#x1F53D; US17: As CIO, I want to know the monthly sales trends for the 5 best-selling products over the past 6 months. </h3>
-
 This user story focuses on providing insights into monthly purchase trends for well-stocked items during 2018.
 
 The following query retrieves the required data by:
@@ -473,6 +452,26 @@ The Manager interface displays a breakdown of last 6 months purchases by product
 
 ![](./images/purchase_volume_2018.png)
 
+<h3> &#x1F53D; US16: AS CIO, I want the system to keep track of product stock in real-time to provide accurate product availability information to customers. </h3>
+
+This user story assumes that "real-time" updates occur whenever the CIO refreshes the page. Each refresh prompts the frontend to request updated product information from the backend. 
+
+The query retrieves stock details, including warehouse and product information, which is then displayed on the frontend:
+
+```sql
+SELECT new WarehouseProductStock(
+    wps.productId, wps.warehouseCode, wps.liveStock, wps.stock, wps.minStock
+)
+FROM WarehouseProductStock wps
+````
+
+<h4> Visualization </h4>
+
+The frontend displays the data grouped by product, with detailed warehouse information nested under each product.
+
+![alt text](./images/us16.png)
+
+<h3> &#x1F53D; US17: As CIO, I want to know the monthly sales trends for the 5 best-selling products over the past 6 months. </h3>
 
 <h3> &#x1F53D;  US18: As CIO, I want to know the number of site visits per day and week during the current year. </h3>
 
