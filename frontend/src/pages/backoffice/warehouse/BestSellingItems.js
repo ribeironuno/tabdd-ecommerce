@@ -14,6 +14,7 @@ const BestSellingItems = () => {
             try {
                 setLoading(true);
                 const items = await getBestSellingItems();
+                console.log(items)
                 setBestSellingItems(items);
             } catch (err) {
                 setError('Error fetching best-selling items.');

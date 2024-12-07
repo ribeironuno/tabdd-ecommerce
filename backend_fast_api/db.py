@@ -9,18 +9,18 @@ from typing import List, Dict
 # DB_SERVICE = "XE"
 
 # Database connection settings
-# DB_USER = "admin"
-# DB_PASSWORD = "mypassword"
-# DB_HOST = "localhost"
-# DB_PORT = "1521"
-# DB_SERVICE = "XEPDB1"
+DB_USER = "admin"
+DB_PASSWORD = "mypassword"
+DB_HOST = "localhost"
+DB_PORT = "1521"
+DB_SERVICE = "XEPDB1"
 
 # DEI Database connection settings
-DB_USER = "admin"
-DB_PASSWORD = "admin"
-DB_HOST = "vsgate-s1.dei.isep.ipp.pt"
-DB_PORT = "10983"
-DB_SERVICE = "XEPDB1"
+# DB_USER = "admin"
+# DB_PASSWORD = "admin"
+# DB_HOST = "vsgate-s1.dei.isep.ipp.pt"
+# DB_PORT = "10983"
+# DB_SERVICE = "XEPDB1"
 
 def get_db_connection():
     return oracledb.connect_async(

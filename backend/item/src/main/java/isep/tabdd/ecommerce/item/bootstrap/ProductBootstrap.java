@@ -58,7 +58,6 @@ public class ProductBootstrap implements CommandLineRunner {
 
             productRepository.save(product);
         }
-        System.out.println("product");
 
         mongoTemplate.indexOps("products").ensureIndex(new Index().on("ancestorCategories", Sort.Direction.ASC));
 

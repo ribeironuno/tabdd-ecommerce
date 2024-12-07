@@ -15,7 +15,7 @@ public abstract class ItemDomain {
     private String name;
     private String description;
     private String brand;
-    private List<String> suppliersList;
+    private List<String> suppliers;
     private String primarySupplier;
     private double iva;
     private BigDecimal salePrice;
