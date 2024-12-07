@@ -112,3 +112,4 @@ create sequence order_items_seq start with 1 increment by 1;
 create sequence order_logs_seq start with 1 increment by 1;
 create sequence vouchers_seq start with 1 increment by 1;
 create sequence backoffice_users_seq start with 1 increment by 1;
+CREATE INDEX index_orders_costumer_id_created_at ON ORDERS (CUSTOMER_ID, CREATED_AT);
