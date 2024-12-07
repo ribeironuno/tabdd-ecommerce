@@ -156,6 +156,25 @@ The interface for creating a user is presented below:
 
 <h3> &#x1F53D; US14: As Manager, I want to know which purchases were made between June and August 17, with a preparation time of less than 10 hours and a delivery date more than 10 days after the purchase date. </h3>
 
+The query below is dynamically generated on the backend based on the filters applied on the frontend.
+
+```SQL
+SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS, ACCOUNT_ID, PREPARATION_TIME_H, DELIVERY_TIME_H
+FROM ORDERS o
+INNER JOIN CUSTOMERS c ON c.ID = o.CUSTOMER_ID
+WHERE o.CREATED_AT >= :purchase_start_date AND o.CREATED_AT <= :purchase_end_date
+AND o.preparation_time_h < 100
+AND o.delivery_time_h < 400
+ORDER BY o.CREATED_AT DESC
+OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
+```
+
+The **preparation time** and **delivery time** values are computed and stored whenever the respective order log is inserted into the system. This precomputation ensures that these values do not need to be recalculated each time the query is executed, thereby improving query performance.
+
+The following image shows the user interface for the current user story:
+
+![](./images/us14.png)
+
 <h3> &#x1F53D; US15: As Manager, I want information about the monthly purchases volume for products stored in warehouses where stock is at least 50% above the minimum, for the year 2018. </h3>
 
 <h3> &#x1F53D; US16: AS CIO, I want the system to keep track of product stock in real-time to provide accurate product availability information to customers. </h3>
