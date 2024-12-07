@@ -7,9 +7,13 @@
   - [1.2. NoSQL - MongoDB](#12-nosql---mongodb)
     - [1.2.1. Patterns Used](#121-patterns-used)
 - [2. User Stories](#2-user-stories)
+    - [Document Collection](#document-collection)
+    - [MongoDB Document Size Validation](#mongodb-document-size-validation)
+    - [Visualization](#visualization)
 - [3. Indexes and Optimizations Used](#3-indexes-and-optimizations-used)
   - [3.1. MongoDB](#31-mongodb)
   - [3.2. Oracle](#32-oracle)
+    - [Get the orders of a specific customer](#get-the-orders-of-a-specific-customer)
 
 ## 1. Domain Model
 
@@ -157,11 +161,11 @@ This pattern is employed to represent hierarchical relationships between entitie
 
 <h3> &#x1F53D; US17: As CIO, I want to know the monthly sales trends for the 5 best-selling products over the past 6 months. </h3>
 
-### 🔽 US18: As CIO, I want to know the number of site visits per day and week during the current year.
+<h3> &#x1F53D;  US18: As CIO, I want to know the number of site visits per day and week during the current year. </h3>
 
 To fulfill this user story, an endpoint was implemented that listens to frontend requests and records each site visit in a MongoDB collection, every time the user enters a new page.
 
-The backend processes the data and stores it in MongoDB. MongoDB it was choosen due to is capacity of scalling due to the distributed aspect of it where it is veru suitable taking in consideration this is an e-commerce application where users can access the application from all the world. Also, there is the **fault tolerance** aspect that mongo brings with the distributed aspect. One drawback could be the concurrency and some data could be lost, but taking in consideration this is not a sensite information.
+The backend processes the data and stores it in MongoDB. MongoDB was chosen due to its capacity of scaling due to the distributed aspect of it where it is very suitable considering that this is an e-commerce application where users can access the application from all over the world. Also, there is the **fault tolerance** aspect that Mongo brings with the distributed aspect. A disadvantage could be the concurrency and some data could be lost, but taking into consideration this is not a sensitive information.
 
 #### Document Collection
 
@@ -175,7 +179,7 @@ The data for each visit is stored in a simple format as shown below:
 }
 ```
 
-The logic to respond to the user story is inspire on the computed logic pattern, where we will be calculating over the time the new daily and weekly visits, each day. Doing this we introduce a controlled redundancy in order to facilitate the retrieve process afterwards. The logic is to avoid overloading the database by constantly grouping visits, and so in a more automatic way, there is an automatic action that is triggered every day at 00:00 and its function is to calculate the day's visits and update the document that covers every day and every week. 
+The logic to respond to the user story is inspire on the computed logic pattern, where we will be calculating over the time the new daily and weekly visits, each day. Doing this we introduce a controlled redundancy in order to facilitate the retrieve process afterwards. The logic is to avoid overloading the database by constantly grouping visits, and so in a more practical way, there is an automatic action that is triggered every day at 00:00 and its function is to calculate the day's visits and update the document that covers every day and every week. 
 
 The design aligns with the `Aggregation Model pattern`, enabling all necessary data to be fetched in a single request. This approach satisfies the user story requirement to provide daily and weekly metrics for the entire year. Below is an example of the aggregated document:
 
@@ -210,9 +214,9 @@ The design aligns with the `Aggregation Model pattern`, enabling all necessary d
 }
 ```
 
-MongoDB Document Size Validation
+#### MongoDB Document Size Validation
 
-To ensure the document remains under MongoDB’s 16MB size limit, a test script was created to generate and validate the document size. The results confirm the approach is viable:
+To ensure the document remains under MongoDB’s 16MB size limit, a test script was created to generate and validate the document size. The results confirm the approach is viable by an aggregation call to see the size of document, where it was detected that will all the days filled the size is 0.9MB.
 
 ```json
 // Query
@@ -235,15 +239,13 @@ db[“year-visit-metrics”].aggregate([
 }
 ```
 
-This approach balances network efficiency with computational load, prioritizing a pre-aggregated format for easy retrieval.
+This approach balances network efficiency with computational load, prioritizing a pre-aggregated format for easy retrieval over lower throughput.
 
-Visualization
+#### Visualization
 
 On the frontend, the CIO can toggle between daily and weekly views to display visit metrics. The backend response is pre-aggregated, allowing the frontend to render the data immediately without additional processing. The following visualizations showcase the daily and weekly metrics:
 	•	Daily View: Displays visits per day.
 	•	Weekly View: Summarizes visits for each week.
-
-This seamless integration ensures the CIO can quickly access actionable insights.
 
 ![alt text](./images/us18_1.png)
 
