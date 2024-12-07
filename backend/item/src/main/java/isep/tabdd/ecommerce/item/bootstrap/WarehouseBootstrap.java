@@ -22,6 +22,8 @@ public class WarehouseBootstrap implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+        if (warehouseRepository.count() != 0) return;
+
         ClassPathResource resource = new ClassPathResource("/bootstrap/warehouses.json");
 
         List<WarehouseDomain> warehouseList = objectMapper.readValue(resource.getFile(),

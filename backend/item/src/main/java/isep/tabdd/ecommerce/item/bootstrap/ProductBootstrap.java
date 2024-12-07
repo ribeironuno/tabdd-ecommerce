@@ -35,11 +35,15 @@ public class ProductBootstrap implements CommandLineRunner {
         this.objectMapper = objectMapper;
         this.mongoTemplate = mongoTemplate;
         this.serviceRepository = serviceRepository;
-        this.objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
     }
 
     @Override
     public void run(String... args) throws Exception {
+        this.objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.LOWER_CAMEL_CASE);
+        System.out.println("product");
+        if (productRepository.count() != 0) return;
+        this.objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
+
         ClassPathResource resource = new ClassPathResource("/bootstrap/products.json");
 
         List<ProductDomain> productsList = objectMapper.readValue(resource.getFile(),

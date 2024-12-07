@@ -47,41 +47,17 @@ Given the relational nature, need for transactions, and structured data requirem
 
 NoSQL databases are highly scalable and schema-less, making them suitable for **unstructured** or **semi-structured data**, **fast reads/writes**, and handling **diverse query patterns**.
 
-**Analytics**
-
-Analytics involves collecting large volumes of data (site visits, help button clicks) that are often queried in aggregate. NoSQL is better suited for this due to its scalability and ability to handle large datasets efficiently.
-
-**HelpButtonClick**
-
-This entity captures transient and rapidly growing data. NoSQL supports high write throughput and flexible schemas for event logging.
-
-**SiteVisit**
-
-Like HelpButtonClick, SiteVisit involves tracking large amounts of session data, requiring high availability and scalability over strict consistency.
-
-**ShoppingCart**
-
-ShoppingCart data is often short-lived, updated frequently, and specific to a session. NoSQL allows faster read/write operations and is less concerned with enforcing relational constraints.
-
-**Item**
-
-Items have diverse attributes (description, suppliersList, priceHistory) that vary widely. NoSQL’s schema flexibility accommodates this variability better than SQL.
-
-**Warehouse**
-
-Warehouse data is operational and doesn’t require the relational consistency of SQL. It benefits from NoSQL’s partitioning capabilities for scalability.
-
-**Review**
-
-Reviews are unstructured, user-generated content. NoSQL is better for storing this type of data due to its flexible schema and scalability.
-
-**GeneralCategory and Subcategory**
-
-These entities define a hierarchy of categories and products, which can be represented effectively in NoSQL’s flexible document structure.
-
-**PriceHistory**
-
-Price changes over time are time-series data. NoSQL is well-suited for time-series workloads due to its scalability and fast writes.
+| Entity                              | Description                                                                                                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Analytics**                       | Involves collecting large volumes of data (site visits, help button clicks) that are often queried in aggregate. NoSQL is better suited for this due to its scalability and ability to handle large datasets efficiently. |
+| **HelpButtonClick**                 | Captures transient and rapidly growing data. NoSQL supports high write throughput and flexible schemas for event logging.                                                                                                 |
+| **SiteVisit**                       | Involves tracking large amounts of session data, requiring high availability and scalability over strict consistency.                                                                                                     |
+| **ShoppingCart**                    | Shopping cart data is often short-lived, updated frequently, and specific to a session. NoSQL allows faster read/write operations and is less concerned with enforcing relational constraints.                            |
+| **Item**                            | Items have diverse attributes (description, suppliersList, priceHistory) that vary widely. NoSQL's schema flexibility accommodates this variability better than SQL.                                                      |
+| **Warehouse**                       | Warehouse data is operational and doesn't require the relational consistency of SQL. It benefits from NoSQL's partitioning capabilities for scalability.                                                                  |
+| **Review**                          | Reviews are unstructured, user-generated content. NoSQL is better for storing this type of data due to its flexible schema and scalability.                                                                               |
+| **GeneralCategory and Subcategory** | These entities define a hierarchy of categories and products, which can be represented effectively in NoSQL's flexible document structure.                                                                                |
+| **PriceHistory**                    | Price changes over time are time-series data. NoSQL is well-suited for time-series workloads due to its scalability and fast writes.                                                                                      |
 
 #### 1.2.1. Patterns Used
 
@@ -128,8 +104,70 @@ The interface for creating a user is presented below:
 
 <h3> &#x1F53D; US3: As Customer, I want to buy items. </h3>
 
-- Acceptance Criteria: The total amount in the shopping cart must not exceed €2000, which is the maximum billing limit for each cart
-- Acceptance criteria: Product ratings/comments, should be available wherever possible.
+This user story is more complex as it requires integration between two services: the product service and the orders service.
+
+The shopping cart data is stored in MongoDB, leveraging the **Aggregation Model** with embedded content to preserve a complete history of all information.
+
+The **checkout process** involves communication with Revolut as the payment provider. Upon checkout initiation, a booking is created. If the user fails to complete the payment within five minutes, a background job automatically cancels the outdated checkout, allowing the user to retry.
+
+To prevent excessive orders, the backend enforces a restriction: shopping carts with a total value exceeding €2,000 are blocked. This check is performed every time a product is added to the cart.
+
+The provided images illustrate the shopping cart summary, checkout process, and order confirmation. Additional features include applying vouchers and completing payments in a new tab.
+
+![Shopping Cart](./images/us3_1.png)
+
+![Checkout Process](./images/us3_2.png)
+
+![Order Confirmation](./images/us3_3.png)
+
+<h4> Document Collection </h4>
+
+ below there is a collection of the shopping cart document where it is possible to see that complying with the aggregate there is all embedded. With this type of collection only it is possible because of Mongo DB. 
+
+
+```json
+{
+  "_id": "6752715c46ac88175704a40e",
+  "customerId": "2e5a88da-9051-4ea0-91a8-d642b367ce9e",
+  "shoppingCartItems": [
+    {
+      "_id": "e06ebe03-8c2a-49c6-b3fc-1a9c00b7bd04",
+      "name": "Smartphone X",
+      "type": "product",
+      "purchasePrice": "450",
+      "quantity": 4
+    }
+  ],
+  "checkout": {
+    "externalOrderId": "67535bc4-9d38-a120-8f9f-7a0f2f6d9fa2",
+    "internalOrderId": "6752715c46ac88175704a40e",
+    "checkoutUrl": "https://sandbox-checkout.revolut.com/payment-link/02c2ff7b-9b34-40d6-bf55-83cd1d51b568",
+    "expiresAt":  "1733516528980",
+    "createdTime": "1733516228980"
+  },
+  "shippingCost": "0",
+  "total": "450",
+  "discount": "0",
+  "deliveryAddress": {
+    "country": "USA",
+    "city": "City",
+    "street": "Street",
+    "postalCode": "4800"
+  },
+}
+```
+
+<h4> Stock Retention Logic </h4>
+
+The stock management logic is implemented in SQL using two columns: liveStock and realStock.
+
+- liveStock decreases when a user clicks “Proceed to Checkout,” reserving the item for that user.
+- If the user fails to complete the purchase within five minutes, the system restores the reserved stock back to liveStock.
+- If the purchase is successful, realStock is decreased permanently, leaving liveStock as it is.
+
+This ensures consistent stock rotation, as shown below.
+
+ ![alt text](./images/us3_4.png)
 
 <h3> &#x1F53D; US4: As Customer, I want to know the ratings/comments of the products I intend to buy. </h3>
 
@@ -249,7 +287,7 @@ The backend processes the data and stores it in MongoDB. MongoDB was chosen due 
 
 <h4> Document Collection </h4>
 
-The data for each visit is stored in a simple format as shown below:
+Below is an example of the shopping cart document. The use of MongoDB's aggregation capabilities ensures all related data is embedded within a single collection:
 
 ```json
 {
