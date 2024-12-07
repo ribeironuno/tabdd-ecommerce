@@ -455,9 +455,55 @@ The query is straightforward: it uses pagination, allowing the CIO to specify th
 
 ## 3. Indexes and Optimizations Used
 
-### 3.1. MongoDB
+### 3.1 Data generation
 
-#### 3.1.1. Search products by category
+
+To evaluate index performance effectively, a substantial amount of data is 
+required. To meet this need, we developed a suite of scripts designed to 
+generate domain-specific data. The following snippet demonstrates how data 
+generation parameters can be configured. These scripts produce five JSON files: 
+`customers.json`, `orders.json`, `products.json`, `services.json`, and 
+`warehouses.json`. Once generated, the data is subsequently inserted into the 
+respective database.
+
+```py
+# GLOBAL
+DATE_LOWER_BOUND = datetime(2024, 1, 1)
+DATE_UPPER_BOUND = datetime(2024, 11, 30)
+
+# CUSTOMERS
+CUSTOMERS_TO_GEN = 3000
+
+# WAREHOUSES
+WAREHOUSES_TO_GEN = 10
+WAREHOUSE_CAPACITY_LB = 5000
+WAREHOUSE_CAPACITY_UB = 10000
+
+# items
+NUM_SUPPLIERS_LB = 1
+NUM_SUPPLIERS_UB = 5
+NUM_REVIEWS_LB = 1
+NUM_REVIEWS_UB = 20
+PRICE_LB = 10
+PRICE_UB = 200
+NUM_PRICE_ENTRIES_LB = 1
+NUM_PRICE_ENTRIES_UB = 5
+PURCHASE_PRICE_LB = 50
+PURCHASE_PRICE_UB = 70
+
+# PRODUCTS
+PRODUCTS_TO_GEN = 2000
+
+# SERVICES
+SERVICES_TO_GEN = 400
+
+# ORDERS
+ORDERS_TO_GEN = 40000
+```
+
+### 3.2. MongoDB
+
+#### 3.2.1. Search products by category
 
 The initial query to fetch products by category was slower due to the lack of an index on the `ancestorCategories` field. MongoDB performed a full collection scan, which increased execution time. So, an index was added to the `ancestorCategories` to improve query efficiency. The index ensures that MongoDB can quickly locate documents where the specified category or its ancestors match the query criteria.
 
@@ -490,7 +536,7 @@ Before optimization, the query executed in 68 ms. After adding the index, execut
 - Without Index: MongoDB performed a `COLLSCAN` (collection scan), iterating through all documents to find matching results. This is inefficient for large collections.
 - With Index: The query used an `IXSCAN` (index scan), directly accessing relevant documents based on the indexed field, greatly reducing the number of documents scanned.
 
-#### 3.1.2. Search for all reviews of a specific product
+#### 3.2.2. Search for all reviews of a specific product
 
 Initially, the query to fetch all reviews for a specific product was slower due to the absence of an index on the `itemId` field. MongoDB performed a full collection scan, leading to high execution times. To optimize this query, an index was added on the `itemId` field in the reviews collection, allowing MongoDB to quickly locate the relevant reviews.
 
@@ -525,13 +571,13 @@ Before optimization, the query took 353 ms to execute. After adding the index, e
 - Without Index: MongoDB performed a `COLLSCAN`, iterating through all documents in the collection to find matches. This is inefficient for collections with a large number of reviews.
 - With Index: MongoDB used an `IXSCAN`, directly accessing the documents corresponding to the indexed `itemId`, significantly reducing query execution time.
 
-#### 3.1.3. Most voted items 
+#### 3.2.3. Most voted items 
 
 TODO
 
-### 3.2. Oracle
+### 3.3. Oracle
 
-#### 3.2.1. Get the orders of a specific customer
+#### 3.3.1. Get the orders of a specific customer
 
 The following query retrieves orders for a specific customer using `OFFSET` and `FETCH NEXT` for pagination purposes. The
 `ORDER BY` clause is crucial to guarantee a specific row order. Without it, the `OFFSET` clause will skip rows in an
