@@ -245,10 +245,9 @@ On the frontend, the CIO can toggle between daily and weekly views to display vi
 
 This seamless integration ensures the CIO can quickly access actionable insights.
 
-![alt text](image.png)
+![alt text](./images/us18_1.png)
 
-![alt text](image-1.png)
-
+![alt text](./images/us18_2.png)
 
 <h3> &#x1F53D; US19: As CIO, I want to know, the geographic location of visitors and the most popular pages on the site. </h3>
 
@@ -313,7 +312,7 @@ index proves essential for improving query efficiency, especially when handling 
 _Execution results without optimization_
 
 | where clause        | 1st execution | 2nd execution | 3rd execution | average execution time |
-|---------------------|---------------|---------------|---------------|------------------------|
+| ------------------- | ------------- | ------------- | ------------- | ---------------------- |
 | CUSTOMER_ID = 30001 | 340ms         | 236ms         | 223ms         | 266.3ms                |
 | CUSTOMER_ID = 14000 | 138ms         | 108ms         | 364ms         | 203.3ms                |
 | CUSTOMER_ID = 7000  | 277ms         | 296ms         | 300ms         | 291ms                  |
@@ -321,7 +320,7 @@ _Execution results without optimization_
 _Execution results with composite index for optimization_
 
 | where clause        | 1st execution | 2nd execution | 3rd execution | average execution time | Difference |
-|---------------------|---------------|---------------|---------------|------------------------|------------|
+| ------------------- | ------------- | ------------- | ------------- | ---------------------- | ---------- |
 | CUSTOMER_ID = 30001 | 279ms         | 156ms         | 221ms         | 218.6ms                | -47.7ms    |
 | CUSTOMER_ID = 14000 | 344ms         | 140ms         | 225ms         | 236.3ms                | +33ms      |
 | CUSTOMER_ID = 7000  | 258ms         | 94ms          | 175ms         | 175.6ms                | -115.4ms   |
