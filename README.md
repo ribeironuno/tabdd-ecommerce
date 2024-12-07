@@ -10,6 +10,9 @@
     - [Document Collection](#document-collection)
     - [MongoDB Document Size Validation](#mongodb-document-size-validation)
     - [Visualization](#visualization)
+    - [Aggregation query](#aggregation-query)
+    - [Visualization](#visualization-1)
+    - [](#)
 - [3. Indexes and Optimizations Used](#3-indexes-and-optimizations-used)
   - [3.1. MongoDB](#31-mongodb)
   - [3.2. Oracle](#32-oracle)
@@ -160,9 +163,16 @@ The data for each visit is stored in a simple format as shown below:
 
 ```json
 {
-    "page": "product/iphone-123",
-    "latitude": -70.856077,
-    "longitude": 42.848447
+  "_id": "674149797176e06850b4f7ef",
+  "date": "2024-11-09T05:37:46.893Z",
+  "page": "product/tablet/138",
+  "location": {
+    "type": "point",
+    "coordinates": [
+      84.04455722688812,
+      39.6523869380743
+    ]
+  }
 }
 ```
 
@@ -240,7 +250,55 @@ On the frontend, the CIO can toggle between daily and weekly views to display vi
 
 <h3> &#x1F53D; US19: As CIO, I want to know, the geographic location of visitors and the most popular pages on the site. </h3>
 
+For this user story, we used the collection responsible for registering a visit to the site. Since we're working with places, we used the `Geospatial index`, which specialises in this type of search and it is more fast for the query. Bellow it is possible to observe how the collection must be saved.
+
+
+```json
+{
+  "_id": "674149797176e06850b4f7ef",
+  "date": "2024-11-09T05:37:46.893Z",
+  "page": "product/tablet/138",
+  "location": {
+    "type": "point",
+    "coordinates": [
+      84.04455722688812,
+      39.6523869380743
+    ]
+  }
+}
+```
+
+For the creation of the a Geospatial index the code is the following:
+
+```json
+db["site-visit-collection"].createIndex({ location: "2d" })
+```
+
+#### Aggregation query
+
+With the index created it is more fast to aggregate the information and present it to the frontend with the.
+
+```json
+@Aggregation(pipeline = {
+        "{ '$group': { " +
+        "    '_id': '$location.coordinates', " +
+        "    'visitCount': { '$sum': 1 } " +
+        "} }",  // Group by location coordinates and count visits
+        "{ '$project': { " +
+        "    'location': '$_id', " +
+        "    'visitCount': 1, " +
+        "    '_id': 0 " +
+        "} }"  // Project location and visit count, exclude _id
+})
+```
+
+#### Visualization
+
+
+
 <h3> &#x1F53D; US20: As CIO, I want to know which pages have the highest user abandonment rates and which pages have the most users clicking the help button. </h3>
+
+####
 
 ## 3. Indexes and Optimizations Used
 
