@@ -20,16 +20,16 @@
 
 ## 1. Domain Model
 
-The following image shows our domain model. Red classes represent the topics stored in Oracle and the green classes the topics stored in MongoDB. 
+The following image shows our domain model. Red classes represent the topics stored in Oracle and the green classes the topics stored in MongoDB.
 
 | ![](/images/domain_model.png) |
 | :---------------------------: |
-|        *Domain Model*         |
+|        _Domain Model_         |
 
 ### 1.1. SQL - Oracle DB
 
-SQL databases are relational, ensuring **ACID compliance** for transactions. They are ideal for structured data with 
-well-defined relationships, where **consistency** and **integrity** are critical. With this in mind, we decided to keep the following classes in SQL as the schema presents:   
+SQL databases are relational, ensuring **ACID compliance** for transactions. They are ideal for structured data with
+well-defined relationships, where **consistency** and **integrity** are critical. With this in mind, we decided to keep the following classes in SQL as the schema presents:
 
 ![](./images/sql_schema.png)
 
@@ -99,9 +99,10 @@ The subset pattern is used in the **Reviews** collection.
 In our e-commerce system, a product may have a long list of reviews. Instead of storing all reviews directly within the product document, only the most recent `10` reviews are embedded, and the rest are stored in a separate collection. This approach reduces the size of the working set when querying a product, improving read performance.
 
 **Computed Pattern**  
-The computed pattern is used for **Ratings** and when a user adds items to the shopping cart.  
+The computed pattern is used for **Ratings** and when a user adds items to the shopping cart.
+
 - To optimize the average rating calculation, we introduced two fields for each item: `totalRating` and `numReviews`. With this approach, whenever a new review is submitted, we simply update these fields by adding the new values, eliminating the need to recalculate the average from scratch each time. This makes the process significantly faster and more efficient.
-- When a user adds an item to their shopping cart, the computed `total` price is stored alongside the cart data. This ensures that the total is readily available for quick retrieval without recalculating it for every query. 
+- When a user adds an item to their shopping cart, the computed `total` price is stored alongside the cart data. This ensures that the total is readily available for quick retrieval without recalculating it for every query.
 
 **Aggregated Model**  
 The aggregated model is also applied to the **Shopping Cart**, as it contains the list of products.  
@@ -113,8 +114,14 @@ This pattern is employed to represent hierarchical relationships between entitie
 
 ## 2. User Stories
 
-
 <h3> &#x1F53D; US1: As an unregistered user, I want to register in the system. </h3>
+
+```SQL
+INSERT INTO customers (ID, ACCOUNT_ID, VAT_NUMBER, NAME, CODE, EMAIL, PASSWORD, ACCEPTANCE_DATE, LOYALTY_POINTS, COUNTRY, CITY, STREET, POSTAL_CODE)
+VALUES (CUSTOMERS_SEQ.NEXTVAL, :account_id, :vat_number, :name, :code, :email, :password, :acceptance_date, :loyalty_points, :country, :city, :street, :postal_code)
+```
+
+![](./images/us1.png)
 
 <h3> &#x1F53D; US2: As a system user, I want to view all the information about a particular product. </h3>
 
@@ -176,7 +183,7 @@ The data for each visit is stored in a simple format as shown below:
 }
 ```
 
-The logic to respond to the user story is inspire on the computed logic pattern, where we will be calculating over the time the new daily and weekly visits, each day. Doing this we introduce a controlled redundancy in order to facilitate the retrieve process afterwards. The logic is to avoid overloading the database by constantly grouping visits, and so in a more practical way, there is an automatic action that is triggered every day at 00:00 and its function is to calculate the day's visits and update the document that covers every day and every week. 
+The logic to respond to the user story is inspire on the computed logic pattern, where we will be calculating over the time the new daily and weekly visits, each day. Doing this we introduce a controlled redundancy in order to facilitate the retrieve process afterwards. The logic is to avoid overloading the database by constantly grouping visits, and so in a more practical way, there is an automatic action that is triggered every day at 00:00 and its function is to calculate the day's visits and update the document that covers every day and every week.
 
 The design aligns with the `Aggregation Model pattern`, enabling all necessary data to be fetched in a single request. This approach satisfies the user story requirement to provide daily and weekly metrics for the entire year. Below is an example of the aggregated document:
 
@@ -225,7 +232,7 @@ db[“year-visit-metrics”].aggregate([
       “size_MB“: { ‘$divide’: [{”$bsonSize": ‘$$ROOT’}, 1000000] }
     }
   }
-]) 
+])
 
 // Result:
 {
@@ -241,8 +248,8 @@ This approach balances network efficiency with computational load, prioritizing 
 #### Visualization
 
 On the frontend, the CIO can toggle between daily and weekly views to display visit metrics. The backend response is pre-aggregated, allowing the frontend to render the data immediately without additional processing. The following visualizations showcase the daily and weekly metrics:
-	•	Daily View: Displays visits per day.
-	•	Weekly View: Summarizes visits for each week.
+• Daily View: Displays visits per day.
+• Weekly View: Summarizes visits for each week.
 
 ![alt text](./images/us18_1.png)
 
@@ -311,49 +318,50 @@ With the index created it is more fast to aggregate the information and present 
 
 #### Get the orders of a specific customer
 
-The following query retrieves orders for a specific customer using `OFFSET` and `FETCH NEXT` for pagination purposes. The 
-`ORDER BY` clause is crucial to guarantee a specific row order. Without it, the `OFFSET` clause will skip rows in an 
+The following query retrieves orders for a specific customer using `OFFSET` and `FETCH NEXT` for pagination purposes. The
+`ORDER BY` clause is crucial to guarantee a specific row order. Without it, the `OFFSET` clause will skip rows in an
 arbitrary order, leading to inconsistent results during pagination.
 
-````SQL
+```SQL
 SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS
 FROM ORDERS o
 WHERE o.CUSTOMER_ID = 30003
 ORDER BY o.CREATED_AT DESC
 OFFSET 0 ROWS FETCH NEXT 20 ROWS ONLY
-````
+```
 
 To improve query performance, the following composite index was created:
 
-````SQL
+```SQL
 CREATE INDEX index_orders_costumer_id_created_at
     ON ORDERS (CUSTOMER_ID, CREATED_AT);
-````
+```
 
 The composite index improves performance because it:
-- _Efficiently Filters Rows_: Quickly retrieves rows where `CUSTOMER_ID = 30003`.
-- _Provides Pre-Sorted Data_: The rows are already ordered by `CREATED_AT DESC`, eliminating the need for an additional 
-sorting step.
 
-If we only created an index on the `CUSTOMER_ID` column, the database would still use the index to filter rows. However, 
+- _Efficiently Filters Rows_: Quickly retrieves rows where `CUSTOMER_ID = 30003`.
+- _Provides Pre-Sorted Data_: The rows are already ordered by `CREATED_AT DESC`, eliminating the need for an additional
+  sorting step.
+
+If we only created an index on the `CUSTOMER_ID` column, the database would still use the index to filter rows. However,
 after retrieving the rows, it would need to sort them by `CREATED_AT DESC`, adding extra computational overhead.
 
-The following image presents the execution plan without index optimization. The query performs a full table scan and 
+The following image presents the execution plan without index optimization. The query performs a full table scan and
 sorts the data manually, which is inefficient for large datasets.
 
 ![](images/oracle_q1_exec_plan_1.png)
 
-The following image presents the execution plan with the composite index for optimization. The composite index allows the 
-query to use an Index Range Scan, retrieving rows in the desired order directly from the index. This eliminates the need 
+The following image presents the execution plan with the composite index for optimization. The composite index allows the
+query to use an Index Range Scan, retrieving rows in the desired order directly from the index. This eliminates the need
 for a full table scan and sorting.
 
 ![](images/oracle_q1_exec_plan_2.png)
 
-The following tables present the performance results for queries executed with and without the composite index. 
-Significant performance gains are observed when using the composite index, particularly for queries that involve larger 
+The following tables present the performance results for queries executed with and without the composite index.
+Significant performance gains are observed when using the composite index, particularly for queries that involve larger
 datasets. The index optimizes both filtering and sorting, leading to reduced execution times. However, for `CUSTOMER_ID = 
-14000`, where the number of orders is smaller, the performance improvement is less noticeable. This could be attributed to 
-the reduced computational cost of sorting smaller result sets even without the index. Overall, the use of a composite 
+14000`, where the number of orders is smaller, the performance improvement is less noticeable. This could be attributed to
+the reduced computational cost of sorting smaller result sets even without the index. Overall, the use of a composite
 index proves essential for improving query efficiency, especially when handling large datasets.
 
 _Execution results without optimization_
