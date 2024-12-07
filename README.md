@@ -219,11 +219,15 @@ datasets. The index optimizes both filtering and sorting, leading to reduced exe
 the reduced computational cost of sorting smaller result sets even without the index. Overall, the use of a composite 
 index proves essential for improving query efficiency, especially when handling large datasets.
 
+_Execution results without optimization_
+
 | where clause        | 1st execution | 2nd execution | 3rd execution | average execution time |
 |---------------------|---------------|---------------|---------------|------------------------|
 | CUSTOMER_ID = 30001 | 340ms         | 236ms         | 223ms         | 266.3ms                |
 | CUSTOMER_ID = 14000 | 138ms         | 108ms         | 364ms         | 203.3ms                |
 | CUSTOMER_ID = 7000  | 277ms         | 296ms         | 300ms         | 291ms                  |
+
+_Execution results with composite index for optimization_
 
 | where clause        | 1st execution | 2nd execution | 3rd execution | average execution time | Difference |
 |---------------------|---------------|---------------|---------------|------------------------|------------|
