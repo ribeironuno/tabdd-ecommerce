@@ -181,6 +181,19 @@ This ensures consistent stock rotation, as shown below.
 
 <h3> &#x1F53D; US5: As Customer, I want to track the current status of a specific purchase. </h3>
 
+For this user story the following query was created. This query retrieves the orders of a customer.
+
+```SQL
+SELECT PUBLIC_ID, CREATED_AT, SHIPPING_CODE, TOTAL, STATUS 
+FROM ORDERS o
+WHERE o.CUSTOMER_ID = :customer_id
+ORDER BY o.CREATED_AT DESC
+OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
+```
+The following image displays the user interface for this user story.
+
+![](./images/us5.png)
+
 <h3> &#x1F53D; US6: As Warehouse Manager, I want to know which are the suppliers of the best-selling items. </h3>
 
 <h3> &#x1F53D; US7: As Warehouse Manager, I want to know which suppliers provide the best-selling items. </h3>
