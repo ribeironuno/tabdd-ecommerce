@@ -160,7 +160,7 @@ For visualization, the Warehouse Manager can view the following interface:
 
 <h3> &#x1F53D; US10: As Warehouse Manager, I want information about the warehouse aisles where that currently store products with the highest number of purchase orders that received a discount greater than 20%. </h3>
 
-<h3> &#x1F53D; US11: As Delivery Order Manager, I want the system to provide the location of orders on a specific day and time. </h3>
+<h3> &#x1F53D; US11: As Delivery Order Manager, I want the system to provide the location of orders on a specific day and time. / US12: As Delivery Order Manager, I want to know the route taken by a particular order. </h3>
 
 ```SQL
 SELECT 
