@@ -313,8 +313,6 @@ For visualization, the Warehouse Manager can view the following interface:
 
 ![alt text](./images/us9.png)
 
-<h3> &#x1F53D; US10: As Warehouse Manager, I want information about the warehouse aisles where that currently store products with the highest number of purchase orders that received a discount greater than 20%. </h3>
-
 <h3> &#x1F53D; US11: As Delivery Order Manager, I want the system to provide the location of orders on a specific day and time. / US12: As Delivery Order Manager, I want to know the route taken by a particular order. </h3>
 
 ```SQL
@@ -473,6 +471,53 @@ The frontend displays the data grouped by product, with detailed warehouse infor
 
 <h3> &#x1F53D; US17: As CIO, I want to know the monthly sales trends for the 5 best-selling products over the past 6 months. </h3>
 
+This user story requires sub-queries to retrieve and organize data in multiple steps, focusing on recent sales, top products, and the final output.
+
+- The `recent_orders` sub-query retrieves orders from the past 6 months, ensuring null values in `oi.quantity` are handled with `COALESCE`. The calculation for the 6-month range is based on `o.created_at` and with the `ADD_MONTHS` native method.
+
+- The `top_products` sub-query calculates the total quantity sold for each product and limits the results to the top 5 products using `FETCH FIRST 5 ROWS ONLY`.
+
+- The final query combines these sub-queries, joining them on `item_id` and ordering the results by `sale_month` and `product_name` to display the necessary information.
+
+```sql
+WITH recent_orders AS (
+    SELECT 
+        oi.item_id,
+        oi.name AS product_name,
+        TO_CHAR(o.created_at, 'YYYY-MM') AS sale_month,
+        SUM(COALESCE(oi.quantity, 0)) AS total_quantity_sold,
+        SUM(COALESCE(oi.quantity, 0) * oi.unit_sale_price) AS total_sales
+    FROM orders o
+    JOIN order_items oi ON o.id = oi.order_id
+    WHERE o.created_at >= ADD_MONTHS(TRUNC(SYSDATE, 'MM'), -6) -- Past 6 months
+    GROUP BY oi.item_id, oi.name, TO_CHAR(o.created_at, 'YYYY-MM')
+),
+top_products AS (
+    SELECT 
+        item_id,
+        product_name,
+        SUM(total_quantity_sold) AS overall_quantity_sold
+    FROM recent_orders
+    GROUP BY item_id, product_name
+    ORDER BY overall_quantity_sold DESC
+    FETCH FIRST 5 ROWS ONLY -- Top 5 products
+)
+SELECT 
+    rp.sale_month,
+    tp.product_name,
+    rp.total_quantity_sold,
+    rp.total_sales
+FROM recent_orders rp
+JOIN top_products tp ON rp.item_id = tp.item_id
+ORDER BY rp.sale_month, tp.product_name
+```
+
+<h4> Visualization </h4>
+
+On the frontend, it is possible to view a list of products and information on monthly sales.
+
+![alt text](./images/us17.png)
+
 <h3> &#x1F53D;  US18: As CIO, I want to know the number of site visits per day and week during the current year. </h3>
 
 To fulfill this user story, an endpoint was implemented that listens to frontend requests and records each site visit in a MongoDB collection, every time the user enters a new page.
@@ -509,9 +554,7 @@ The design aligns with the `Aggregation Model pattern`, enabling all necessary d
   "totalYearVisits": 198063,
   "dayDates": [
     {
-      "date": {
-        "$date": "2023-01-01T00:00:00.000Z"
-      },
+      "date": "2023-01-01T00:00:00.000Z",
       "dayNumber": 1,
       "visits": 718
     },
@@ -519,12 +562,8 @@ The design aligns with the `Aggregation Model pattern`, enabling all necessary d
   ],
   "weeklyVisits": [
     {
-      "startDate": {
-        "$date": "2023-01-01T00:00:00.000Z"
-      },
-      "endDate": {
-        "$date": "2023-01-07T00:00:00.000Z"
-      },
+      "startDate": "2023-01-01T00:00:00.000Z",
+      "endDate": "2023-01-07T00:00:00.000Z",
       "weekNumber": 1,
       "visits": 3707
     },
@@ -537,7 +576,7 @@ The design aligns with the `Aggregation Model pattern`, enabling all necessary d
 
 To ensure the document remains under MongoDB’s 16MB size limit, a test script was created to generate and validate the document size. The results confirm the approach is viable by an aggregation call to see the size of document, where it was detected that will all the days filled the size is 0.9MB.
 
-```jjava
+```
 // Query
 db[“year-visit-metrics”].aggregate([
   {
@@ -591,7 +630,7 @@ For this user story, we utilized the collection responsible for logging site vis
 
 For the creation of the a **Geospatial Index** the code is the following:
 
-```json
+```
 db["site-visit-collection"].createIndex({ location: "2d" })
 ```
 
@@ -599,7 +638,7 @@ db["site-visit-collection"].createIndex({ location: "2d" })
 
 With the index created, it is quicker to aggregate the information and present it to the frontend with the. Below it is possible to verify the aggregation that it groups by the locations and it projects only the necessary information.
 
-```java
+```
 db["site-visit-collection"].aggregate([
     {
         $group: {
@@ -711,13 +750,13 @@ The initial query to fetch products by category was slower due to the lack of an
 
 The index is added as follows:
 
-```java
+```
 db.products.createIndex({ ancestorCategories: 1 })
 ```
 
 Then, the query is done as follows:
 
-```java
+```
 "{ 'ancestorCategories': "[itemId]" }"
 ```
 
@@ -744,13 +783,13 @@ Initially, the query to fetch all reviews for a specific item was slower due to 
 
 The index was created during the products and services collection bootstrap as follows:
 
-```java
+```
 db.reviews.createIndex({ itemId: 1 })
 ```
 
 The query to fetch reviews for an item is defined as:
 
-```java
+```
 "{ 'itemId': "[itemId]"] }"
 ```
 
