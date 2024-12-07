@@ -12,7 +12,8 @@
     - [Visualization](#visualization)
     - [Aggregation query](#aggregation-query)
     - [Visualization](#visualization-1)
-    - [](#)
+    - [Collection Document](#collection-document)
+    - [Visualization and query](#visualization-and-query)
 - [3. Indexes and Optimizations Used](#3-indexes-and-optimizations-used)
   - [3.1. MongoDB](#31-mongodb)
   - [3.2. Oracle](#32-oracle)
@@ -310,7 +311,35 @@ On the frontend the CIO can verify the location affluence by a bubble chart.
 
 <h3> &#x1F53D; US20: As CIO, I want to know which pages have the highest user abandonment rates and which pages have the most users clicking the help button. </h3>
 
-####
+Following the logic of the previous user stories about recording user actions, here a help button has been created on the frontend that can be consulted by the user. It is also has the request to register the event of abandonment.
+
+The requests received from the frontend it says what are the action of the user, like the following payload:
+
+```json
+{
+    "page": "product/keyboard-123",
+    "action": "HELP_BUTTON_CLICK"
+}
+```
+
+#### Collection Document
+
+These requests are all stored in a collection in which the _id is the name of the page, so they have an index for faster retrieval. The **computed pattern** is also used, in the sense that each request increases the number of times the user performs an action.
+
+```json
+{
+  "_id": "product/tablet/138",
+  "helpButtonClicks": 57,
+  "userAbandonment": 44,
+  "totalVisits": 1891,
+}
+```
+
+#### Visualization and query
+
+The query is straightforward: it uses pagination, allowing the CIO to specify the attribute they want to sort by like pages with the highest number of tabs opened, visits, or help buttons loaded. Pagination is implemented to optimize the search process by avoiding sending all data at once. Additionally, the CIO can switch between different years, as demonstrated in the image below.
+
+![alt text](./images/us20.png)
 
 ## 3. Indexes and Optimizations Used
 
