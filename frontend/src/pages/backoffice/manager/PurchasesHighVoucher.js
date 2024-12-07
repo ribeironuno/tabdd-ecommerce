@@ -102,7 +102,7 @@ const Dashboard = () => {
                             <tr className="bg-gray-200">
                                 <th className="border border-gray-300 px-4 py-2">Item ID</th>
                                 <th className="border border-gray-300 px-4 py-2">Item Name</th>
-                                <th className="border border-gray-300 px-4 py-2">Quantity</th>
+                                <th className="border border-gray-300 px-4 py-2">Quantity Purchased</th>
                                 <th className="border border-gray-300 px-4 py-2">Action</th>
                             </tr>
                             </thead>

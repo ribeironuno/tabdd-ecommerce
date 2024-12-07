@@ -168,6 +168,52 @@ NOT DONE
 
 <h3> &#x1F53D; US13: As Manager, I want to know all the products purchased by the customer who used the highest number of vouchers purchased. </h3>
 
+The implementation of this user story is strategically designed in two distinct phases to efficiently handle the requirement of identifying the top voucher-using customer and retrieving their product purchase history:
+
+- The first query identifies the customer who has used the most vouchers by:
+
+```sql
+    SELECT CUSTOMER_ID AS id, C2.NAME, COUNT(VOUCHER_ID) AS voucher_count
+    FROM ORDERS
+    JOIN CUSTOMERS C2 ON ORDERS.CUSTOMER_ID = C2.ID
+    WHERE VOUCHER_ID IS NOT NULL
+    GROUP BY CUSTOMER_ID, C2.NAME
+    ORDER BY COUNT(VOUCHER_ID) DESC
+    FETCH FIRST 1 ROWS ONLY
+```
+
+- The second query retrieves the selected customer's product purchase history with pagination:
+```sql
+    SELECT ot.ITEM_ID        AS item_id,
+           ot.NAME           AS item_name,
+           COUNT(ot.ITEM_ID) AS item_count
+    FROM ORDERS o
+             JOIN ORDER_ITEMS ot ON o.ID = ot.ORDER_ID
+    WHERE o.CUSTOMER_ID = :customer_id
+    GROUP BY ot.ITEM_ID, ot.NAME
+    ORDER BY item_count DESC
+    OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
+```
+
+This two-query strategy is crucial because:
+- The top voucher user might have change over time, and for that reason we need to separate the queries. Otherwise, the manager could see the first page of User X and after clicking on next it could lead to User Y.
+- Pagination is essential for managing large datasets
+- Separating user identification from product retrieval allows for more flexible and performant querying
+
+<h4> Visualization </h4>
+
+The manager interface displays:
+- User information of the top voucher user
+- Product purchase summary including:
+  - Global product ID
+  - Product name
+  - Total quantity purchased
+
+An interactive "View Product" action enables detailed product exploration by navigating to a comprehensive product detail page.
+
+![alt text](./images/us_13.png)
+
+
 <h3> &#x1F53D; US14: As Manager, I want to know which purchases were made between June and August 17, with a preparation time of less than 10 hours and a delivery date more than 10 days after the purchase date. </h3>
 
 The query below is dynamically generated on the backend based on the filters applied on the frontend.
