@@ -21,14 +21,11 @@
   - [4.3. Oracle](#43-oracle)
     - [4.3.1. Get the orders of a specific customer](#431-get-the-orders-of-a-specific-customer)
 
-
 ## 1. Domain Model
 
 The following image shows our domain model. Red classes represent the entities stored in Oracle and the green classes the entities stored in MongoDB.
 
-| ![](/images/domain_model.png) |
-| :---------------------------: |
-|        _Domain Model_         |
+![](./images/domain_model.png)
 
 ### 1.1. SQL - Oracle DB
 
@@ -191,11 +188,11 @@ A collection of the shopping cart document is represented below. It's complying 
 
 <h4> Stock Retention Logic </h4>
 
-The stock management logic is implemented in SQL using two columns: liveStock and realStock.
+The stock management logic is implemented in SQL using two columns: `liveStock` and `stock`.
 
-- liveStock decreases when a user clicks “Proceed to Checkout,” reserving the item for that user.
-- If the user fails to complete the purchase within five minutes, the system restores the reserved stock back to liveStock.
-- If the purchase is successful, realStock is decreased permanently, leaving liveStock as it is.
+- liveStock decreases when a user clicks "Proceed to Checkout", reserving the item for that user.
+- If the user fails to complete the purchase within five minutes, the system restores the reserved stock back to `liveStock`.
+- If the purchase is successful, `stock` is decreased permanently, leaving `liveStock` as it is.
 
 This ensures consistent stock rotation, as shown below.
 
@@ -261,9 +258,9 @@ The results from the products and services collections are combined, sorted agai
 
 Finally, the frontend displays:
 
-- Item Name.
-- List of Suppliers for easy access to sourcing information.
-- Purchase Counter (indicating popularity).
+- Item Name
+- List of Suppliers for easy access to sourcing information
+- Purchase Counter
 
 ![](./images/warehouse_best_selling.png)
 
@@ -315,6 +312,7 @@ For visualization, the Warehouse Manager can view the following interface:
 
 <h3> &#x1F53D; US11: As Delivery Order Manager, I want the system to provide the location of orders on a specific day and time. / US12: As Delivery Order Manager, I want to know the route taken by a particular order. </h3>
 
+This user story is  following query covers
 ```SQL
 SELECT 
     o.PUBLIC_ID AS O_PUBLIC_ID,
