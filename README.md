@@ -94,7 +94,7 @@ This pattern is employed to represent hierarchical relationships between entitie
 
 ## 2. Architecture
 
-The following image presents de adopted system architecture:
+The system architecture consists of three backend components: `Analytics`, `Items`, and `OrdersAndUsers`. The `Analytics` and `Items` components each have their own dedicated database, following a database-per-service design pattern. In contrast, the `OrdersAndUsers` component shares a database with the `Items` component to manage a many-to-one relationship. Each backend component provides a REST API, enabling interaction with the frontend. The following image illustrates the system architecture:
 
 ![](./images/architecture.png)
 
